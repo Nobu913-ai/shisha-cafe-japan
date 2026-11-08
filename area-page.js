@@ -3,6 +3,7 @@
 
   // 折りたたみ(<details>)内のカードも拾えるよう、document に委譲する
   document.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;   // 「店舗ページを見る」はページ遷移させる（2026-11-08）
     var card = e.target.closest('.area-shop-card');
     if (!card) return;
     var raw = card.getAttribute('data-shop');

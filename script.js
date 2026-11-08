@@ -76,6 +76,61 @@
     aiDesc.parentNode.insertBefore(wrap, aiDesc);
   }
 
+  // ── 店舗個別ページへのリンク（2026-11-08） ──
+  // どの店に /shop/<CID> があるかは gen_shop_pages.py が出力する shop-pages.json で判定する。
+  // モーダルを初めて開いたときに1回だけ読み込む（約5KB）。
+  var shopPagesSet = null;
+  var shopPagesLoading = null;
+  function loadShopPages(callback) {
+    // 読み込み済みでも必ず非同期で呼ぶ（呼び出し元が currentShopForShare を設定し終えてから判定させるため）
+    if (shopPagesSet) { Promise.resolve(shopPagesSet).then(callback); return; }
+    if (!shopPagesLoading) {
+      shopPagesLoading = fetch('/shop-pages.json')
+        .then(function (res) { return res.ok ? res.json() : []; })
+        .then(function (list) {
+          shopPagesSet = {};
+          (list || []).forEach(function (c) { shopPagesSet[c] = true; });
+          return shopPagesSet;
+        })
+        .catch(function () { shopPagesSet = {}; return shopPagesSet; });
+    }
+    shopPagesLoading.then(callback);
+  }
+
+  function appendShopPageLink(linksEl, shop, isStillCurrent) {
+    var m = String(shop.url || '').match(/cid=(\d+)/);
+    if (!m || !linksEl) return;
+    var cid = m[1];
+    loadShopPages(function (set) {
+      if (!set[cid] || !isStillCurrent()) return;
+      var a = document.createElement('a');
+      a.href = '/shop/' + cid;
+      a.className = 'shop-modal-inline-link';
+      a.textContent = 'この店舗のページを見る →';
+      linksEl.appendChild(a);
+    });
+  }
+
+  // 店舗個別ページの写真（モーダルと同じ写真Worker・7日キャッシュ）。
+  // ページ側に placeId を持つ空の枠（.shop-page-photo-slot）があるときだけ動く。
+  var photoSlot = document.querySelector('.shop-page-photo-slot[data-shop-photo]');
+  if (photoSlot && photoSlot.getAttribute('data-shop-photo')) {
+    fetchShopPhoto(photoSlot.getAttribute('data-shop-photo'), function (photo) {
+      if (!photo || !photo.photoUrl) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'shop-modal-photo-wrap';
+      var img = document.createElement('img');
+      img.className = 'shop-modal-photo';
+      img.src = photo.photoUrl;
+      var nm = photoSlot.getAttribute('data-shop-name');
+      img.alt = nm ? nm + 'の店舗写真' : '店舗写真';
+      img.loading = 'lazy';
+      wrap.appendChild(img);
+      wrap.appendChild(buildAttributionEl(photo.attributions));
+      photoSlot.appendChild(wrap);
+    });
+  }
+
   function shopScore(shop) {
     var r = Number(shop.rating) || 0;
     var c = Number(shop.ratingCount) || 0;
@@ -367,6 +422,7 @@
 
     var linksEl = document.getElementById('shop-modal-links');
     linksEl.innerHTML = '';
+    appendShopPageLink(linksEl, shop, function () { return currentShopForShare === shop; });
 
     var existingPhoto = document.getElementById('shop-modal-photo-wrap');
     if (existingPhoto) existingPhoto.remove();
@@ -427,6 +483,7 @@
     }
 
     rankContainer.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;   // 「店舗ページを見る」はページ遷移させる
       var card = e.target.closest('.rank-card');
       if (!card) return;
       var raw = card.getAttribute('data-shop');
