@@ -55,9 +55,8 @@ python3 scripts/refetch_places.py --dry-run --limit 10     # 差分傾向のサ�
 python3 scripts/refetch_places.py --apply                  # 実行（applyも差分表示+バックアップあり）
 
 # ステップ2: 新規店舗の追加
-python3 scripts/add_new_shops.py --dry-run                 # 確認
-python3 scripts/add_new_shops.py --apply --skip-descriptions  # 追加
-python3 scripts/enrich_new_shops.py --apply                # 口コミ+コンテキスト取得
+python3 scripts/add_new_shops.py --dry-run                 # 確認（区・市・町名単位でIDs Only検索→未知IDだけ店名判定）
+python3 scripts/add_new_shops.py --apply --skip-descriptions  # 追加（詳細+口コミを1回で取得。enrich_new_shops.py は不要）
 # → 紹介文・AI 5タグ（Wi-Fi/電源/個室/ノンニコチン/シェア台）は Claude が手動作成（Anthropic API 不使用）
 
 # ステップ2.5: ルールタグ導出（新規店の取りこぼし防止・API不要）
@@ -74,11 +73,12 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 ### 注意事項
 
 - **データファイルのキーはCID**（Google Maps URL の `cid=` パラメータ）。位置ベースのインデックスは使わない
-- **`add_new_shops.py` は `--skip-descriptions` を付ける** — 付けないと全店舗の紹介文を再生成してしまう
+- **`add_new_shops.py` は `--skip-descriptions` を付ける**（2026-12-03 の改修で AI紹介文の自動生成自体を外したが、習慣として残す）
+- **新規店の発見は `REGION_SEARCHES` の areas（区・市・町名）単位**（2026-12-03〜）。1地域1クエリ（最大60件）では店舗の多い地域で取りこぼしていた（総点検で254店漏れ）。dry-run に「⚠ 60件の上限に達したクエリ」が出たら、その地域をさらに細かく分けて areas に足す。シーシャ店でないIDは `data/discovery_rejected.json` に記録し180日は再取得しない。**掲載しないと決めた店は `shops_overrides.json` の `excluded`（CIDキー）に入れる**と再追加されない
 - **紹介文・AIタグ（5種）は Anthropic API を使わず Claude が手動作成** — `generate_descriptions_ai.py` / `enrich_tags_ai.py` は実行しない（API課金回避）。口コミ・`data/description_contexts.json` を読んで執筆・判定し shops.json に直接記入
 - **`gen_shop_pages.py` の対象は「口コミ500件以上＋データ充足」+ 需要実証済みの18店** — 閾値を割った店のページは**消さない**（一度公開したURLを消すと404になり順位も失うため）。削除するのは shops.json から消えた店だけ
 - **店舗ページへの内部リンク（2026-11-08〜）** — エリアLPのカード・ランキング（トップ／ranking）に「店舗ページを見る →」、店舗ページに「近くのシーシャカフェ・バー」（直線距離の近い5店）、モーダルに「この店舗のページを見る」。判定は `shop/` の実在ページ（ジェネレータ）と `shop-pages.json`（JS）。**URL検査で店舗ページが一度もクロールされていなかった**ための施策。カードのクリックはモーダルのまま、リンクだけページ遷移する（`area-page.js` / `script.js` で `a` 要素のクリックをモーダルに渡さない）
-- **新規店はルールタグを取りこぼす** — `add_new_shops`/`enrich_new_shops` は `infer_*` を呼ばない。新規追加後は `infer_hours_tags.py`（深夜営業等）・`infer_features_from_text.py`（クレカ可等）を必ず実行してから出力再生成する
+- **新規店はルールタグを取りこぼす** — `add_new_shops` は `infer_*` を呼ばない。新規追加後は `infer_hours_tags.py`（深夜営業等）・`infer_features_from_text.py`（クレカ可等）を必ず実行してから出力再生成する
 - **口コミは Place Details API の place_id 経由で取得** — Text Search は誤マッチするため使わない
 - **`shops_overrides.json`** で手動修正を保護（officialUrl, area, description）
 - **`officialUrl` は Google の `websiteUri` に常に合わせる（always・2026-10-04〜）** — 店舗への案内「Googleマップを直せば月次更新で反映」と一致させるため。手動修正は `shops_overrides.json` で保護。月次更新で出る「officialUrl 乖離」一覧で、短縮URL（t.co）・リンク切れ・予約サイトに変わった店がないか確認し、必要なら overrides で是正する
@@ -91,8 +91,8 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 | スクリプト | 用途 | API課金 |
 |---|---|---|
 | `refetch_places.py` | 既存店舗の情報再取得+コンテキスト構築+タグ判定 | Google Places, Anthropic |
-| `add_new_shops.py` | 新規店舗の発見・追加 | Google Places, Routes |
-| `enrich_new_shops.py` | 新規店舗の口コミ取得+コンテキスト構築 | Google Places |
+| `add_new_shops.py` | 新規店舗の発見・追加＋口コミ・コンテキスト取得（区・市単位検索・2026-12-03 改修） | Google Places, Routes |
+| `enrich_new_shops.py` | 旧フローの口コミ取得（**月次では不要**。コンテキスト未取得の店があるときだけ） | Google Places |
 | `enrich_tags_ai.py` | AIタグ判定（Anthropic・**不使用**／Claudeが手動判定） | Anthropic |
 | `generate_descriptions_ai.py` | AI紹介文生成（Anthropic・**不使用**／Claudeが手動作成） | Anthropic |
 | `infer_hours_tags.py` | hoursNoteから24時間営業/深夜営業を導出（argparse無し=即書き込み） | なし |
