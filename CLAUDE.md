@@ -82,7 +82,9 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 - **口コミは Place Details API の place_id 経由で取得** — Text Search は誤マッチするため使わない
 - **`shops_overrides.json`** で手動修正を保護（officialUrl, area, description）
 - **`officialUrl` は Google の `websiteUri` に常に合わせる（always・2026-10-04〜）** — 店舗への案内「Googleマップを直せば月次更新で反映」と一致させるため。手動修正は `shops_overrides.json` で保護。月次更新で出る「officialUrl 乖離」一覧で、短縮URL（t.co）・リンク切れ・予約サイトに変わった店がないか確認し、必要なら overrides で是正する
-- **`closedDay` は refetch では更新されない** — `extract_fields_from_details()` が生成しないため。手で入れた値（例「なし」）は月次更新で消えない
+- **`closedDay` は `hoursNote` から自動で導出する**（2026-12-23〜・`closed_day_from_hours()`）。Googleマップの営業時間を直せば月次更新で反映される。曜日を含まない手入力（「年始のみ」「不定休」等）は上書きしない。店舗からの申告値は `shops_overrides.json` にも登録して保護する
+- **`access` の「駅」は鉄道駅・電停だけに付ける** — Google はバス停や港も駅として返すため、`enrich_station_access.py` の `BUS_STOPS` 等で「◯◯バス停」に直している。新規追加時に駅でない地点が「駅」になっていたら足す
+- **`aggregateRating` の構造化データは出さない**（2026-12-23 全ページから削除）。評価は Google 由来で、レビュースニペットの「他サイトの評価を集約しない」に反するため。画面の★表示は残す
 - **環境変数**: `GOOGLE_MAPS_API_KEY`（Places API）、`ANTHROPIC_API_KEY`（AI判定・紹介文）、`GA4_PROPERTY_ID`/`GSC_SITE_URL`（アクセス解析自動取得）
 - **APIキーのフォールバック**: スクリプトは `GOOGLE_PLACES_API_KEY` を優先、未設定なら `GOOGLE_MAPS_API_KEY` を使用。`.env` には `GOOGLE_MAPS_API_KEY` のみ入れておけば両方で動く
 
