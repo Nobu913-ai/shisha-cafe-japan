@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <script>if(location.pathname.endsWith('.html')){location.replace(location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')+location.search+location.hash)}</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>シーシャカフェとは？初心者ガイド｜吸い方・料金・フレーバーの選び方｜SHISHA CAFE JAPAN</title>
   <meta name="description" content="シーシャカフェとは、水タバコをドリンクや会話とともにゆっくり楽しめるお店です。料金の目安、初めての入店から退店までの流れ、どんな味がするのかとフレーバーの選び方、レトロヘイルなど吸い方のコツまで解説します。">
   <link rel="canonical" href="https://shisha-cafe.jp/guide">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#1a140e">
+  <meta name="theme-color" content="#0d0c0b">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
@@ -50,7 +50,7 @@
         "name": "シーシャカフェとは何ですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "シーシャカフェは、水タバコとも呼ばれるシーシャを、ドリンクや会話とともにゆっくり楽しめるお店です。一人で気軽に立ち寄れるカフェ寄りの店舗から、アルコールを提供するバーやラウンジに近い店舗まで幅広くあります。料金はシーシャ1台あたり2,000〜3,000円程度が中心で、1〜2時間ほど過ごせます。初めての方はスタッフが好みに合わせてフレーバーを提案してくれる店が多く、甘いフルーツ系など軽めから始めれば、タバコが苦手でも楽しめることがあります。"
+          "text": "シーシャカフェは、水タバコとも呼ばれるシーシャを、ドリンクや会話とともにゆっくり楽しめるお店です。一人で気軽に立ち寄れるカフェ寄りの店舗から、アルコールを提供するバーやラウンジに近い店舗まで幅広くあります。料金はシーシャ1台あたり1,500〜3,500円程度が中心で、1〜2時間ほど過ごせます。初めての方はスタッフが好みに合わせてフレーバーを提案してくれる店が多いです。"
         }
       },
       {
@@ -114,7 +114,7 @@
         "name": "1台でどのくらいの時間楽しめますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "一般的に1台で約45分〜1時間半程度です。持続時間はボウルやフレーバー、熱の管理によっても変わります。炭の交換や熱の調整で、もう少し楽しめることもあります。多くの店舗ではスタッフが回って交換してくれるため、自分から依頼する必要は稀です。味が戻らないときは遠慮なく声をかけてもよいでしょう。"
+          "text": "一般的に1台で1〜2時間ほどです。持続時間はボウルやフレーバー、熱の管理によっても変わります。炭の交換や熱の調整で、もう少し楽しめることもあります。多くの店舗ではスタッフが回って交換してくれるため、自分から依頼する必要は稀です。味が戻らないときは遠慮なく声をかけてもよいでしょう。"
         }
       },
       {
@@ -181,845 +181,360 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20260904a">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="guide.css?v=20261223a">
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="/" class="logo">SHISHA CAFE <span>JAPAN</span></a>
-      <nav class="nav">
-        <a href="/">トップ</a>
-        <a href="/search">店舗検索</a>
-        <a href="/ranking">ランキング</a>
-        <a href="/sommelier">フレーバー相談</a>
-      </nav>
-      <button class="menu-btn" aria-label="メニュー" aria-expanded="false"><span></span></button>
-    </div>
-  </header>
-
-  <main class="guide-main">
-    <div class="guide-layout">
-      <!-- 左サイド：目次 -->
-      <aside class="guide-sidebar">
-        <nav class="guide-toc" id="guide-toc-nav" aria-label="ページ内目次">
-          <div class="guide-toc-head" id="guide-toc-head">
-            <h2 class="guide-toc-title">目次</h2>
-            <span class="guide-toc-current" id="guide-toc-current"></span>
-            <button type="button" class="guide-toc-toggle" id="guide-toc-toggle" aria-expanded="true" aria-controls="guide-toc-body" aria-label="目次を閉じる">
-              <span class="guide-toc-toggle-icon" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="guide-toc-body" id="guide-toc-body">
-            <ul class="guide-toc-list">
-              <li class="guide-toc-group">🔰 はじめての人はここだけでOK</li>
-              <li><a href="#what-is-shisha-cafe">シーシャカフェとは？</a></li>
-              <li><a href="#how-to-smoke">吸い方</a></li>
-              <li><a href="#cafe-guide">カフェの利用ガイド</a></li>
-              <li><a href="#non-nicotine">ノンニコチン・代替品</a></li>
-              <li><a href="#faq">よくある質問</a></li>
-              <li class="guide-toc-group">🍃 もっと楽しみたい人へ</li>
-              <li><a href="#how-it-works">シーシャの仕組み</a></li>
-              <li><a href="#flavor-categories">フレーバーの種類</a></li>
-              <li><a href="#tips">楽しみ方のヒント</a></li>
-              <li class="guide-toc-group">🎓 深く知りたい人へ</li>
-              <li><a href="#leaf-types">葉の種類（ブロンド・ダーク・シガー）</a></li>
-              <li><a href="#brands">銘柄・ブランド</a></li>
-              <li><a href="#packing-heat">パッキングと熱管理</a></li>
-            </ul>
-          </div>
-        </nav>
-      </aside>
-
-      <!-- 右：本文 -->
-      <div class="guide-content">
-        <div class="guide-inner container">
-          <header class="guide-page-header">
-            <h1 class="guide-page-title">シーシャガイド</h1>
-            <p class="guide-page-desc">シーシャの吸い方から、葉の種類・フレーバー・銘柄・パッキング・熱管理まで、初心者にも玄人にも役立つ情報をまとめました。</p>
-          </header>
-
-          <p class="guide-entry-caption">目的に合わせて、読みたい章へジャンプできます</p>
-          <nav class="guide-entry" aria-label="目的別の読み始めガイド">
-            <a href="#what-is-shisha-cafe" class="guide-entry-btn">
-              <span class="guide-entry-label">🔰 基礎から順に読む</span>
-              <span class="guide-entry-desc">シーシャカフェとは？・仕組み・吸い方</span>
-            </a>
-            <a href="#cafe-guide" class="guide-entry-btn">
-              <span class="guide-entry-label">🏠 今日、初めて行く</span>
-              <span class="guide-entry-desc">入店〜退店の流れ・料金・マナー</span>
-            </a>
-            <a href="#flavor-categories" class="guide-entry-btn">
-              <span class="guide-entry-label">🍇 フレーバーを知りたい</span>
-              <span class="guide-entry-desc">系統別の定番と選び方</span>
-            </a>
-            <a href="#leaf-types" class="guide-entry-btn">
-              <span class="guide-entry-label">🎓 深く知りたい</span>
-              <span class="guide-entry-desc">葉の種類・銘柄・熱管理まで</span>
-            </a>
-          </nav>
-
-          <!-- シーシャカフェとは -->
-          <section class="section guide-section" id="what-is-shisha-cafe">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🔰</span>シーシャカフェとは？</h2>
-            <p class="guide-level guide-level--basic">🔰 はじめての人へ</p>
-            <p class="guide-lead">シーシャカフェは、水タバコとも呼ばれるシーシャを、ドリンクや会話とともにゆっくり楽しめるお店です。一般的なカフェのように一人で気軽に立ち寄れる店舗から、バーやラウンジに近い落ち着いた雰囲気の店舗まで、幅広いタイプがあります。</p>
-
-            <div class="flavor-cards">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🍵</span>
-                <h3 class="flavor-card-title">初めての人が知っておきたいこと</h3>
-                <ul class="flavor-list">
-                  <li><strong>普通のカフェとの違い</strong>：ドリンクに加えてシーシャ（水タバコ）を注文し、香りのついた煙をゆっくり吸って過ごすのが特徴です。</li>
-                  <li><strong>シーシャバーとの違い</strong>：明確な線引きはありませんが、カフェ寄りの店はソフトドリンク中心で一人でも入りやすく、バー寄りの店はアルコールや夜の利用が中心です。</li>
-                  <li><strong>初めてでも利用できる？</strong>：多くの店はスタッフがフレーバーを提案してくれます。甘いフルーツ系など軽めから始めれば、タバコが苦手な人でも楽しめることがあります。</li>
-                  <li><strong>料金の目安</strong>：シーシャ1台あたり2,000〜3,000円程度が中心。別途チャージやドリンク代がかかる店もあります。</li>
-                  <li><strong>利用時間の目安</strong>：1台で1〜2時間ほどゆっくり過ごせます。時間制の有無は店舗によって異なります。</li>
-                </ul>
-              </article>
-            </div>
-          </section>
-
-          <!-- シーシャの仕組み -->
-          <section class="section guide-section" id="how-it-works">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🔧</span>シーシャの仕組み</h2>
-            <p class="guide-level guide-level--mid">🍃 もっと楽しみたい人へ</p>
-            <p class="guide-lead">シーシャ（水タバコ）は、フレーバー付きの葉を炭の熱で温め、発生した煙を水に通してから吸う器具です。各パーツの役割を知っておくと、味わいの違いやスタッフの説明がよりわかりやすくなります。</p>
-
-            <div class="flavor-cards">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🏺</span>
-                <h3 class="flavor-card-title">主なパーツと役割</h3>
-                <ul class="flavor-list">
-                  <li><strong>ボウル（クレイトップ）</strong>：フレーバーを詰める陶器やシリコン製の器。素材や形状で熱の伝わり方が変わり、味に影響します。</li>
-                  <li><strong>ヒートマネジメント（HMS）</strong>：ボウルの上に載せる金属製の蓋。炭を直接フレーバーに触れさせず、熱を均一に伝える役割。アルミホイルを使う伝統的な方法もあります。</li>
-                  <li><strong>炭</strong>：フレーバーを加熱する熱源。天然ココナッツ炭が主流で、均一に燃えて雑味が少ないのが特徴です。</li>
-                  <li><strong>ステム（シャフト）</strong>：ボウルからベースへ煙を導く金属の管。長さや太さで吸い心地が変わります。</li>
-                  <li><strong>ベース（ボトル・花瓶）</strong>：水を入れるガラス製の容器。煙がここで水を通過することで冷却・ろ過され、まろやかな味わいになります。</li>
-                  <li><strong>ホース＆マウスピース</strong>：煙を口元まで運ぶ管。使い捨てのマウスピースを付けて衛生的に使います。</li>
-                  <li><strong>パージバルブ（逆止弁）</strong>：ベースに付いた弁。ホースに息を吹き込むと古い煙を排出でき、味をリフレッシュできます。</li>
-                </ul>
-              </article>
-
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">💡</span>
-                <h3 class="flavor-card-title">煙ができるまでの流れ</h3>
-                <ul class="flavor-list">
-                  <li><strong>①加熱</strong>：炭の熱がHMS（またはアルミホイル）を通じてボウル内のフレーバーを温めます。フレーバーの糖蜜やグリセリンが蒸発して煙が発生します。</li>
-                  <li><strong>②水で冷却</strong>：煙はステムを通ってベースの水中を通過。ここで冷やされ、刺激が和らぎます。</li>
-                  <li><strong>③吸引</strong>：ホースから吸うと、冷却された煙が口元に届きます。水を通すことでまろやかになり、フレーバーの香りが引き立ちます。</li>
-                </ul>
-              </article>
-            </div>
-
-            <div class="notice-box notice-box--herb guide-notice-spaced">
-              <span class="notice-box-icon notice-box-icon--top">💧</span>
-              <p><strong>ベースの水の量</strong>：ステムの先が水中に2〜3cm浸かる程度が目安です。水が多すぎると吸いにくく、少なすぎると冷却効果が下がります。店舗ではスタッフが最適な量にセットしてくれます。</p>
-            </div>
-          </section>
-
-          <!-- 吸い方 -->
-          <section class="section guide-section" id="how-to-smoke">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">💭</span>シーシャの吸い方</h2>
-            <p class="guide-level guide-level--basic">🔰 はじめての人へ</p>
-            <p class="guide-lead">シーシャはタバコや電子タバコとは吸い方が異なります。コツを押さえれば煙の量も味わいも格段に変わります。</p>
-
-            <div class="flavor-cards">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🫁</span>
-                <h3 class="flavor-card-title">基本の吸い方</h3>
-                <ul class="flavor-list">
-                  <li><strong>ゆっくり深く吸う</strong>：タバコのように短く吸わず、3〜5秒かけてゆっくり息を吸い込みます。肺に入れるイメージより、口の中に煙をためてから自然に吸い込む感覚です。</li>
-                  <li><strong>吐くときもゆっくり</strong>：口や鼻からふわっと煙を出します。勢いよく吐くと味わいが飛んでしまうので、リラックスして楽しむのがポイントです。</li>
-                  <li><strong>吸う間隔をあける</strong>：連続で吸うと炭の温度が上がりすぎて味が変わります。30秒〜1分ほど間隔をあけると、安定した味わいが続きます。</li>
-                </ul>
-              </article>
-
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🔰</span>
-                <h3 class="flavor-card-title">初心者が気をつけること</h3>
-                <ul class="flavor-list">
-                  <li><strong>体調に気を配る</strong>：めまい・吐き気・頭痛（いわゆるヤニクラ）が出ることがあります。原因はニコチンだけとは限らず、炭から出る一酸化炭素への曝露など複数の要因が考えられるため、食事や水分で確実に防げるものではありません。症状を感じたら無理に続けず、スタッフに伝えて煙のない場所で休んでください。</li>
-                  <li><strong>水分をこまめにとる</strong>：煙を吸うと喉や口が乾きやすいので、水やお茶をこまめに飲むことが大切です。</li>
-                  <li><strong>無理をしない</strong>：気分が悪くなったら吸うのをやめて、新鮮な空気を吸って休憩しましょう。スタッフに伝えれば対応してもらえます。</li>
-                  <li><strong>最初はブロンドリーフ</strong>：ニコチンが軽めのブロンドリーフから始めるのが安心です。ダークリーフは慣れてからが無難です。</li>
-                </ul>
-              </article>
-
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🎯</span>
-                <h3 class="flavor-card-title">もっと美味しく吸うコツ</h3>
-                <ul class="flavor-list">
-                  <li><strong>最初の数口は「捨て吸い」</strong>：セッティング直後は炭が安定していないため、最初の2〜3口は軽く吸って捨てるつもりで。その後から本来の味が出てきます。</li>
-                  <li><strong>吸う強さを変えてみる</strong>：強く吸えば煙量が増え、軽く吸えば風味を繊細に感じられます。フレーバーによってベストな強さが違うので、試してみてください。</li>
-                  <li><strong>長時間楽しむなら炭の交換</strong>：1時間前後で炭が弱くなることがあります。多くの店舗ではスタッフが回って交換してくれるため、自分から依頼する必要は稀です。味が落ちてもすぐに戻らない場合は、遠慮なく声をかけてもよいでしょう。</li>
-                </ul>
-              </article>
-
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">👃</span>
-                <h3 class="flavor-card-title">煙を鼻から出す（レトロヘイル）</h3>
-                <ul class="flavor-list">
-                  <li><strong>レトロヘイルとは</strong>：口から吸った煙を鼻へゆっくり抜く吸い方です。香りは鼻で感じ取る部分が大きいため、同じフレーバーでも印象が変わることがあります。</li>
-                  <li><strong>やり方</strong>：煙を口に含んだら口を閉じ、力まずゆっくり鼻へ流します。肺まで深く入れる必要はありません。</li>
-                  <li><strong>勢いよく出さない</strong>：一気に出すと香りを感じにくく、刺激も強くなります。細く長く抜くほうが香りは分かりやすくなります。</li>
-                  <li><strong>少量から試す</strong>：慣れないうちは刺激を感じることがあります。ごく少量から試し、無理に続けないでください。</li>
-                  <li><strong>うまくいかないときは</strong>：まずは<a href="#how-to-smoke">基本の吸い方</a>に戻り、軽く吸うところから整えてみてください。熱が強すぎると刺激が出やすいので、スタッフに熱の調整を相談するのも有効です。</li>
-                </ul>
-              </article>
-            </div>
-          </section>
-
-          <!-- シーシャカフェの利用ガイド -->
-          <section class="section guide-section" id="cafe-guide">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🏠</span>シーシャカフェの利用ガイド</h2>
-            <p class="guide-level guide-level--basic">🔰 はじめての人へ</p>
-            <p class="guide-lead">初めてシーシャカフェに行くときは、流れや料金体系がわからず不安になりがち。基本的な利用の流れとマナーを押さえておけば、リラックスして楽しめます。</p>
-
-            <div class="flavor-cards">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🚶</span>
-                <h3 class="flavor-card-title">入店から退店までの流れ</h3>
-                <ul class="flavor-list">
-                  <li><strong>①入店・受付</strong>：人数を伝えます。予約制の店舗もあるので、事前に確認すると安心です。年齢確認（身分証の提示）を求められる場合があります。</li>
-                  <li><strong>②フレーバー選び</strong>：メニューから好みのフレーバーを選びます。迷ったらスタッフに「甘め」「さっぱり」「おすすめ」など希望を伝えると提案してもらえます。</li>
-                  <li><strong>③ドリンク注文</strong>：多くの店舗はワンドリンク制です。ソフトドリンク・お茶・アルコールなどから選べます。</li>
-                  <li><strong>④セッティング</strong>：スタッフがシーシャを準備します。炭を置いて煙が出始めたら準備完了。最初の数口は軽く吸って味を確認しましょう。</li>
-                  <li><strong>⑤楽しむ</strong>：会話や読書、作業をしながらゆっくり楽しみます。炭の交換は多くの店舗でスタッフが回って対応します。追加のフレーバーを試したいときはスタッフに相談しましょう。</li>
-                  <li><strong>⑥退店・お会計</strong>：時間制の場合は終了時間を確認。片付けはスタッフが行います。</li>
-                </ul>
-              </article>
-
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon" id="price">
-                <span class="flavor-card-icon flavor-card-icon--large">💰</span>
-                <h3 class="flavor-card-title">料金体系の目安</h3>
-                <div class="guide-fee-structure">
-                  <div class="guide-fee-total">
-                    <p class="guide-fee-total-label">トータル利用料金の目安</p>
-                    <p class="guide-fee-total-body">シーシャを2〜3人で1台シェアし、チャージ（席料）とワンドリンクまで含めた場合、多くの店舗では<strong>お一人あたりおおよそ2,000〜4,500円前後</strong>が目安です。1台占有・プレミアム銘柄・延長・複数台利用・ドリンクをアルコール中心にするなど、条件が重なるとこの目安を超えることもあります。</p>
-                  </div>
-                  <div class="guide-fee-breakdown">
-                    <p class="guide-fee-breakdown-label">内訳の目安（上記トータルの内訳イメージ）</p>
-                    <ul class="flavor-list guide-fee-breakdown-list">
-                      <li><strong>シーシャ代</strong>：1台あたり 1,500〜3,500円程度が一般的。ダークリーフやプレミアム銘柄は追加料金になる店舗もあります。</li>
-                      <li><strong>チャージ・席料</strong>：500〜1,000円程度の席料を設けている店舗が多いです（人数分・1グループ1回など店舗により異なります）。</li>
-                      <li><strong>ドリンク</strong>：ワンドリンク制（500〜800円程度）が主流。飲み放題プランがある店舗も。</li>
-                    </ul>
-                  </div>
-                  <div class="guide-fee-notes">
-                    <p class="guide-fee-notes-label">利用形態</p>
-                    <ul class="flavor-list guide-fee-notes-list">
-                      <li><strong>時間制・フリータイム</strong>：1時間〜の時間制やフリータイム制など、滞在のルールは店舗により大きく異なります。延長料金が発生する場合もあるので、入店時やメニューで確認すると安心です。</li>
-                      <li><strong>シェア</strong>：1台を2〜3人でシェアするのが一般的です。人数分のマウスピースを用意してもらえます。料金は「1台あたり＋人数分のチャージ・ドリンク」など、店舗ごとのルールを確認してください。</li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🤝</span>
-                <h3 class="flavor-card-title">マナーとエチケット</h3>
-                <ul class="flavor-list">
-                  <li><strong>マウスピースを使う</strong>：衛生のため、個人用の使い捨てマウスピースを使います。ほとんどの店舗で提供されます。</li>
-                  <li><strong>炭や器具に触らない</strong>：炭の調整やボウルの操作はスタッフに任せましょう。火傷や器具の破損を防げます。</li>
-                  <li><strong>ホースは丁寧に扱う</strong>：引っ張ったり床に置いたりせず、テーブルの上やスタンドに戻しましょう。</li>
-                  <li><strong>煙の方向に配慮</strong>：隣のテーブルに向かって煙を吐かないよう意識しましょう。</li>
-                  <li><strong>長時間の占有に注意</strong>：混雑時は適度な時間で切り上げる配慮も大切です。</li>
-                </ul>
-              </article>
-            </div>
-          </section>
-
-          <!-- 葉の種類（ブロンド／ダーク／シガー） -->
-          <section class="section guide-section" id="leaf-types">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🌿</span>葉の種類（ブロンド・ダーク・シガーリーフ）</h2>
-            <p class="guide-level guide-level--deep">🎓 深く知りたい人へ</p>
-            <p class="guide-lead">シーシャフレーバーのベースになるタバコの葉は、加工方法と産地・品種によって分かれます。広く流通しているのは「ブロンドリーフ」と「ダークリーフ」の2種類で、これに葉巻用の葉を使った「シガーリーフ」を加えた3分類で語られることもあります。見た目・ニコチン・味わい・熱耐性が異なるため、選び方や詰め方も変わります。</p>
-
-            <details class="guide-collapse">
-            <summary class="guide-collapse-summary">3種の違い・ダークリーフの種類・シガーリーフを読む</summary>
-            <p class="guide-note guide-notice-spaced">強さの目安は <strong>シガー ＞ ダーク ＞ ブロンド</strong>。ただしダークの中にシガーより重い銘柄もあり、絶対的な順序ではありません。</p>
-            <div class="flavor-cards">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🌾</span>
-                <h3 class="flavor-card-title">ブロンドリーフ</h3>
-                <ul class="flavor-list">
-                  <li><strong>別名・原料</strong>：バージニア種。明るい黄〜オレンジ色で、世界のタバコ生産の約40％を占める。</li>
-                  <li><strong>加工</strong>：洗浄してニコチン除去。糖蜜・はちみつで風味付けし、ニコチンは少なめに仕上げる。</li>
-                  <li><strong>ニコチン</strong>：低い。葉で約0.5〜3.5％、製品はほぼノンに近いものも。キックは穏やか。</li>
-                  <li><strong>味・香り</strong>：軽く甘い。フレーバーが前面に出やすく、吸いやすい。</li>
-                  <li><strong>熱耐性</strong>：低い。焦げやすいので低温・フラッフパック向き。</li>
-                </ul>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🍂</span>
-                <h3 class="flavor-card-title">ダークリーフ</h3>
-                <ul class="flavor-list">
-                  <li><strong>別名・原料</strong>：バーリー・ブラウンバージニア等。茶〜黒っぽい色で、ブロンドより色が濃い。</li>
-                  <li><strong>加工</strong>：未洗浄・発酵・風乾が中心。ニコチンが残りやすく、ブロンドより強い仕上がりになる。</li>
-                  <li><strong>ニコチン</strong>：高い。キック（刺激感）が強く、ブロンドよりニコチン量が多い。</li>
-                  <li><strong>味・香り</strong>：芳醇で深みがある。タバコ感があり、同じフレーバーでもブロンドよりコクが出る。</li>
-                  <li><strong>熱耐性</strong>：高い。高熱に耐え、ダンサー（詰め詰め）で長く楽しめる。ブロンドと混ぜて調整する人も。</li>
-                </ul>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🚬</span>
-                <h3 class="flavor-card-title">シガーリーフ</h3>
-                <ul class="flavor-list">
-                  <li><strong>別名・原料</strong>：葉巻用のタバコ葉。カリブ海〜中南米産が中心で、濃い茶色。</li>
-                  <li><strong>加工</strong>：発酵後に長期熟成。洗浄はせず、熟成で酸味やえぐみが和らぐ。</li>
-                  <li><strong>ニコチン</strong>：とても高い。一般に「シガー＞ダーク＞ブロンド」と言われる。</li>
-                  <li><strong>味・香り</strong>：ウッディで重厚。土や革を思わせる香りと、ナッツの香ばしさ。</li>
-                  <li><strong>熱耐性</strong>：とても高い。葉が肉厚で高温に耐え、長持ちしやすい。</li>
-                </ul>
-              </article>
-            </div>
-
-            <h3 class="guide-subtitle"><span class="guide-subtitle-icon">🍂</span>ダークリーフの種類</h3>
-            <p class="guide-lead">ダークリーフは「茶色や黒っぽい葉のタバコ」の総称で、品種や乾燥方法でさらに分かれます。</p>
-            <div class="flavor-cards flavor-cards--dark">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🌿</span>
-                <h3 class="flavor-card-title">バーリー（Burley）</h3>
-                <p class="flavor-card-desc">ダーク系で最も普及。風乾され糖分が除かれるため、葉巻を思わせる香りと、やや暗く強い煙が特徴。ニコチンは葉で約1.5〜4.5％。アメリカ・中米・ウガンダ・インドネシアなどで生産。世界生産の約11％。</p>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🍃</span>
-                <h3 class="flavor-card-title">ブラウンバージニア（Brown Virginia）</h3>
-                <p class="flavor-card-desc">主にフィリピン・インドネシアで栽培。空気乾燥などの特別な発酵プロセスで、中〜濃い茶色と独特の香りに。通常のバージニアより味・香りがはっきりしている。</p>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🔥</span>
-                <h3 class="flavor-card-title">火乾燥タバコ（Fire dried）</h3>
-                <p class="flavor-card-desc">葉を燻製のようにゆっくり火で乾燥させる製法。使う木の種類が仕上がりの味・特性に影響する。色も暗くなり、ダークリーフの一種として扱われる。</p>
-              </article>
-            </div>
-
-            <h3 class="guide-subtitle"><span class="guide-subtitle-icon">🚬</span>シガーリーフ</h3>
-            <p class="guide-lead">葉巻（シガー）用に発酵・熟成させたタバコ葉を原料にしたフレーバーで、ブロンド・ダークに続く第三の分類として扱われることがあります。取り扱いは店舗によって異なるため、置いているかどうかは事前に確認しておくと確実です。</p>
-            <div class="flavor-cards flavor-cards--dark">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🌎</span>
-                <h3 class="flavor-card-title">原料と作り方</h3>
-                <p class="flavor-card-desc">キューバ・ドミニカ共和国・ニカラグアなど、<strong>カリブ海から中南米の葉巻産地</strong>の葉が中心です。数週間の発酵のあと、半年から数年単位で熟成させるものもあります。ニコチンを抜く洗浄は行いませんが、熟成の過程で角が取れ、酸味やえぐみは和らぐとされます。葉巻と同じように<strong>葉の部位でも強さが変わり</strong>、強い順にリジェロ・セコ・ボラドと呼ばれます。銘柄名に部位が書かれていることもあります。</p>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🍫</span>
-                <h3 class="flavor-card-title">味と香り</h3>
-                <p class="flavor-card-desc">ウッディでスパイシー、土や革を思わせる香りに、ナッツのような香ばしさが重なります。煙質がクリーミーで重厚なのが特徴です。<strong>香料を加えない「ノンアロマ」と、香料付きの「アロマ」があり</strong>、後者にはフルーツ系やスイーツ系も存在します。「シガーリーフ＝甘くない」とは限らないので、好みの方向はメニューやスタッフに確認してください。</p>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">💪</span>
-                <h3 class="flavor-card-title">強さと吸い心地</h3>
-                <p class="flavor-card-desc">ニコチンは3種の中で最も強いとされ、一般に<strong>「シガー＞ダーク＞ブロンド」</strong>と言われます（ダークの中にシガーより重い銘柄もあるため、絶対的な順序ではありません）。一方で<strong>強さと吸い心地は別</strong>で、上質なものは重さのわりに喉へ刺さりにくく滑らかだと評されます。<strong>「マイルドに感じる＝軽い」ではない</strong>点に注意してください。</p>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">💴</span>
-                <h3 class="flavor-card-title">料金と頼み方</h3>
-                <p class="flavor-card-desc">原料が高価なうえ流通量も限られるため、<strong>通常のフレーバーより値段が高くなります</strong>。追加料金やプレミアム扱いの店舗が多いので、注文前にメニューで確認しておくと安心です。<strong>初めての一台には向きません。</strong>試すなら、ブロンドやダークで好みの強さを掴んでから、<strong>ブロンドと混ぜて量を抑えたミックス</strong>で少量から。熱の入れすぎで苦みが出やすい葉なので、<strong>好みの方向（重め・軽め）を伝えて作ってもらう</strong>のが確実です。</p>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🏷</span>
-                <h3 class="flavor-card-title">主な銘柄</h3>
-                <p class="flavor-card-desc">Bonche（ボンチェ）、KRAKEN（クラーケン）、DOGMA（ドグマ）、WTO、JENT、Trofimoff's などがシガーリーフの銘柄として知られています。ロシア発のブランドが多く、同じシガーリーフでも銘柄ごとに煙質や香りの方向がかなり違います。取り扱い銘柄は店舗によって大きく異なります。</p>
-              </article>
-            </div>
-            <p class="guide-note">※シガーリーフは銘柄ごとの差が大きく、ニコチン量や強さについて一般的な数値の目安を示すことは困難です。同じ「シガーリーフ」でも銘柄によって煙質や香りの方向は大きく変わります。</p>
-
-            <div class="notice-box notice-box--warning guide-notice-spaced">
-              <h3 class="notice-box-title"><span class="notice-box-icon">⚠️</span>ダークリーフ・シガーリーフを試すときの注意</h3>
-              <p><strong>ヤニクラ</strong>：めまい・吐き気・頭痛が出ることがあります。原因はニコチンだけとは限らず、炭から出る一酸化炭素への曝露など複数の要因が考えられるため、特定の対策で確実に防げるものではありません。症状を感じたら、<strong>無理に続けず、スタッフに伝えて、煙のない場所で休んでください。強い症状や長引く症状があるときは医療機関へ相談してください。</strong>慣れていない方は吸うペースをゆっくりに、スタッフに「初めてのダーク」「初めてのシガー」と伝えて、ブロンドやノンニコチンと混ぜて量を調整してもらうとよいでしょう。</p>
-            </div>
-            <p class="guide-note">※「ダークリーフ＝必ずニコチン強・熱強い」とは限りません。銘柄・製造方法により差があります。初めてのダークは少量から、またはブロンドと混ぜて試すと安心です。</p>
-            </details>
-          </section>
-
-          <!-- フレーバーの種類 -->
-          <section class="section guide-section" id="flavor-categories">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🍇</span>フレーバーの種類</h2>
-            <p class="guide-lead">シーシャの味の中心になるのは、葉に加えられたフレーバーの香りです。甘さを感じるものが多く、フルーツ系からデザート系、ドリンク系まで幅広くあります。タバコ葉を使う製品が多いため無味ではありませんが、印象を決めるのは加えられた香りのほうです。なお同じフレーバー名でも、銘柄や熱の管理によって甘さの出方や香りの立ち方が変わることがあります。</p>
-            <p class="guide-level guide-level--mid">🍃 もっと楽しみたい人へ</p>
-            <div class="guide-grid">
-              <article class="flavor-card">
-                <span class="flavor-card-icon">🍇</span>
-                <h3 class="flavor-card-title">フルーツ系</h3>
-                <p class="flavor-card-desc">最も種類が多く、初心者にも人気のカテゴリ。甘みと香りが華やかで、ブロンドリーフとの相性が抜群です。単体でも美味しく、ミントやクリーム系と混ぜると味の幅が広がります。</p>
-                <p class="flavor-card-examples">定番：グレープ（王道の甘さ）、マンゴー（トロピカルで濃厚）、ピーチ（上品な甘み）、ウォーターメロン（さっぱり系）、ブルーベリー（ベリーの酸味）、ダブルアップル（中東の定番、アニスの風味）</p>
-              </article>
-              <article class="flavor-card">
-                <span class="flavor-card-icon">🌿</span>
-                <h3 class="flavor-card-title">ミント・ハーブ系</h3>
-                <p class="flavor-card-desc">清涼感が特徴で、単体でもミックスのアクセントとしても万能。他のフレーバーに少し加えるだけで後味がすっきりし、長時間セッションでも飽きにくくなります。</p>
-                <p class="flavor-card-examples">定番：ミント（万能な清涼感）、スーパーミント（強冷感）、スピアミント（甘めの清涼感）、レモンミント（柑橘×冷涼の人気ミックス）、ガム（甘いミント菓子風）</p>
-              </article>
-              <article class="flavor-card">
-                <span class="flavor-card-icon">🍰</span>
-                <h3 class="flavor-card-title">デザート・スイーツ系</h3>
-                <p class="flavor-card-desc">甘く濃厚な香りでリラックスしたいときにぴったり。ミルク・クリーム系と組み合わせると、まるでスイーツを味わっているような贅沢な煙になります。食後のシーシャにも人気。</p>
-                <p class="flavor-card-examples">定番：バニラ（ブレンドの土台に最適）、チョコレート（ビターな深み）、キャラメル（香ばしい甘さ）、チーズケーキ（濃厚クリーミー）、ミルク（まろやかさをプラス）</p>
-              </article>
-              <article class="flavor-card">
-                <span class="flavor-card-icon">🍋</span>
-                <h3 class="flavor-card-title">シトラス・フローラル系</h3>
-                <p class="flavor-card-desc">さっぱりとした柑橘系や、華やかな花の香りが楽しめるカテゴリ。甘さ控えめで軽やかな味わいが多く、ミックスの土台にも使いやすいのが特徴です。</p>
-                <p class="flavor-card-examples">定番：レモン（爽快でミックス向き）、オレンジ（ジューシーな甘酸っぱさ）、ライチ（上品な芳香）、ローズ（中東テイストの華やかさ）、ジャスミン（繊細な花の香り）</p>
-              </article>
-              <article class="flavor-card">
-                <span class="flavor-card-icon">🌙</span>
-                <h3 class="flavor-card-title">スパイス・ドリンク系</h3>
-                <p class="flavor-card-desc">紅茶・コーヒー・スパイスなど、落ち着いた大人の味わい。ダークリーフとの相性が特に良く、葉のコクとスパイスの複雑さが重なって奥深い煙になります。</p>
-                <p class="flavor-card-examples">定番：アールグレイ（茶葉のベルガモット香）、チャイ（スパイスティー風）、コーヒー（ほろ苦い深み）、シナモン（温かみのある甘辛）、カルダモン（エキゾチックな香り）</p>
-              </article>
-            </div>
-
-            <div class="guide-cta">
-              <p class="guide-cta-text">どれから試すか迷ったら、好みに合うミックスをAIが提案します。</p>
-              <a href="/sommelier" class="guide-cta-btn">フレーバー相談（無料）を試す →</a>
-            </div>
-          </section>
-
-          <!-- 銘柄・ブランド -->
-          <section class="section guide-section" id="brands">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🏷</span>主な銘柄・ブランド</h2>
-            <p class="guide-level guide-level--deep">🎓 深く知りたい人へ</p>
-            <p class="guide-lead">店舗や通販でよく見かけるブランドの目安です。ブロンド中心の定番から、ダークやノンニコチンまで。国内取扱いは店・時期により変動します。</p>
-            <details class="guide-collapse">
-            <summary class="guide-collapse-summary">6ブランドの特徴を読む</summary>
-            <div class="guide-grid guide-grid--brands">
-              <article class="flavor-card flavor-card--brand">
-                <span class="flavor-card-icon flavor-card-icon--brand">🌍</span>
-                <h3 class="flavor-card-title">Al Fakher（アルファーヘル）</h3>
-                <p class="flavor-card-desc">中東発の世界的定番。ブロンド中心で、ミント・ダブルアップル・グレープ・ピーチなど幅広い。店舗でもよく置かれている。</p>
-              </article>
-              <article class="flavor-card flavor-card--brand">
-                <span class="flavor-card-icon flavor-card-icon--brand">🇺🇸</span>
-                <h3 class="flavor-card-title">Fumari（フマリ）</h3>
-                <p class="flavor-card-desc">アメリカのブロンド系。フレーバーがはっきりして吸いやすく人気。レッドグミ、アンブロシアなど個性的なラインナップ。</p>
-              </article>
-              <article class="flavor-card flavor-card--brand">
-                <span class="flavor-card-icon flavor-card-icon--brand">⭐</span>
-                <h3 class="flavor-card-title">Starbuzz（スターバズ）</h3>
-                <p class="flavor-card-desc">アメリカのブロンド系。ブルーミストなど定番フレーバーが多く、煙量・香りがしっかりしている。</p>
-              </article>
-              <article class="flavor-card flavor-card--brand">
-                <span class="flavor-card-icon flavor-card-icon--brand">🍂</span>
-                <h3 class="flavor-card-title">Trifecta（トリフェクタ）</h3>
-                <p class="flavor-card-desc">アメリカの小規模生産。ブロンド（Blonde）とダーク（Dark）の両ライン。ダークはバーリー系でキックはTangiersより控えめと言われる。P3、Twice the Ice、Peppermint Shakeなど人気。</p>
-              </article>
-              <article class="flavor-card flavor-card--brand">
-                <span class="flavor-card-icon flavor-card-icon--brand">🍋</span>
-                <h3 class="flavor-card-title">DOZAJ（ドザージ）</h3>
-                <p class="flavor-card-desc">アイス、キャラメル、アイスクリームレモン、ライム、ミルク、バニラなど。日本でも店舗で見かけることがある。</p>
-              </article>
-              <article class="flavor-card flavor-card--brand">
-                <span class="flavor-card-icon flavor-card-icon--brand">🌱</span>
-                <h3 class="flavor-card-title">その他・ノンニコチン</h3>
-                <p class="flavor-card-desc">Afzal、Mazaya、DeCloud、Hydro Herbal（ノンニコチン・ノンタール）、ChillCloud、Cobra など。ノンニコチンはタバコの代わりにハーブ・青リンゴ等を使用した製品。</p>
-              </article>
-            </div>
-            </details>
-          </section>
-
-          <!-- パッキングと熱管理 -->
-          <section class="section guide-section" id="packing-heat">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">📦</span>パッキングと熱管理</h2>
-            <p class="guide-level guide-level--deep">🎓 深く知りたい人へ</p>
-            <p class="guide-lead">葉の種類によって「詰め方」と「熱の当て方」が変わります。ブロンドは焦げやすいのでフラッフ（ふんわり）、ダークはダンサー（詰め詰め）で高熱に耐えさせることが多いです。</p>
-            <details class="guide-collapse">
-            <summary class="guide-collapse-summary">詰め方と熱管理のコツを読む</summary>
-            <div class="flavor-cards flavor-cards--packing">
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">☁️</span>
-                <h3 class="flavor-card-title">詰め方の基本</h3>
-                <ul class="flavor-list">
-                  <li><strong>フラッフパック</strong>：ふんわり盛る。ブロンド向き。熱耐性が低いので焦げにくくする。</li>
-                  <li><strong>ダンサー（セミダンサー）</strong>：やや詰めて均一に。ダーク向き。高熱に耐え、キックと煙量を出しやすい。</li>
-                  <li><strong>混ぜ方</strong>：練り合わせ／区画分け／層にして盛る、の3パターン。層にすると時間で味の変化を楽しめる。</li>
-                </ul>
-              </article>
-              <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-                <span class="flavor-card-icon flavor-card-icon--large">🔥</span>
-                <h3 class="flavor-card-title">熱管理のポイント</h3>
-                <p class="flavor-card-desc">伝導（炭→ボウル→フレーバー）、対流（吸引時の空気流）、放射（炭の輻射熱）の3つが関係。ブロンドは低温・少なめの炭、ダークはやや高めの熱で長く引き出す。HMS（ヒートマネジメント）の蓋で調整する店舗も多い。</p>
-              </article>
-            </div>
-            </details>
-          </section>
-
-          <!-- ノンニコチン・代替品 -->
-          <section class="section guide-section" id="non-nicotine">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">🌱</span>ノンニコチン・代替品</h2>
-            <p class="guide-level guide-level--basic">🔰 はじめての人へ</p>
-            <p class="guide-lead">タバコの葉を使わず、青リンゴ・ハイビスカス・サトウキビの葉などに香料・糖蜜で味付けしたもの。ニコチン・タールを避けたい人や、ダークと混ぜて量を調整するときにも使われます。</p>
-            <div class="notice-box notice-box--herb">
-              <span class="notice-box-icon notice-box-icon--top">🌿</span>
-              <p><strong>Hydro Herbal（ハイドロハーバル）</strong>：アメリカ産。ノンニコチン・ノンタールで煙と味がしっかりしており、フレーバー種類も多い。</p>
-              <p><strong>DeCloud、Tabu など</strong>：同様にノンニコチン系。甘めのフルーツ・お菓子系ミックスに向く。初めてのダークと組み合わせて「ブロンド＋ノンニコ＋少量ダーク」から試す方法もおすすめ。</p>
-            </div>
-            <div class="guide-cta">
-              <p class="guide-cta-text">ニコチンを含まないフレーバーの詳しい解説と、取り扱いのあるお店をまとめています。</p>
-              <a href="/feature/non-nicotine" class="guide-cta-btn">ノンニコチンのシーシャを見る →</a>
-            </div>
-          </section>
-
-          <!-- 楽しみ方のヒント -->
-          <section class="section guide-tips" id="tips">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">💡</span>楽しみ方のヒント</h2>
-            <p class="guide-level guide-level--mid">🍃 もっと楽しみたい人へ</p>
-            <div class="guide-tips-content">
-              <div class="guide-tips-block">
-                <h3 class="guide-tips-heading">ミックスの注文</h3>
-                <p>複数フレーバーを「半々」「〇：△」の割合で注文できる店がほとんどです。「グレープとミントを半々」「ストロベリー多めで」など、好みを伝えてブレンドしてもらえます。3種類以上を混ぜるミックスも可能な店舗が多いので、メニューやスタッフに確認してみてください。</p>
-              </div>
-              <div class="guide-tips-block">
-                <h3 class="guide-tips-heading">初めて選ぶとき</h3>
-                <p>ブロンドのフルーツ系（グレープ、ピーチ、マンゴーなど）やミント系が吸いやすく人気です。スタッフおすすめや「初めてセット」「人気メニュー」を聞くと失敗しにくいです。甘め・さっぱり・ミント効きなど、好きな味のイメージを伝えると合わせやすいフレーバーを提案してもらえます。</p>
-              </div>
-              <div class="guide-tips-block">
-                <h3 class="guide-tips-heading">ダークリーフを試すとき</h3>
-                <p>ニコチンが強めなので、最初は少量から、またはブロンドやノンニコチンフレーバーと混ぜて慣らすのがおすすめです。「初めてダークを試したい」とスタッフに伝えると、量やブレンドを調整してくれます。吸うペースをゆっくりにし、水分をこまめにとると安心です。</p>
-              </div>
-              <div class="guide-tips-block">
-                <h3 class="guide-tips-heading">味の変化を楽しむ</h3>
-                <p>複数フレーバーを「層にして盛る」と、時間経過で味が変わっていきます。最初は上のフレーバー、その後は下のフレーバーが効いてくるなど、1本で変化を楽しめます。店舗によっては層盛りや「味の変化が楽しめるブレンド」をメニューにしている場合もあります。</p>
-              </div>
-              <div class="guide-tips-block">
-                <h3 class="guide-tips-heading">店舗で相談するコツ</h3>
-                <p>「甘い系が好き」「ミントを効かせたい」「ダークを少し混ぜてみたい」など、希望を一言添えるとスムーズです。喫煙時間の目安（1時間〜など）や、人数に応じた本数・メニューの案内も受けられます。体調が悪くなったら無理せず休憩し、スタッフに伝えましょう。</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- よくある質問 -->
-          <section class="section guide-section" id="faq">
-            <h2 class="section-title section-title--icon"><span class="section-title-icon">❓</span>よくある質問</h2>
-            <p class="guide-level guide-level--basic">🔰 はじめての人へ</p>
-            <div class="guide-faq">
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">シーシャカフェとは何ですか？</summary>
-                <p class="guide-faq-a">シーシャカフェは、水タバコとも呼ばれるシーシャを、ドリンクや会話とともにゆっくり楽しめるお店です。一人で気軽に立ち寄れるカフェ寄りの店舗から、アルコールを提供するバーやラウンジに近い店舗まで幅広くあります。料金はシーシャ1台あたり2,000〜3,000円程度が中心で、1〜2時間ほど過ごせます。初めての方はスタッフが好みに合わせてフレーバーを提案してくれる店が多いです。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">シーシャはどんな味がしますか？</summary>
-                <p class="guide-faq-a">味の中心になるのは、シーシャ用の葉に加えられたフレーバーの香りです。ピーチやマンゴーなどのフルーツ系、ミント系、チョコやバニラなどのデザート系、紅茶やコーラなどのドリンク系まで幅広く、甘さを感じるものが多くあります。タバコ葉を使う製品が多いため無味ではありませんが、印象を決めるのは加えられた香りのほうです。同じフレーバー名でも銘柄や熱の管理によって甘さの出方や香りの立ち方が変わることがあり、吸い始めと後半で感じ方が変わることもあります。系統ごとの特徴は<a href="#flavor-categories">フレーバーの種類</a>をご覧ください。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">シーシャの煙を鼻から出すとどうなりますか？（レトロヘイル）</summary>
-                <p class="guide-faq-a">口から吸った煙を鼻へゆっくり抜く吸い方を、レトロヘイルと呼びます。香りは鼻で感じ取る部分が大きいため、同じフレーバーでも印象が変わることがあります。やり方は、煙を口に含んでから口を閉じ、力まずゆっくり鼻へ流すだけです。勢いよく出すと香りを感じにくく、刺激も強くなります。慣れないうちは刺激を感じることがあるので、ごく少量から試し、無理に続けないでください。うまくいかないときは、<a href="#how-to-smoke">吸い方</a>の基本に戻って、まずは軽く吸うところから整えるのがおすすめです。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">シーシャは1回いくらくらいかかりますか？</summary>
-                <p class="guide-faq-a">シーシャを2〜3人で1台シェアし、チャージ（席料）とワンドリンクまで含めた場合、多くの店舗では<strong>お一人あたりおおよそ2,000〜4,500円前後</strong>が目安です。1台を占有する、プレミアム銘柄を選ぶ、延長する、ドリンクをアルコール中心にするといった条件が重なると、この目安を超えることもあります。詳しい内訳は<a href="#price">料金体系の目安</a>をご覧ください。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">シーシャ1台の値段はいくらですか？</summary>
-                <p class="guide-faq-a">シーシャ代は<strong>1台あたり1,500〜3,500円程度</strong>が一般的です。ダークリーフやプレミアム銘柄は追加料金になる店舗もあります。これに加えて、チャージ・席料が500〜1,000円程度、ドリンクがワンドリンク制で500〜800円程度かかる店舗が多く、合計が支払額になります。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">シーシャバーの料金相場はどのくらいですか？</summary>
-                <p class="guide-faq-a">カフェ寄りの店舗でもバー寄りの店舗でも、「シーシャ代＋チャージ・席料＋ドリンク」という基本の構成は同じです。ただしバー寄りの店舗はアルコール中心の利用になりやすいぶん、総額は上がりやすくなります。また1時間〜の時間制かフリータイム制か、延長料金があるかは店舗によって大きく異なるため、入店時やメニューで確認すると安心です。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">タバコを吸わない人でもシーシャを楽しめますか？</summary>
-                <p class="guide-faq-a">楽しめます。ニコチンの軽いブロンドリーフや、ニコチンゼロのノンニコチンフレーバーもあります。フルーツやスイーツ系の香りを楽しむ感覚で利用する方も多いです。ただし、ノンニコチンでも煙を吸う行為自体のリスクはゼロではないため、体調と相談しながら楽しみましょう。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">未成年でも利用できますか？</summary>
-                <p class="guide-faq-a">シーシャはたばこ製品にあたるため、20歳未満の方は利用できません。多くの店舗で年齢確認（身分証の提示）が行われます。ノンニコチン製品であっても、店舗によっては20歳未満の入店自体を断っている場合があります。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">1台でどのくらいの時間楽しめますか？</summary>
-                <p class="guide-faq-a">一般的に1台で約45分〜1時間半程度です。持続時間はボウルやフレーバー、熱の管理によっても変わります。炭の交換や熱の調整で、もう少し楽しめることもあります。多くの店舗ではスタッフが回って交換してくれるため、自分から依頼する必要は稀です。味が戻らないときは遠慮なく声をかけてもよいでしょう。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">何人で1台をシェアできますか？</summary>
-                <p class="guide-faq-a">2〜3人で1台をシェアするのが一般的です。それ以上の人数の場合は2台に分けた方が、待ち時間なくゆっくり楽しめます。グループ向けプランがある店舗もあります。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">一人でも入りやすいですか？</summary>
-                <p class="guide-faq-a">もちろんです。一人で読書・作業・リラックスしながら利用する方は多いです。カウンター席や一人利用向けの席を用意している店舗もあります。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">「ヤニクラ」とは何ですか？</summary>
-                <p class="guide-faq-a">シーシャを吸っているときに起きる、めまい・吐き気・頭痛などの体調変化を指す言葉です。原因はニコチンだけとは限らず、炭から出る一酸化炭素への曝露など複数の要因が考えられます。そのため、食事や水分の摂取といった特定の対策で確実に防げるものではありません。症状を感じたら、無理に続けず、スタッフに伝えて、煙のない場所で休んでください。強い症状や長引く症状があるときは医療機関に相談してください。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">フレーバーは途中で変えられますか？</summary>
-                <p class="guide-faq-a">多くの店舗では、追加料金でフレーバーの交換（台の入れ替え）ができます。「途中で違う味も試したい」とスタッフに相談してみてください。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">服や髪に匂いはつきますか？</summary>
-                <p class="guide-faq-a">紙タバコほど強くはありませんが、長時間いると甘い香りが服や髪に残ることがあります。気になる方は換気の良い店舗を選んだり、上着を脱いでおくとよいでしょう。</p>
-              </details>
-              <details class="guide-faq-item">
-                <summary class="guide-faq-q">予約は必要ですか？</summary>
-                <p class="guide-faq-a">予約なしで利用できる店舗が多いですが、週末の夜など混雑する時間帯は予約しておくと安心です。席数が少ない店舗やイベント時は予約推奨の場合もあります。</p>
-              </details>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-      <nav class="area-links-section">
-        <p class="area-links-heading">エリアからシーシャカフェを探す</p>
-        <div class="area-links-grid">
-          <a href="/area/shibuya">渋谷</a>
-          <a href="/area/shinjuku">新宿</a>
-          <a href="/area/ikebukuro">池袋</a>
-          <a href="/area/roppongi">六本木</a>
-          <a href="/area/yokohama">横浜</a>
-          <a href="/area/osaka">大阪</a>
-          <a href="/area/umeda">梅田</a>
-          <a href="/area/shinsaibashi">心斎橋・なんば</a>
-          <a href="/area/kobe">神戸</a>
-          <a href="/area/nagoya">名古屋</a>
-          <a href="/area/sakae">栄</a>
-          <a href="/area/kyoto">京都</a>
-          <a href="/area/hiroshima">広島</a>
-          <a href="/area/fukuoka">福岡</a>
-          <a href="/area/tenjin">天神</a>
-          <a href="/area/sapporo">札幌</a>
-          <a href="/area/sendai">仙台</a>
-          <a href="/area/okinawa">沖縄</a>
-        </div>
-      </nav>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p class="footer-logo">SHISHA CAFE JAPAN</p>
-      <p class="footer-nav"><a href="/">トップ</a>｜<a href="/search">店舗検索</a>｜<a href="/ranking">ランキング</a>｜<a href="/sommelier">フレーバー相談</a>｜<a href="/terms">利用規約</a>｜<a href="/privacy">プライバシーポリシー</a></p>
-      <p class="footer-copy">掲載情報は参考です。詳細は各店舗へお問い合わせください。</p>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      var menuBtn = document.querySelector('.menu-btn');
-      var nav = document.querySelector('.nav');
-      if (menuBtn && nav) {
-        menuBtn.addEventListener('click', function () {
-          var expanded = menuBtn.getAttribute('aria-expanded') !== 'true';
-          menuBtn.setAttribute('aria-expanded', expanded);
-          nav.classList.toggle('is-open', expanded);
-        });
-      }
-
-      var guideOffsetRaf = null;
-      function syncGuideStickyOverlap() {
-        var root = document.documentElement;
-        if (!window.matchMedia('(max-width: 900px)').matches) {
-          root.style.removeProperty('--guide-sticky-overlap');
-          return;
-        }
-        var toc = document.querySelector('.guide-toc');
-        if (!toc) return;
-        var bottom = toc.getBoundingClientRect().bottom;
-        root.style.setProperty('--guide-sticky-overlap', Math.ceil(bottom + 10) + 'px');
-      }
-      function scheduleSyncGuideStickyOverlap() {
-        if (guideOffsetRaf) return;
-        guideOffsetRaf = requestAnimationFrame(function () {
-          guideOffsetRaf = null;
-          syncGuideStickyOverlap();
-        });
-      }
-
-      var tocNav = document.getElementById('guide-toc-nav');
-      var tocToggle = document.getElementById('guide-toc-toggle');
-      var tocHead = document.getElementById('guide-toc-head');
-      var tocCurrentEl = document.getElementById('guide-toc-current');
-      var tocLinks = document.querySelectorAll('.guide-toc-list a[href^="#"]');
-      var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
-      var updateTocActive = function () {};
-
-      function setTocCollapsed(collapsed) {
-        if (!tocNav || !tocToggle) return;
-        if (collapsed) {
-          tocNav.classList.add('guide-toc--collapsed');
-        } else {
-          tocNav.classList.remove('guide-toc--collapsed');
-        }
-        tocToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        tocToggle.setAttribute('aria-label', collapsed ? '目次を開く' : '目次を閉じる');
-        requestAnimationFrame(function () {
-          syncGuideStickyOverlap();
-          updateTocActive();
-        });
-      }
-
-      function toggleToc() {
-        var isCollapsed = tocNav.classList.contains('guide-toc--collapsed');
-        setTocCollapsed(!isCollapsed);
-      }
-
-      if (tocLinks.length) {
-        var sections = [];
-        tocLinks.forEach(function (a) {
-          var id = a.getAttribute('href').slice(1);
-          var el = document.getElementById(id);
-          if (el) sections.push({ id: id, link: a, el: el, label: a.textContent });
-        });
-        // 目次はレベル別グルーピングで文書順と異なるため、スクロール追従用に文書順へソート
-        sections.sort(function (a, b) {
-          return (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
-        });
-
-        function getTocActiveScrollOffset() {
-          if (isMobile()) {
-            var v = getComputedStyle(document.documentElement).getPropertyValue('--guide-sticky-overlap').trim();
-            if (v) { var n = parseFloat(v); if (!isNaN(n)) return n; }
-            return 140;
-          }
-          return 100;
-        }
-
-        updateTocActive = function () {
-          var offset = getTocActiveScrollOffset();
-          var current = null;
-          for (var i = sections.length - 1; i >= 0; i--) {
-            if (sections[i].el.getBoundingClientRect().top <= offset) {
-              current = sections[i];
-              break;
-            }
-          }
-          if (!current && sections.length) current = sections[0];
-          tocLinks.forEach(function (a) {
-            a.classList.toggle('is-active', current && a.getAttribute('href') === '#' + current.id);
-          });
-          if (tocCurrentEl && current) {
-            tocCurrentEl.textContent = current.label;
-          }
-        };
-
-        syncGuideStickyOverlap();
-        updateTocActive();
-        window.addEventListener('scroll', function () {
-          scheduleSyncGuideStickyOverlap();
-          requestAnimationFrame(updateTocActive);
-        }, { passive: true });
-        window.addEventListener('resize', function () {
-          syncGuideStickyOverlap();
-          updateTocActive();
-        });
-
-        tocLinks.forEach(function (a) {
-          a.addEventListener('click', function (e) {
-            if (!isMobile()) return;
-            // 目次を先に畳んでから移動しないと、展開中の高さ分だけ着地位置がズレる
-            e.preventDefault();
-            setTocCollapsed(true);
-            jumpToSection(a.getAttribute('href'));
-          });
-        });
-      }
-
-      // モバイルのページ内ジャンプ共通処理。
-      // 初回スクロール時はURLバーの収縮でビューポート高が変わり着地がズレるため、
-      // スクロール完了後に位置を検証して1回だけ瞬時補正する。
-      function jumpToSection(hash) {
-        var target = document.getElementById((hash || '').slice(1));
-        if (!target) return;
-        openCollapseForHash(hash);
-        // 目次を畳んだ後の --guide-sticky-overlap 更新（rAF内）を待ってからスクロール
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            target.scrollIntoView({ behavior: 'smooth' });
-            if (history.pushState) history.pushState(null, '', hash);
-
-            var cancelled = false;
-            var done = false;
-            var cancel = function () { cancelled = true; };
-            // 補正前にユーザーが自分でスクロールし始めたら補正しない
-            window.addEventListener('touchstart', cancel, { once: true, passive: true });
-            window.addEventListener('wheel', cancel, { once: true, passive: true });
-
-            var settle = function () {
-              if (done || cancelled) return;
-              done = true;
-              syncGuideStickyOverlap();
-              var expected = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-              var top = target.getBoundingClientRect().top;
-              if (Math.abs(top - expected) > 4) {
-                target.scrollIntoView({ behavior: 'auto' });
-              }
-            };
-            if ('onscrollend' in window) {
-              window.addEventListener('scrollend', function h() {
-                window.removeEventListener('scrollend', h);
-                settle();
-              });
-              setTimeout(settle, 900); // scrollend が発火しない場合の保険
-            } else {
-              setTimeout(settle, 700);
-            }
-          });
-        });
-      }
-
-      // ヒーロー直下の目的別ボタンも同じジャンプ処理を通す
-      document.querySelectorAll('.guide-entry-btn').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          if (!isMobile()) return;
-          e.preventDefault();
-          if (tocNav) setTocCollapsed(true);
-          jumpToSection(a.getAttribute('href'));
-        });
-      });
-
-      // アンカーで折りたたみセクションへ飛んだとき、中身の details を自動で開く
-      function openCollapseForHash(hash) {
-        if (!hash || hash.length < 2) return;
-        var target = document.getElementById(hash.slice(1));
-        if (!target) return;
-        var collapse = target.querySelector('details.guide-collapse');
-        if (collapse) collapse.open = true;
-      }
-      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-        a.addEventListener('click', function () { openCollapseForHash(a.getAttribute('href')); });
-      });
-      window.addEventListener('hashchange', function () { openCollapseForHash(location.hash); });
-      openCollapseForHash(location.hash);
-
-      if (tocNav && tocToggle) {
-        tocToggle.addEventListener('click', function (e) {
-          e.stopPropagation();
-          toggleToc();
-        });
-      }
-      if (tocNav && tocHead) {
-        tocHead.addEventListener('click', function (e) {
-          if (isMobile() && e.target !== tocToggle && !tocToggle.contains(e.target)) {
-            toggleToc();
-          }
-        });
-      }
-
-      if (isMobile() && tocNav) {
-        setTocCollapsed(true);
-      }
-
-      var faqDetailsList = document.querySelectorAll('.guide-faq-item');
-      faqDetailsList.forEach(function (details) {
-        details.addEventListener('toggle', function () {
-          var summary = details.querySelector('.guide-faq-q');
-          if (!details.open) {
-            if (summary) summary.blur();
-            return;
-          }
-          faqDetailsList.forEach(function (other) {
-            if (other !== details && other.open) {
-              other.open = false;
-              var s = other.querySelector('.guide-faq-q');
-              if (s) s.blur();
-            }
-          });
-        });
-      });
-    })();
-  </script>
+<header class="head">
+<div class="wrap"><a class="logo" href="/">SHISHA CAFE <span>JAPAN</span></a>
+<nav id="nav"><a href="/">トップ</a><a href="/search">店舗検索</a><a href="/ranking">ランキング</a><a href="/sommelier">フレーバー相談</a></nav><button type="button" class="menu" id="menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header>
+<div class="hero"><picture><source media="(max-width:760px)" srcset="/images/home/seat-m.webp"><img src="/images/home/seat-p.webp" alt="" fetchpriority="high"></picture><canvas id="smoke" aria-hidden="true"></canvas>
+<div class="wrap"><h1>シーシャガイド</h1>
+<p>シーシャの吸い方から、葉の種類・フレーバー・銘柄・パッキング・熱管理まで、初心者にも玄人にも役立つ情報をまとめました。</p></div></div>
+<div class="wrap">
+<nav class="entry" aria-label="目的別の読み始めガイド"><a href="#what-is-shisha-cafe"><strong>基礎から順に読む</strong><span>シーシャカフェとは？・仕組み・吸い方</span></a><a href="#cafe-guide"><strong>今日、初めて行く</strong><span>入店〜退店の流れ・料金・マナー</span></a><a href="#flavor-categories"><strong>フレーバーを知りたい</strong><span>系統別の定番と選び方</span></a><a href="#leaf-types"><strong>深く知りたい</strong><span>葉の種類・銘柄・熱管理まで</span></a></nav>
+<div class="lay">
+<details class="toc" id="toc" open><summary><small id="no">1 / 11</small><span class="where"><span id="now">シーシャカフェとは？</span><em id="sub"></em></span><u>目次</u></summary>
+<div>
+<p>はじめての人はここだけでOK</p>
+<ul>
+<li><a href="#what-is-shisha-cafe"><i>1</i><span>シーシャカフェとは？</span></a></li>
+<li><a href="#how-it-works"><i>2</i><span>シーシャの仕組み</span></a></li>
+<li><a href="#how-to-smoke"><i>3</i><span>吸い方</span></a></li>
+<li><a href="#cafe-guide"><i>4</i><span>カフェの利用ガイド</span></a></li>
+<li><a href="#non-nicotine"><i>5</i><span>ノンニコチン・代替品</span></a></li></ul>
+<p>もっと楽しみたい人へ</p>
+<ul>
+<li><a href="#flavor-categories"><i>6</i><span>フレーバーの種類</span></a></li>
+<li><a href="#tips"><i>7</i><span>楽しみ方のヒント</span></a></li></ul>
+<p>深く知りたい人へ</p>
+<ul>
+<li><a href="#leaf-types"><i>8</i><span>葉の種類（ブロンド・ダーク・シガー）</span></a></li>
+<li><a href="#brands"><i>9</i><span>銘柄・ブランド</span></a></li>
+<li><a href="#packing-heat"><i>10</i><span>パッキングと熱管理</span></a></li></ul>
+<p>困ったときに</p>
+<ul>
+<li><a href="#faq"><i>11</i><span>よくある質問</span></a></li></ul></div></details><script>if(matchMedia("(max-width:760px)").matches)document.getElementById("toc").open=false</script>
+<div class="seg" id="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<section id="what-is-shisha-cafe">
+<header class="ch"><p><b>1</b><span>/ 11</span>はじめての人へ</p>
+<h2>シーシャカフェとは？</h2></header>
+<p class="lead">シーシャカフェは、水タバコとも呼ばれるシーシャを、ドリンクや会話とともにゆっくり楽しめるお店です。一般的なカフェのように一人で気軽に立ち寄れる店舗から、バーやラウンジに近い落ち着いた雰囲気の店舗まで、幅広いタイプがあります。</p>
+<h3 id="what-is-shisha-cafe-1">初めての人が知っておきたいこと</h3>
+<dl class="facts">
+<div><dt>普通のカフェとの違い</dt><dd>ドリンクに加えてシーシャ（水タバコ）を注文し、香りのついた煙をゆっくり吸って過ごすのが特徴です。</dd></div>
+<div><dt>シーシャバーとの違い</dt><dd>明確な線引きはありませんが、カフェ寄りの店はソフトドリンク中心で一人でも入りやすく、バー寄りの店はアルコールや夜の利用が中心です。</dd></div>
+<div><dt>初めてでも利用できる？</dt><dd>多くの店はスタッフがフレーバーを提案してくれます。甘いフルーツ系など軽めから始めれば、タバコが苦手な人でも楽しめることがあります。</dd></div>
+<div class=big><dt>料金の目安</dt><dd>シーシャ1台あたり<b>1,500〜3,500円</b>程度が中心。別途チャージやドリンク代がかかる店もあります。</dd></div>
+<div class=big><dt>利用時間の目安</dt><dd>1台で<b>1〜2時間</b>ほどゆっくり過ごせます。時間制の有無は店舗によって異なります。</dd></div></dl></section>
+<section id="how-it-works">
+<header class="ch"><p><b>2</b><span>/ 11</span>はじめての人へ</p>
+<h2>シーシャの仕組み</h2></header>
+<p class="lead">シーシャ（水タバコ）は、フレーバー付きの葉を炭の熱で温め、発生した煙を水に通してから吸う器具です。各パーツの役割を知っておくと、味わいの違いやスタッフの説明がよりわかりやすくなります。</p>
+<h3 id="how-it-works-1">主なパーツと役割</h3>
+<div class="figure">
+<div class="pic"><img src="/images/guide/parts.webp" alt="シーシャの各パーツの位置を示した図" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M74 24L56 18"/><path d="M33 15L49 13"/><path d="M70 7L58 10.3"/><path d="M34 35L53 38"/><path d="M30 83L47 83"/><path d="M72 46L74 52"/><path d="M36 52.5L45 58"/></svg><b class="tip" style="left:56%;top:18%"></b><b class="tip" style="left:49%;top:13%"></b><b class="tip" style="left:58%;top:10.3%"></b><b class="tip" style="left:53%;top:38%"></b><b class="tip" style="left:47%;top:83%"></b><b class="tip" style="left:74%;top:52%"></b><b class="tip" style="left:45%;top:58%"></b><button type="button" class="dot r" style="left:74%;top:24%" data-i="0" aria-label="ボウルの説明を開く"><i>1</i><span>ボウル</span></button><button type="button" class="dot l" style="left:33%;top:15%" data-i="1" aria-label="HMSの説明を開く"><i>2</i><span>HMS</span></button><button type="button" class="dot r" style="left:70%;top:7%" data-i="2" aria-label="炭の説明を開く"><i>3</i><span>炭</span></button><button type="button" class="dot l" style="left:34%;top:35%" data-i="3" aria-label="ステムの説明を開く"><i>4</i><span>ステム</span></button><button type="button" class="dot l" style="left:30%;top:83%" data-i="4" aria-label="ベースの説明を開く"><i>5</i><span>ベース</span></button><button type="button" class="dot r" style="left:72%;top:46%" data-i="5" aria-label="ホースの説明を開く"><i>6</i><span>ホース</span></button><button type="button" class="dot l" style="left:36%;top:52.5%" data-i="6" aria-label="パージバルブの説明を開く"><i>7</i><span>パージバルブ</span></button></div>
+<div class="parts">
+<details name="part" open><summary><i>1</i><h4>ボウル（クレイトップ）</h4></summary>
+<p>フレーバーを詰める陶器やシリコン製の器。素材や形状で熱の伝わり方が変わり、味に影響します。</p></details>
+<details name="part"><summary><i>2</i><h4>ヒートマネジメント（HMS）</h4></summary>
+<p>ボウルの上に載せる金属製の蓋。炭を直接フレーバーに触れさせず、熱を均一に伝える役割。アルミホイルを使う伝統的な方法もあります。</p></details>
+<details name="part"><summary><i>3</i><h4>炭</h4></summary>
+<p>フレーバーを加熱する熱源。天然ココナッツ炭が主流で、均一に燃えて雑味が少ないのが特徴です。</p></details>
+<details name="part"><summary><i>4</i><h4>ステム（シャフト）</h4></summary>
+<p>ボウルからベースへ煙を導く金属の管。長さや太さで吸い心地が変わります。</p></details>
+<details name="part"><summary><i>5</i><h4>ベース（ボトル・花瓶）</h4></summary>
+<p>水を入れるガラス製の容器。煙がここで水を通過することで冷却・ろ過され、まろやかな味わいになります。</p></details>
+<details name="part"><summary><i>6</i><h4>ホース＆マウスピース</h4></summary>
+<p>煙を口元まで運ぶ管。使い捨てのマウスピースを付けて衛生的に使います。</p></details>
+<details name="part"><summary><i>7</i><h4>パージバルブ（逆止弁）</h4></summary>
+<p>ベースに付いた弁。ホースに息を吹き込むと古い煙を排出でき、味をリフレッシュできます。</p></details></div></div>
+<h3 id="how-it-works-2">煙ができるまでの流れ</h3>
+<ol class="steps">
+<li><h4>加熱</h4>
+<p>炭の熱がHMS（またはアルミホイル）を通じてボウル内のフレーバーを温めます。フレーバーの糖蜜やグリセリンが蒸発して煙が発生します。</p></li>
+<li><h4>水で冷却</h4>
+<p>煙はステムを通ってベースの水中を通過。ここで冷やされ、刺激が和らぎます。</p></li>
+<li><h4>吸引</h4>
+<p>ホースから吸うと、冷却された煙が口元に届きます。水を通すことでまろやかになり、フレーバーの香りが引き立ちます。</p></li></ol>
+<div class="memo"><h4>ベースの水の量</h4>
+<p>ステムの先が水中に2〜3cm浸かる程度が目安です。水が多すぎると吸いにくく、少なすぎると冷却効果が下がります。店舗ではスタッフが最適な量にセットしてくれます。</p></div></section>
+<section id="how-to-smoke">
+<header class="ch"><p><b>3</b><span>/ 11</span>はじめての人へ</p>
+<h2>シーシャの吸い方</h2></header>
+<p class="lead">シーシャはタバコや電子タバコとは吸い方が異なります。コツを押さえれば煙の量も味わいも格段に変わります。</p>
+<h3 id="how-to-smoke-1">基本の吸い方</h3>
+<ol class="steps">
+<li><h4>ゆっくり深く吸う</h4>
+<p>タバコのように短く吸わず、3〜5秒かけてゆっくり息を吸い込みます。肺に入れるイメージより、口の中に煙をためてから自然に吸い込む感覚です。</p></li>
+<li><h4>吐くときもゆっくり</h4>
+<p>口や鼻からふわっと煙を出します。勢いよく吐くと味わいが飛んでしまうので、リラックスして楽しむのがポイントです。</p></li>
+<li><h4>吸う間隔をあける</h4>
+<p>連続で吸うと炭の温度が上がりすぎて味が変わります。30秒〜1分ほど間隔をあけると、安定した味わいが続きます。</p></li></ol>
+<h3 id="how-to-smoke-2">初心者が気をつけること</h3>
+<dl class="facts">
+<div><dt>体調に気を配る</dt><dd>めまい・吐き気・頭痛（いわゆるヤニクラ）が出ることがあります。原因はニコチンだけとは限らず、炭から出る一酸化炭素への曝露など複数の要因が考えられるため、食事や水分で確実に防げるものではありません。症状を感じたら無理に続けず、スタッフに伝えて煙のない場所で休んでください。</dd></div>
+<div><dt>水分をこまめにとる</dt><dd>煙を吸うと喉や口が乾きやすいので、水やお茶をこまめに飲むことが大切です。</dd></div>
+<div><dt>無理をしない</dt><dd>気分が悪くなったら吸うのをやめて、新鮮な空気を吸って休憩しましょう。スタッフに伝えれば対応してもらえます。</dd></div>
+<div><dt>最初はブロンドリーフ</dt><dd>ニコチンが軽めのブロンドリーフから始めるのが安心です。ダークリーフは慣れてからが無難です。</dd></div></dl>
+<div class="gap"></div>
+<div class="acc">
+<details><summary><h3>もっと美味しく吸うコツ</h3></summary>
+<div class="ab">
+<dl class="facts in">
+<div><dt>最初の数口は「捨て吸い」</dt><dd>セッティング直後は炭が安定していないため、最初の2〜3口は軽く吸って捨てるつもりで。その後から本来の味が出てきます。</dd></div>
+<div><dt>吸う強さを変えてみる</dt><dd>強く吸えば煙量が増え、軽く吸えば風味を繊細に感じられます。フレーバーによってベストな強さが違うので、試してみてください。</dd></div>
+<div><dt>長時間楽しむなら炭の交換</dt><dd>1時間前後で炭が弱くなることがあります。多くの店舗ではスタッフが回って交換してくれるため、自分から依頼する必要は稀です。味が落ちてもすぐに戻らない場合は、遠慮なく声をかけてもよいでしょう。</dd></div></dl></div></details>
+<details><summary><h3>煙を鼻から出す（レトロヘイル）</h3></summary>
+<div class="ab">
+<dl class="facts in">
+<div><dt>レトロヘイルとは</dt><dd>口から吸った煙を鼻へゆっくり抜く吸い方です。香りは鼻で感じ取る部分が大きいため、同じフレーバーでも印象が変わることがあります。</dd></div>
+<div><dt>やり方</dt><dd>煙を口に含んだら口を閉じ、力まずゆっくり鼻へ流します。肺まで深く入れる必要はありません。</dd></div>
+<div><dt>勢いよく出さない</dt><dd>一気に出すと香りを感じにくく、刺激も強くなります。細く長く抜くほうが香りは分かりやすくなります。</dd></div>
+<div><dt>少量から試す</dt><dd>慣れないうちは刺激を感じることがあります。ごく少量から試し、無理に続けないでください。</dd></div>
+<div><dt>うまくいかないときは</dt><dd>まずは<a href="#how-to-smoke">基本の吸い方</a>に戻り、軽く吸うところから整えてみてください。熱が強すぎると刺激が出やすいので、スタッフに熱の調整を相談するのも有効です。</dd></div></dl></div></details></div></section>
+<section id="cafe-guide">
+<header class="ch"><p><b>4</b><span>/ 11</span>はじめての人へ</p>
+<h2>シーシャカフェの利用ガイド</h2></header>
+<div class="band"><img src="/images/home/shop-p.webp" alt="" loading="lazy"></div>
+<p class="lead">初めてシーシャカフェに行くときは、流れや料金体系がわからず不安になりがち。基本的な利用の流れとマナーを押さえておけば、リラックスして楽しめます。</p>
+<h3 id="cafe-guide-1">入店から退店までの流れ</h3>
+<ol class="steps six">
+<li><h4>入店・受付</h4>
+<p>人数を伝えます。予約制の店舗もあるので、事前に確認すると安心です。年齢確認（身分証の提示）を求められる場合があります。</p></li>
+<li><h4>フレーバー選び</h4>
+<p>メニューから好みのフレーバーを選びます。迷ったらスタッフに「甘め」「さっぱり」「おすすめ」など希望を伝えると提案してもらえます。</p></li>
+<li><h4>ドリンク注文</h4>
+<p>多くの店舗はワンドリンク制です。ソフトドリンク・お茶・アルコールなどから選べます。</p></li>
+<li><h4>セッティング</h4>
+<p>スタッフがシーシャを準備します。炭を置いて煙が出始めたら準備完了。最初の数口は軽く吸って味を確認しましょう。</p></li>
+<li><h4>楽しむ</h4>
+<p>会話や読書、作業をしながらゆっくり楽しみます。炭の交換は多くの店舗でスタッフが回って対応します。追加のフレーバーを試したいときはスタッフに相談しましょう。</p></li>
+<li><h4>退店・お会計</h4>
+<p>時間制の場合は終了時間を確認。片付けはスタッフが行います。</p></li></ol>
+<h3 id="price">料金体系の目安</h3>
+<div class="total"><h4>トータル利用料金の目安</h4>
+<p>シーシャを2〜3人で1台シェアし、チャージ（席料）とワンドリンクまで含めた場合、多くの店舗では<strong>お一人あたりおおよそ<b>2,000〜4,500円</b>前後</strong>が目安です。1台占有・プレミアム銘柄・延長・複数台利用・ドリンクをアルコール中心にするなど、条件が重なるとこの目安を超えることもあります。</p></div>
+<p class="cap">内訳の目安（上記トータルの内訳イメージ）</p>
+<dl class="fee">
+<div><dt>シーシャ代</dt><dd>1台あたり <b>1,500〜3,500円</b>程度が一般的。ダークリーフやプレミアム銘柄は追加料金になる店舗もあります。</dd></div>
+<div><dt>チャージ・席料</dt><dd><b>500〜1,000円</b>程度の席料を設けている店舗が多いです（人数分・1グループ1回など店舗により異なります）。</dd></div>
+<div><dt>ドリンク</dt><dd>ワンドリンク制（<b>500〜800円</b>程度）が主流。飲み放題プランがある店舗も。</dd></div></dl>
+<p class="cap">利用形態</p>
+<dl class="facts">
+<div><dt>時間制・フリータイム</dt><dd>1時間〜の時間制やフリータイム制など、滞在のルールは店舗により大きく異なります。延長料金が発生する場合もあるので、入店時やメニューで確認すると安心です。</dd></div>
+<div><dt>シェア</dt><dd>1台を2〜3人でシェアするのが一般的です。人数分のマウスピースを用意してもらえます。料金は「1台あたり＋人数分のチャージ・ドリンク」など、店舗ごとのルールを確認してください。</dd></div></dl>
+<h3 id="cafe-guide-3">マナーとエチケット</h3>
+<dl class="facts">
+<div><dt>マウスピースを使う</dt><dd>衛生のため、個人用の使い捨てマウスピースを使います。ほとんどの店舗で提供されます。</dd></div>
+<div><dt>炭や器具に触らない</dt><dd>炭の調整やボウルの操作はスタッフに任せましょう。火傷や器具の破損を防げます。</dd></div>
+<div><dt>ホースは丁寧に扱う</dt><dd>引っ張ったり床に置いたりせず、テーブルの上やスタンドに戻しましょう。</dd></div>
+<div><dt>煙の方向に配慮</dt><dd>隣のテーブルに向かって煙を吐かないよう意識しましょう。</dd></div>
+<div><dt>長時間の占有に注意</dt><dd>混雑時は適度な時間で切り上げる配慮も大切です。</dd></div></dl></section>
+<section id="non-nicotine">
+<header class="ch"><p><b>5</b><span>/ 11</span>はじめての人へ</p>
+<h2>ノンニコチン・代替品</h2></header>
+<p class="lead">タバコの葉を使わず、青リンゴ・ハイビスカス・サトウキビの葉などに香料・糖蜜で味付けしたもの。ニコチン・タールを避けたい人や、ダークと混ぜて量を調整するときにも使われます。</p>
+<div class="gap"></div>
+<dl class="facts">
+<div><dt>Hydro Herbal（ハイドロハーバル）</dt><dd>アメリカ産。ノンニコチン・ノンタールで煙と味がしっかりしており、フレーバー種類も多い。</dd></div>
+<div><dt>DeCloud、Tabu など</dt><dd>同様にノンニコチン系。甘めのフルーツ・お菓子系ミックスに向く。初めてのダークと組み合わせて「ブロンド＋ノンニコ＋少量ダーク」から試す方法もおすすめ。</dd></div></dl>
+<div class="cta">
+<p>ニコチンを含まないフレーバーの詳しい解説と、取り扱いのあるお店をまとめています。</p><a href="/feature/non-nicotine">ノンニコチンの詳しい解説を見る</a></div></section>
+<section id="flavor-categories">
+<header class="ch"><p><b>6</b><span>/ 11</span>もっと楽しみたい人へ</p>
+<h2>フレーバーの種類</h2></header>
+<p class="lead">シーシャの味の中心になるのは、葉に加えられたフレーバーの香りです。甘さを感じるものが多く、フルーツ系からデザート系、ドリンク系まで幅広くあります。タバコ葉を使う製品が多いため無味ではありませんが、印象を決めるのは加えられた香りのほうです。なお同じフレーバー名でも、銘柄や熱の管理によって甘さの出方や香りの立ち方が変わることがあります。</p>
+<div class="fl">
+<article class="f0">
+<div>
+<h3 id="flavor-categories-1">フルーツ系</h3>
+<p>最も種類が多く、初心者にも人気のカテゴリ。甘みと香りが華やかで、ブロンドリーフとの相性が抜群です。単体でも美味しく、ミントやクリーム系と混ぜると味の幅が広がります。</p></div>
+<div>
+<p class="cap">定番</p>
+<ul>
+<li><strong>グレープ</strong><span>王道の甘さ</span></li>
+<li><strong>マンゴー</strong><span>トロピカルで濃厚</span></li>
+<li><strong>ピーチ</strong><span>上品な甘み</span></li>
+<li><strong>ウォーターメロン</strong><span>さっぱり系</span></li>
+<li><strong>ブルーベリー</strong><span>ベリーの酸味</span></li>
+<li><strong>ダブルアップル</strong><span>中東の定番、アニスの風味</span></li></ul></div></article>
+<article class="f1">
+<div>
+<h3 id="flavor-categories-2">ミント・ハーブ系</h3>
+<p>清涼感が特徴で、単体でもミックスのアクセントとしても万能。他のフレーバーに少し加えるだけで後味がすっきりし、長時間セッションでも飽きにくくなります。</p></div>
+<div>
+<p class="cap">定番</p>
+<ul>
+<li><strong>ミント</strong><span>万能な清涼感</span></li>
+<li><strong>スーパーミント</strong><span>強冷感</span></li>
+<li><strong>スピアミント</strong><span>甘めの清涼感</span></li>
+<li><strong>レモンミント</strong><span>柑橘×冷涼の人気ミックス</span></li>
+<li><strong>ガム</strong><span>甘いミント菓子風</span></li></ul></div></article>
+<article class="f2">
+<div>
+<h3 id="flavor-categories-3">デザート・スイーツ系</h3>
+<p>甘く濃厚な香りでリラックスしたいときにぴったり。ミルク・クリーム系と組み合わせると、まるでスイーツを味わっているような贅沢な煙になります。食後のシーシャにも人気。</p></div>
+<div>
+<p class="cap">定番</p>
+<ul>
+<li><strong>バニラ</strong><span>ブレンドの土台に最適</span></li>
+<li><strong>チョコレート</strong><span>ビターな深み</span></li>
+<li><strong>キャラメル</strong><span>香ばしい甘さ</span></li>
+<li><strong>チーズケーキ</strong><span>濃厚クリーミー</span></li>
+<li><strong>ミルク</strong><span>まろやかさをプラス</span></li></ul></div></article>
+<article class="f3">
+<div>
+<h3 id="flavor-categories-4">シトラス・フローラル系</h3>
+<p>さっぱりとした柑橘系や、華やかな花の香りが楽しめるカテゴリ。甘さ控えめで軽やかな味わいが多く、ミックスの土台にも使いやすいのが特徴です。</p></div>
+<div>
+<p class="cap">定番</p>
+<ul>
+<li><strong>レモン</strong><span>爽快でミックス向き</span></li>
+<li><strong>オレンジ</strong><span>ジューシーな甘酸っぱさ</span></li>
+<li><strong>ライチ</strong><span>上品な芳香</span></li>
+<li><strong>ローズ</strong><span>中東テイストの華やかさ</span></li>
+<li><strong>ジャスミン</strong><span>繊細な花の香り</span></li></ul></div></article>
+<article class="f4">
+<div>
+<h3 id="flavor-categories-5">スパイス・ドリンク系</h3>
+<p>紅茶・コーヒー・スパイスなど、落ち着いた大人の味わい。ダークリーフとの相性が特に良く、葉のコクとスパイスの複雑さが重なって奥深い煙になります。</p></div>
+<div>
+<p class="cap">定番</p>
+<ul>
+<li><strong>アールグレイ</strong><span>茶葉のベルガモット香</span></li>
+<li><strong>チャイ</strong><span>スパイスティー風</span></li>
+<li><strong>コーヒー</strong><span>ほろ苦い深み</span></li>
+<li><strong>シナモン</strong><span>温かみのある甘辛</span></li>
+<li><strong>カルダモン</strong><span>エキゾチックな香り</span></li></ul></div></article></div>
+<div class="cta">
+<p>どれから試すか迷ったら、好みに合うミックスをAIが提案します。</p><a href="/sommelier">フレーバー相談（無料）を試す</a></div></section>
+<section id="tips">
+<header class="ch"><p><b>7</b><span>/ 11</span>もっと楽しみたい人へ</p>
+<h2>楽しみ方のヒント</h2></header>
+<div class="gap"></div>
+<div class="acc">
+<details><summary><h3>ミックスの注文</h3></summary>
+<div class="ab"><p>複数フレーバーを「半々」「〇：△」の割合で注文できる店がほとんどです。「グレープとミントを半々」「ストロベリー多めで」など、好みを伝えてブレンドしてもらえます。3種類以上を混ぜるミックスも可能な店舗が多いので、メニューやスタッフに確認してみてください。</p></div></details>
+<details><summary><h3>初めて選ぶとき</h3></summary>
+<div class="ab"><p>ブロンドのフルーツ系（グレープ、ピーチ、マンゴーなど）やミント系が吸いやすく人気です。スタッフおすすめや「初めてセット」「人気メニュー」を聞くと失敗しにくいです。甘め・さっぱり・ミント効きなど、好きな味のイメージを伝えると合わせやすいフレーバーを提案してもらえます。</p></div></details>
+<details><summary><h3>ダークリーフを試すとき</h3></summary>
+<div class="ab"><p>ニコチンが強めなので、最初は少量から、またはブロンドやノンニコチンフレーバーと混ぜて慣らすのがおすすめです。「初めてダークを試したい」とスタッフに伝えると、量やブレンドを調整してくれます。吸うペースをゆっくりにし、水分をこまめにとると安心です。</p></div></details>
+<details><summary><h3>味の変化を楽しむ</h3></summary>
+<div class="ab"><p>複数フレーバーを「層にして盛る」と、時間経過で味が変わっていきます。最初は上のフレーバー、その後は下のフレーバーが効いてくるなど、1本で変化を楽しめます。店舗によっては層盛りや「味の変化が楽しめるブレンド」をメニューにしている場合もあります。</p></div></details>
+<details><summary><h3>店舗で相談するコツ</h3></summary>
+<div class="ab"><p>「甘い系が好き」「ミントを効かせたい」「ダークを少し混ぜてみたい」など、希望を一言添えるとスムーズです。喫煙時間の目安（1時間〜など）や、人数に応じた本数・メニューの案内も受けられます。体調が悪くなったら無理せず休憩し、スタッフに伝えましょう。</p></div></details></div></section>
+<section id="leaf-types">
+<header class="ch"><p><b>8</b><span>/ 11</span>深く知りたい人へ</p>
+<h2>葉の種類<span>（ブロンド・ダーク・シガーリーフ）</span></h2></header>
+<p class="lead">シーシャフレーバーのベースになるタバコの葉は、加工方法と産地・品種によって分かれます。広く流通しているのは「ブロンドリーフ」と「ダークリーフ」の2種類で、これに葉巻用の葉を使った「シガーリーフ」を加えた3分類で語られることもあります。見た目・ニコチン・味わい・熱耐性が異なるため、選び方や詰め方も変わります。</p>
+<h3 id="leaf-types-1">3種の違い</h3>
+<p class="body">強さの目安は <strong>シガー ＞ ダーク ＞ ブロンド</strong>。ただしダークの中にシガーより重い銘柄もあり、絶対的な順序ではありません。</p>
+<table class="cmp">
+<thead>
+<tr><td></td><th scope="col" class="c0"><h3>ブロンドリーフ</h3></th><th scope="col" class="c1"><h3>ダークリーフ</h3></th><th scope="col" class="c2"><h3>シガーリーフ</h3></th></tr></thead>
+<tbody>
+<tr><th scope="row">別名・原料</th><td class="c0">バージニア種。明るい黄〜オレンジ色で、世界のタバコ生産の約40％を占める。</td><td class="c1">バーリー・ブラウンバージニア等。茶〜黒っぽい色で、ブロンドより色が濃い。</td><td class="c2">葉巻用のタバコ葉。カリブ海〜中南米産が中心で、濃い茶色。</td></tr>
+<tr><th scope="row">加工</th><td class="c0">洗浄してニコチン除去。糖蜜・はちみつで風味付けし、ニコチンは少なめに仕上げる。</td><td class="c1">未洗浄・発酵・風乾が中心。ニコチンが残りやすく、ブロンドより強い仕上がりになる。</td><td class="c2">発酵後に長期熟成。洗浄はせず、熟成で酸味やえぐみが和らぐ。</td></tr>
+<tr><th scope="row">ニコチン</th><td class="c0">低い。葉で約0.5〜3.5％、製品はほぼノンに近いものも。キックは穏やか。</td><td class="c1">高い。キック（刺激感）が強く、ブロンドよりニコチン量が多い。</td><td class="c2">とても高い。一般に「シガー＞ダーク＞ブロンド」と言われる。</td></tr>
+<tr><th scope="row">味・香り</th><td class="c0">軽く甘い。フレーバーが前面に出やすく、吸いやすい。</td><td class="c1">芳醇で深みがある。タバコ感があり、同じフレーバーでもブロンドよりコクが出る。</td><td class="c2">ウッディで重厚。土や革を思わせる香りと、ナッツの香ばしさ。</td></tr>
+<tr><th scope="row">熱耐性</th><td class="c0">低い。焦げやすいので低温・フラッフパック向き。</td><td class="c1">高い。高熱に耐え、ダンサー（詰め詰め）で長く楽しめる。ブロンドと混ぜて調整する人も。</td><td class="c2">とても高い。葉が肉厚で高温に耐え、長持ちしやすい。</td></tr></tbody></table>
+<h3 id="leaf-types-2" class="lk c1">ダークリーフの種類</h3>
+<p class="body">ダークリーフは「茶色や黒っぽい葉のタバコ」の総称で、品種や乾燥方法でさらに分かれます。</p>
+<dl class="facts in">
+<div><dt>バーリー（Burley）</dt><dd>ダーク系で最も普及。風乾され糖分が除かれるため、葉巻を思わせる香りと、やや暗く強い煙が特徴。ニコチンは葉で約1.5〜4.5％。アメリカ・中米・ウガンダ・インドネシアなどで生産。世界生産の約11％。</dd></div>
+<div><dt>ブラウンバージニア（Brown Virginia）</dt><dd>主にフィリピン・インドネシアで栽培。空気乾燥などの特別な発酵プロセスで、中〜濃い茶色と独特の香りに。通常のバージニアより味・香りがはっきりしている。</dd></div>
+<div><dt>火乾燥タバコ（Fire dried）</dt><dd>葉を燻製のようにゆっくり火で乾燥させる製法。使う木の種類が仕上がりの味・特性に影響する。色も暗くなり、ダークリーフの一種として扱われる。</dd></div></dl>
+<h3 id="leaf-types-3" class="lk c2">シガーリーフ</h3>
+<p class="body">葉巻（シガー）用に発酵・熟成させたタバコ葉を原料にしたフレーバーで、ブロンド・ダークに続く第三の分類として扱われることがあります。取り扱いは店舗によって異なるため、置いているかどうかは事前に確認しておくと確実です。</p>
+<dl class="facts in">
+<div><dt>原料と作り方</dt><dd>キューバ・ドミニカ共和国・ニカラグアなど、<strong>カリブ海から中南米の葉巻産地</strong>の葉が中心です。数週間の発酵のあと、半年から数年単位で熟成させるものもあります。ニコチンを抜く洗浄は行いませんが、熟成の過程で角が取れ、酸味やえぐみは和らぐとされます。葉巻と同じように<strong>葉の部位でも強さが変わり</strong>、強い順にリジェロ・セコ・ボラドと呼ばれます。銘柄名に部位が書かれていることもあります。</dd></div>
+<div><dt>味と香り</dt><dd>ウッディでスパイシー、土や革を思わせる香りに、ナッツのような香ばしさが重なります。煙質がクリーミーで重厚なのが特徴です。<strong>香料を加えない「ノンアロマ」と、香料付きの「アロマ」があり</strong>、後者にはフルーツ系やスイーツ系も存在します。「シガーリーフ＝甘くない」とは限らないので、好みの方向はメニューやスタッフに確認してください。</dd></div>
+<div><dt>強さと吸い心地</dt><dd>ニコチンは3種の中で最も強いとされ、一般に<strong>「シガー＞ダーク＞ブロンド」</strong>と言われます（ダークの中にシガーより重い銘柄もあるため、絶対的な順序ではありません）。一方で<strong>強さと吸い心地は別</strong>で、上質なものは重さのわりに喉へ刺さりにくく滑らかだと評されます。<strong>「マイルドに感じる＝軽い」ではない</strong>点に注意してください。</dd></div>
+<div><dt>料金と頼み方</dt><dd>原料が高価なうえ流通量も限られるため、<strong>通常のフレーバーより値段が高くなります</strong>。追加料金やプレミアム扱いの店舗が多いので、注文前にメニューで確認しておくと安心です。<strong>初めての一台には向きません。</strong>試すなら、ブロンドやダークで好みの強さを掴んでから、<strong>ブロンドと混ぜて量を抑えたミックス</strong>で少量から。熱の入れすぎで苦みが出やすい葉なので、<strong>好みの方向（重め・軽め）を伝えて作ってもらう</strong>のが確実です。</dd></div>
+<div><dt>主な銘柄</dt><dd>Bonche（ボンチェ）、KRAKEN（クラーケン）、DOGMA（ドグマ）、WTO、JENT、Trofimoff's などがシガーリーフの銘柄として知られています。ロシア発のブランドが多く、同じシガーリーフでも銘柄ごとに煙質や香りの方向がかなり違います。取り扱い銘柄は店舗によって大きく異なります。</dd></div></dl>
+<p class="note">※シガーリーフは銘柄ごとの差が大きく、ニコチン量や強さについて一般的な数値の目安を示すことは困難です。同じ「シガーリーフ」でも銘柄によって煙質や香りの方向は大きく変わります。</p>
+<div class="memo warn">
+<h3>ダークリーフ・シガーリーフを試すときの注意</h3>
+<p><strong>ヤニクラ</strong>：めまい・吐き気・頭痛が出ることがあります。原因はニコチンだけとは限らず、炭から出る一酸化炭素への曝露など複数の要因が考えられるため、特定の対策で確実に防げるものではありません。症状を感じたら、<strong>無理に続けず、スタッフに伝えて、煙のない場所で休んでください。強い症状や長引く症状があるときは医療機関へ相談してください。</strong>慣れていない方は吸うペースをゆっくりに、スタッフに「初めてのダーク」「初めてのシガー」と伝えて、ブロンドやノンニコチンと混ぜて量を調整してもらうとよいでしょう。</p></div>
+<p class="note">※「ダークリーフ＝必ずニコチン強・熱強い」とは限りません。銘柄・製造方法により差があります。初めてのダークは少量から、またはブロンドと混ぜて試すと安心です。</p></section>
+<section id="brands">
+<header class="ch"><p><b>9</b><span>/ 11</span>深く知りたい人へ</p>
+<h2>主な銘柄・ブランド</h2></header>
+<p class="lead">店舗や通販でよく見かけるブランドの目安です。ブロンド中心の定番から、ダークやノンニコチンまで。国内取扱いは店・時期により変動します。</p>
+<div class="gap"></div>
+<div class="acc">
+<details><summary><h3>Al Fakher（アルファーヘル）</h3></summary>
+<div class="ab"><p>中東発の世界的定番。ブロンド中心で、ミント・ダブルアップル・グレープ・ピーチなど幅広い。店舗でもよく置かれている。</p></div></details>
+<details><summary><h3>Fumari（フマリ）</h3></summary>
+<div class="ab"><p>アメリカのブロンド系。フレーバーがはっきりして吸いやすく人気。レッドグミ、アンブロシアなど個性的なラインナップ。</p></div></details>
+<details><summary><h3>Starbuzz（スターバズ）</h3></summary>
+<div class="ab"><p>アメリカのブロンド系。ブルーミストなど定番フレーバーが多く、煙量・香りがしっかりしている。</p></div></details>
+<details><summary><h3>Trifecta（トリフェクタ）</h3></summary>
+<div class="ab"><p>アメリカの小規模生産。ブロンド（Blonde）とダーク（Dark）の両ライン。ダークはバーリー系でキックはTangiersより控えめと言われる。P3、Twice the Ice、Peppermint Shakeなど人気。</p></div></details>
+<details><summary><h3>DOZAJ（ドザージ）</h3></summary>
+<div class="ab"><p>アイス、キャラメル、アイスクリームレモン、ライム、ミルク、バニラなど。日本でも店舗で見かけることがある。</p></div></details>
+<details><summary><h3>その他・ノンニコチン</h3></summary>
+<div class="ab"><p>Afzal、Mazaya、DeCloud、Hydro Herbal（ノンニコチン・ノンタール）、ChillCloud、Cobra など。ノンニコチンはタバコの代わりにハーブ・青リンゴ等を使用した製品。</p></div></details></div></section>
+<section id="packing-heat">
+<header class="ch"><p><b>10</b><span>/ 11</span>深く知りたい人へ</p>
+<h2>パッキングと熱管理</h2></header>
+<p class="lead">葉の種類によって「詰め方」と「熱の当て方」が変わります。ブロンドは焦げやすいのでフラッフ（ふんわり）、ダークはダンサー（詰め詰め）で高熱に耐えさせることが多いです。</p>
+<div class="gap"></div>
+<div class="acc">
+<details><summary><h3>詰め方の基本</h3></summary>
+<div class="ab">
+<dl class="facts in">
+<div><dt>フラッフパック</dt><dd>ふんわり盛る。ブロンド向き。熱耐性が低いので焦げにくくする。</dd></div>
+<div><dt>ダンサー（セミダンサー）</dt><dd>やや詰めて均一に。ダーク向き。高熱に耐え、キックと煙量を出しやすい。</dd></div>
+<div><dt>混ぜ方</dt><dd>練り合わせ／区画分け／層にして盛る、の3パターン。層にすると時間で味の変化を楽しめる。</dd></div></dl></div></details>
+<details><summary><h3>熱管理のポイント</h3></summary>
+<div class="ab"><p>伝導（炭→ボウル→フレーバー）、対流（吸引時の空気流）、放射（炭の輻射熱）の3つが関係。ブロンドは低温・少なめの炭、ダークはやや高めの熱で長く引き出す。HMS（ヒートマネジメント）の蓋で調整する店舗も多い。</p></div></details></div></section>
+<section id="faq">
+<header class="ch"><p><b>11</b><span>/ 11</span></p>
+<h2>よくある質問</h2></header>
+<div class="gap"></div>
+<div class="acc">
+<details><summary><h3>シーシャカフェとは何ですか？</h3></summary>
+<div class="ab"><p>シーシャカフェは、水タバコとも呼ばれるシーシャを、ドリンクや会話とともにゆっくり楽しめるお店です。一人で気軽に立ち寄れるカフェ寄りの店舗から、アルコールを提供するバーやラウンジに近い店舗まで幅広くあります。料金はシーシャ1台あたり1,500〜3,500円程度が中心で、1〜2時間ほど過ごせます。初めての方はスタッフが好みに合わせてフレーバーを提案してくれる店が多いです。</p></div></details>
+<details><summary><h3>シーシャはどんな味がしますか？</h3></summary>
+<div class="ab"><p>味の中心になるのは、シーシャ用の葉に加えられたフレーバーの香りです。ピーチやマンゴーなどのフルーツ系、ミント系、チョコやバニラなどのデザート系、紅茶やコーラなどのドリンク系まで幅広く、甘さを感じるものが多くあります。タバコ葉を使う製品が多いため無味ではありませんが、印象を決めるのは加えられた香りのほうです。同じフレーバー名でも銘柄や熱の管理によって甘さの出方や香りの立ち方が変わることがあり、吸い始めと後半で感じ方が変わることもあります。系統ごとの特徴は<a href="#flavor-categories">フレーバーの種類</a>をご覧ください。</p></div></details>
+<details><summary><h3>シーシャの煙を鼻から出すとどうなりますか？（レトロヘイル）</h3></summary>
+<div class="ab"><p>口から吸った煙を鼻へゆっくり抜く吸い方を、レトロヘイルと呼びます。香りは鼻で感じ取る部分が大きいため、同じフレーバーでも印象が変わることがあります。やり方は、煙を口に含んでから口を閉じ、力まずゆっくり鼻へ流すだけです。勢いよく出すと香りを感じにくく、刺激も強くなります。慣れないうちは刺激を感じることがあるので、ごく少量から試し、無理に続けないでください。うまくいかないときは、<a href="#how-to-smoke">吸い方</a>の基本に戻って、まずは軽く吸うところから整えるのがおすすめです。</p></div></details>
+<details><summary><h3>シーシャは1回いくらくらいかかりますか？</h3></summary>
+<div class="ab"><p>シーシャを2〜3人で1台シェアし、チャージ（席料）とワンドリンクまで含めた場合、多くの店舗では<strong>お一人あたりおおよそ2,000〜4,500円前後</strong>が目安です。1台を占有する、プレミアム銘柄を選ぶ、延長する、ドリンクをアルコール中心にするといった条件が重なると、この目安を超えることもあります。詳しい内訳は<a href="#price">料金体系の目安</a>をご覧ください。</p></div></details>
+<details><summary><h3>シーシャ1台の値段はいくらですか？</h3></summary>
+<div class="ab"><p>シーシャ代は<strong>1台あたり1,500〜3,500円程度</strong>が一般的です。ダークリーフやプレミアム銘柄は追加料金になる店舗もあります。これに加えて、チャージ・席料が500〜1,000円程度、ドリンクがワンドリンク制で500〜800円程度かかる店舗が多く、合計が支払額になります。</p></div></details>
+<details><summary><h3>シーシャバーの料金相場はどのくらいですか？</h3></summary>
+<div class="ab"><p>カフェ寄りの店舗でもバー寄りの店舗でも、「シーシャ代＋チャージ・席料＋ドリンク」という基本の構成は同じです。ただしバー寄りの店舗はアルコール中心の利用になりやすいぶん、総額は上がりやすくなります。また1時間〜の時間制かフリータイム制か、延長料金があるかは店舗によって大きく異なるため、入店時やメニューで確認すると安心です。</p></div></details>
+<details><summary><h3>タバコを吸わない人でもシーシャを楽しめますか？</h3></summary>
+<div class="ab"><p>楽しめます。ニコチンの軽いブロンドリーフや、ニコチンゼロのノンニコチンフレーバーもあります。フルーツやスイーツ系の香りを楽しむ感覚で利用する方も多いです。ただし、ノンニコチンでも煙を吸う行為自体のリスクはゼロではないため、体調と相談しながら楽しみましょう。</p></div></details>
+<details><summary><h3>未成年でも利用できますか？</h3></summary>
+<div class="ab"><p>シーシャはたばこ製品にあたるため、20歳未満の方は利用できません。多くの店舗で年齢確認（身分証の提示）が行われます。ノンニコチン製品であっても、店舗によっては20歳未満の入店自体を断っている場合があります。</p></div></details>
+<details><summary><h3>1台でどのくらいの時間楽しめますか？</h3></summary>
+<div class="ab"><p>一般的に1台で1〜2時間ほどです。持続時間はボウルやフレーバー、熱の管理によっても変わります。炭の交換や熱の調整で、もう少し楽しめることもあります。多くの店舗ではスタッフが回って交換してくれるため、自分から依頼する必要は稀です。味が戻らないときは遠慮なく声をかけてもよいでしょう。</p></div></details>
+<details><summary><h3>何人で1台をシェアできますか？</h3></summary>
+<div class="ab"><p>2〜3人で1台をシェアするのが一般的です。それ以上の人数の場合は2台に分けた方が、待ち時間なくゆっくり楽しめます。グループ向けプランがある店舗もあります。</p></div></details>
+<details><summary><h3>一人でも入りやすいですか？</h3></summary>
+<div class="ab"><p>もちろんです。一人で読書・作業・リラックスしながら利用する方は多いです。カウンター席や一人利用向けの席を用意している店舗もあります。</p></div></details>
+<details><summary><h3>「ヤニクラ」とは何ですか？</h3></summary>
+<div class="ab"><p>シーシャを吸っているときに起きる、めまい・吐き気・頭痛などの体調変化を指す言葉です。原因はニコチンだけとは限らず、炭から出る一酸化炭素への曝露など複数の要因が考えられます。そのため、食事や水分の摂取といった特定の対策で確実に防げるものではありません。症状を感じたら、無理に続けず、スタッフに伝えて、煙のない場所で休んでください。強い症状や長引く症状があるときは医療機関に相談してください。</p></div></details>
+<details><summary><h3>フレーバーは途中で変えられますか？</h3></summary>
+<div class="ab"><p>多くの店舗では、追加料金でフレーバーの交換（台の入れ替え）ができます。「途中で違う味も試したい」とスタッフに相談してみてください。</p></div></details>
+<details><summary><h3>服や髪に匂いはつきますか？</h3></summary>
+<div class="ab"><p>紙タバコほど強くはありませんが、長時間いると甘い香りが服や髪に残ることがあります。気になる方は換気の良い店舗を選んだり、上着を脱いでおくとよいでしょう。</p></div></details>
+<details><summary><h3>予約は必要ですか？</h3></summary>
+<div class="ab"><p>予約なしで利用できる店舗が多いですが、週末の夜など混雑する時間帯は予約しておくと安心です。席数が少ない店舗やイベント時は予約推奨の場合もあります。</p></div></details></div></section>
+</main></div>
+<nav class="areas" aria-label="エリア別ページ">
+<h2>エリアからシーシャカフェを探す</h2>
+<p><a href="/area/shibuya">渋谷</a><a href="/area/shinjuku">新宿</a><a href="/area/ikebukuro">池袋</a><a href="/area/roppongi">六本木</a><a href="/area/yokohama">横浜</a><a href="/area/osaka">大阪</a><a href="/area/umeda">梅田</a><a href="/area/shinsaibashi">心斎橋・なんば</a><a href="/area/kobe">神戸</a><a href="/area/nagoya">名古屋</a><a href="/area/sakae">栄</a><a href="/area/kyoto">京都</a><a href="/area/hiroshima">広島</a><a href="/area/fukuoka">福岡</a><a href="/area/tenjin">天神</a><a href="/area/sapporo">札幌</a><a href="/area/sendai">仙台</a><a href="/area/okinawa">沖縄</a></p></nav>
+<footer class="foot">
+<p class="logo">SHISHA CAFE <span>JAPAN</span></p>
+<nav><a href="/">トップ</a><a href="/search">店舗検索</a><a href="/ranking">ランキング</a><a href="/sommelier">フレーバー相談</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a></nav>
+<p>掲載情報は参考です。詳細は各店舗へお問い合わせください。</p></footer></div>
+<script src="guide.js?v=20261223a"></script>
 </body>
 </html>

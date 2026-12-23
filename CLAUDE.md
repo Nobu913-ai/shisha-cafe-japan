@@ -20,10 +20,12 @@ shops.json          — 全店舗データ（約1668店。手書きコピーの�
 top-shops.json      — エリア別ランキング
 search.js           — 店舗検索のメインロジック
 script.js           — 共通スクリプト（店舗モーダル・ランキングのタブ等）
-styles.css          — 共通スタイル（**トップページだけは読み込まない**）
+styles.css          — 共通スタイル（**トップページと guide.html は読み込まない**）
 index.html          — トップページ（縦スワイプの4画面＋説明。件数とTOP3は gen_top_shops.py が埋め込む）
 home.css / home.js  — トップページ専用。変更したら index.html の `?v=` を更新
-images/home/        — トップの景色の絵（p=横長 / m=縦長）
+images/home/        — トップの景色の絵（p=横長 / m=縦長。guide.html も seat・shop を使用）
+guide.html          — シーシャガイド（全11章）
+guide.css / guide.js — ガイド専用。変更したら guide.html の `?v=` を更新
 search.html         — 店舗検索ページ
 area/               — エリア別LP 18ページ（gen_area_pages.py が生成）
 feature/            — 機能・条件別LP（gen_feature_pages.py が生成。現在 non-nicotine の1枚）
@@ -125,6 +127,13 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 - TOP3のカードはリンク先が店舗ページ、押すとモーダル（`home.js` が `window.openShopModal` を呼ぶ）。店舗ページでは `shop_official_click` を計測していないため、モーダルをやめるとKPIが見かけ上減る
 - `home.css` の `.shop-modal*` は `styles.css` の写し。**片方を変えたらもう片方も直す**
 - 検索欄は `/search?keyword=`、「現在地から探す」は `/search?nearby=1`（どちらも `search.js` が受け取る）
+
+## シーシャガイド（guide.html・2026-12-23 本番用ファイル作成）
+
+- **章の順番は目次と本文で必ず一致させる**（目次の印が上下に飛ぶと、どこを読んでいるか分からなくなる）。章を足すときは、目次・`.ch` の番号と総数・`.seg` の目盛りの数・`#no` の初期値をそろえる
+- **FAQの回答を直したら、画面と `FAQPage` 構造化データの両方を直す**（同じ文にする）
+- 料金と時間の目安は、シーシャ1台 1,500〜3,500円・1台 1〜2時間で統一。章の見出しIDと `#price` は他ページから参照されるので変えない
+- 葉の種類の章は折りたたみを使わない（▶が多いと分かりづらいため）
 
 ## 機能・条件別LP（`/feature/`・2026-07-26 新設）
 
