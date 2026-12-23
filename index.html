@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script>if(location.pathname.endsWith('.html')){location.replace(location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')+location.search+location.hash)}</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SHISHA CAFE JAPAN｜全国のシーシャカフェ・シーシャバー検索</title>
   <meta name="description" content="全国1,600店舗以上のシーシャカフェ・シーシャバー（水タバコ）をエリア・設備・駅から検索。東京・大阪・名古屋・福岡ほか、現在地から近いお店や深夜営業・24時間営業のお店も探せます。">
   <link rel="canonical" href="https://shisha-cafe.jp/">
@@ -69,9 +69,11 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20260508a">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="images/home/city-m.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/home/city-p.webp" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">
+  <link rel="stylesheet" href="home.css?v=20261223b">
 <!-- RANKING_JSONLD_START -->
 <script type="application/ld+json">
 {
@@ -384,200 +386,104 @@
 <!-- RANKING_JSONLD_END -->
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="/" class="logo">SHISHA CAFE <span>JAPAN</span></a>
-      <nav class="nav">
-        <a href="/search">店舗検索</a>
-        <a href="/ranking">ランキング</a>
-        <a href="/guide">シーシャガイド</a>
-        <a href="/sommelier">フレーバー相談</a>
-      </nav>
-      <button class="menu-btn" aria-label="メニュー" aria-expanded="false"><span></span></button>
-    </div>
-  </header>
+  <div class="scene" id="seat"><template><picture><source media="(max-aspect-ratio:1/1)" srcset="images/home/seat-m.webp"><img src="images/home/seat-p.webp" alt=""></picture></template></div>
+  <div class="scene" id="shopf"><template><picture><source media="(max-aspect-ratio:1/1)" srcset="images/home/shop-m.webp"><img src="images/home/shop-p.webp" alt=""></picture></template></div>
+  <div class="scene" id="bay"><template><picture><source media="(max-aspect-ratio:1/1)" srcset="images/home/bay-m.webp"><img src="images/home/bay-p.webp" alt=""></picture></template></div>
+  <div class="scene" id="city"><picture><source media="(max-aspect-ratio:1/1)" srcset="images/home/city-m.webp"><img src="images/home/city-p.webp" alt="" fetchpriority="high"></picture></div>
+<canvas id="smoke" aria-hidden="true"></canvas>
+<div class="dim" id="dim"></div>
+<header class="head"><div class="wrap">
+ <a class="logo" href="/">SHISHA CAFE <span>JAPAN</span></a>
+ <a class="ic" href="/search" aria-label="店舗検索"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></a>
+ <nav class="nav" id="nav"><a href="/search">店舗検索</a><a href="/ranking">ランキング</a><a href="/guide">シーシャガイド</a><a href="/sommelier">フレーバー相談</a></nav>
+ <button type="button" class="ic" id="menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-inner">
-        <p class="hero-label">日本のシーシャカルチャーへ</p>
-        <h1 class="hero-title">シーシャカフェで、<br>ゆったり時間を。</h1>
-        <p class="hero-desc">東京・大阪・名古屋など、エリア別に厳選したシーシャカフェ・ラウンジの情報をお届けします。</p>
-        <a href="#areas" class="hero-cta">エリアを選んで探す</a>
-      </div>
-    </section>
+<main id="m" tabindex="-1">
+<section class="sc" id="find"><div class="wrap"><div class="in">
+ <span class="kind">全国のシーシャカフェ・バー検索</span>
+ <h1>シーシャカフェで、<br>ゆったり時間を。</h1>
+ <p class="lead">エリア・駅・設備から、行きたいお店を探せます。</p>
+ <form class="box" action="/search" role="search"><input name="keyword" type="search" aria-label="店名・地名で検索" placeholder="店名・地名で検索" autocomplete="off"><button type="submit">検索</button></form>
+ <a class="near" href="/search?nearby=1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span class="u">現在地から探す</span></a>
+</div></div></section>
 
-    <section id="about" class="section about">
-      <div class="container">
-        <h2 class="section-title">シーシャとは</h2>
-        <div class="about-grid">
-          <button type="button" class="about-card about-card--clickable" data-about-detail="water">
-            <span class="about-icon">💭</span>
-            <h3>水タバコ</h3>
-            <p>中東発祥の水タバコ。フレーバー付きの煙を水を通して楽しむスタイルで、カフェやラウンジでくつろぎながら味わえます。</p>
-          </button>
-          <button type="button" class="about-card about-card--clickable" data-about-detail="cafe">
-            <span class="about-icon">☕</span>
-            <h3>カフェ＆バー</h3>
-            <p>ドリンクや軽食と一緒に楽しめるお店が多数。昼はカフェ、夜はバーとして営業している店も多く、デートや友人との集まりに人気です。</p>
-          </button>
-          <button type="button" class="about-card about-card--clickable" data-about-detail="late">
-            <span class="about-icon">🕐</span>
-            <h3>深夜まで営業</h3>
-            <p>多くの店舗が深夜〜早朝まで営業。仕事帰りや週末の二次会にも利用できます。事前の予約や利用ルールは各店舗でご確認ください。</p>
-          </button>
-        </div>
-        <template id="about-detail-water">
-          <h2 class="about-modal-title">水タバコ</h2>
-          <p>シーシャ（水タバコ）は、中東・西アジア発祥の喫煙具です。専用の器具でフレーバー付きの葉を加熱し、その煙を水を通して吸うスタイルが特徴です。</p>
-          <p>ニコチンを含まないフレーバーだけのものや、果物・ハーブの香りを楽しむものが多く、煙は柔らかく香りが楽しめるため、カフェやラウンジでリラックスしながら味わう文化が広がっています。日本では「シーシャカフェ」「シーシャバー」として、ドリンクや軽食と一緒に楽しめるお店が増えています。</p>
-        </template>
-        <template id="about-detail-cafe">
-          <h2 class="about-modal-title">カフェ＆バー</h2>
-          <p>シーシャを提供するお店の多くは、昼はカフェ・夜はバーとして営業しています。ソファ席や個室で、ドリンクや軽食を頼みながら、何時間でもくつろげる空間が魅力です。</p>
-          <p>友人との会話やデート、一人での読書や作業にも利用でき、フレーバーの種類が豊富な店ではスタッフが好みに合わせてブレンドしてくれることもあります。ワンドリンク制やチャージ料を設けている店舗が多いので、利用前に各店のルールを確認することをおすすめします。</p>
-        </template>
-        <template id="about-detail-late">
-          <h2 class="about-modal-title">深夜まで営業</h2>
-          <p>シーシャ店の多くは夕方から深夜、なかには翌朝まで営業している店舗もあります。仕事帰りや週末の二次会、夜更かしのひとときに利用する方が多いです。</p>
-          <p>営業時間・定休日・予約の要否は店舗によって異なります。人気店は混雑する時間帯に予約が必要な場合もあるため、事前に公式サイトや電話で確認することをおすすめします。</p>
-        </template>
-      </div>
-    </section>
+<section class="sc" id="areas"><div class="wrap"><div class="in">
+ <div class="ah"><h2>エリアから探す</h2><p class="desc">数字は掲載店舗数。光が高いほど、お店が多いエリアです。</p></div>
+ <!-- HOME_AREAS_START -->
+<div class="pins"><a class="pin" style="--h:1.000;--i:0" href="/search?area=tokyo"><b>610</b><i></i><span>東京</span></a>
+<a class="pin" style="--h:0.757;--i:1" href="/search?area=osaka"><b>271</b><i></i><span>大阪</span></a>
+<a class="pin" style="--h:0.599;--i:2" href="/search?area=nagoya"><b>124</b><i></i><span>名古屋</span></a>
+<a class="pin" style="--h:0.541;--i:3" href="/search?area=fukuoka"><b>84</b><i></i><span>福岡</span></a>
+<a class="pin" style="--h:0.981;--i:4" href="/search?area=other"><b>579</b><i></i><span>その他</span></a></div>
+<div class="under"><p class="sl">街から探す</p><div class="subs"><div><a href="/area/shibuya">渋谷<small>95</small></a><a href="/area/shinjuku">新宿<small>98</small></a><a href="/area/ikebukuro">池袋<small>30</small></a><a href="/area/roppongi">六本木<small>96</small></a></div>
+<div><a href="/area/umeda">梅田<small>52</small></a><a href="/area/shinsaibashi">心斎橋<small>116</small></a></div>
+<div><a href="/area/sakae">栄<small>42</small></a></div>
+<div><a href="/area/tenjin">天神<small>41</small></a></div>
+<div><a href="/area/yokohama">横浜<small>31</small></a><a href="/area/kyoto">京都<small>35</small></a><a href="/area/kobe">神戸<small>23</small></a><a href="/area/sapporo">札幌<small>28</small></a><a href="/area/sendai">仙台<small>21</small></a><a href="/area/hiroshima">広島<small>23</small></a><a href="/area/okinawa">沖縄<small>40</small></a></div></div></div>
+<!-- HOME_AREAS_END -->
+</div>
+</div></div></section>
 
-    <section id="areas" class="section areas">
-      <div class="container">
-        <h2 class="section-title">エリアから探す</h2>
-        <p class="section-desc">エリアを選ぶと店舗検索ページへ移動します。駅名・設備・現在地からの距離でも絞り込めます。</p>
-        <div class="area-grid">
-          <a href="/search?area=tokyo" class="area-card" data-area="tokyo">
-            <span class="area-name-row"><span class="area-name">東京</span><span class="area-shop-count">610件</span></span>
-            <span class="area-count">渋谷・新宿・六本木・銀座</span>
-          </a>
-          <a href="/search?area=osaka" class="area-card" data-area="osaka">
-            <span class="area-name-row"><span class="area-name">大阪</span><span class="area-shop-count">271件</span></span>
-            <span class="area-count">梅田・心斎橋・難波</span>
-          </a>
-          <a href="/search?area=nagoya" class="area-card" data-area="nagoya">
-            <span class="area-name-row"><span class="area-name">名古屋</span><span class="area-shop-count">124件</span></span>
-            <span class="area-count">栄・名駅周辺</span>
-          </a>
-          <a href="/search?area=fukuoka" class="area-card" data-area="fukuoka">
-            <span class="area-name-row"><span class="area-name">福岡</span><span class="area-shop-count">84件</span></span>
-            <span class="area-count">天神・中洲周辺</span>
-          </a>
-          <a href="/search?area=other" class="area-card" data-area="other">
-            <span class="area-name-row"><span class="area-name">その他</span><span class="area-shop-count">579件</span></span>
-            <span class="area-count">横浜・仙台・広島</span>
-          </a>
-        </div>
-        <p class="areas-cta">
-          <a href="/search" class="hero-cta">すべての店舗を検索</a>
-        </p>
-        <p class="areas-sublinks">
-          主要エリア別ページ:
-          <a href="/area/shibuya">渋谷</a>・<a href="/area/shinjuku">新宿</a>・<a href="/area/ikebukuro">池袋</a>・<a href="/area/roppongi">六本木</a>・<a href="/area/yokohama">横浜</a>・<a href="/area/osaka">大阪</a>・<a href="/area/umeda">梅田</a>・<a href="/area/shinsaibashi">心斎橋</a>・<a href="/area/kyoto">京都</a>・<a href="/area/kobe">神戸</a>・<a href="/area/nagoya">名駅</a>・<a href="/area/sakae">栄</a>・<a href="/area/tenjin">天神</a>・<a href="/area/fukuoka">博多</a>・<a href="/area/hiroshima">広島</a>・<a href="/area/sapporo">札幌</a>・<a href="/area/sendai">仙台</a>・<a href="/area/okinawa">沖縄</a>
-        </p>
-        <p class="areas-features">Wi-Fi・個室・深夜営業などの設備タグ、最寄駅、現在地からの距離で絞り込み可能</p>
-      </div>
-    </section>
-
-    <section id="ranking" class="section spots">
-      <div class="container">
-        <h2 class="section-title">エリア別ランキング TOP3</h2>
-        <p class="section-desc">東京・大阪・名古屋・福岡の各エリアで、Googleマップの評価と口コミ件数をもとに算出したTOP3をご紹介します。</p>
-        <div id="ranking-container">
+<section class="sc" id="ranking"><div class="wrap"><div class="in">
+ <h2>エリア別ランキング TOP3</h2><p class="desc opt">東京・大阪・名古屋・福岡の各エリアで、Googleマップの評価と口コミ件数をもとに算出したTOP3をご紹介します。</p>
+ <div id="ranking-container">
 <!-- RANKING_PRERENDER_START -->
-<div class="rank-tabs" role="tablist">
-<button class="rank-tab is-active" role="tab" aria-selected="true" aria-controls="rank-panel-tokyo" data-region="tokyo">東京<span class="rank-tab-count">610</span></button>
-<button class="rank-tab" role="tab" aria-selected="false" aria-controls="rank-panel-osaka" data-region="osaka">大阪<span class="rank-tab-count">271</span></button>
-<button class="rank-tab" role="tab" aria-selected="false" aria-controls="rank-panel-nagoya" data-region="nagoya">名古屋<span class="rank-tab-count">124</span></button>
-<button class="rank-tab" role="tab" aria-selected="false" aria-controls="rank-panel-fukuoka" data-region="fukuoka">福岡<span class="rank-tab-count">84</span></button>
+<div class="rank-tabs" role="tablist"><button type="button" class="rank-tab is-active" role="tab" aria-selected="true" aria-controls="rank-panel-tokyo" data-region="tokyo">東京</button><button type="button" class="rank-tab" role="tab" aria-selected="false" aria-controls="rank-panel-osaka" data-region="osaka">大阪</button><button type="button" class="rank-tab" role="tab" aria-selected="false" aria-controls="rank-panel-nagoya" data-region="nagoya">名古屋</button><button type="button" class="rank-tab" role="tab" aria-selected="false" aria-controls="rank-panel-fukuoka" data-region="fukuoka">福岡</button></div>
+<div class="list rank-panel is-active" id="rank-panel-tokyo" role="tabpanel">
+<a class="shop rank-card" href="/shop/4864065948052113737" data-shop="{&quot;name&quot;:&quot;シーシャ カフェ&amp;バー C.STAND＋ シースタンド＋ 新宿歌舞伎町店&quot;,&quot;area&quot;:&quot;新宿区&quot;,&quot;description&quot;:&quot;歌舞伎町の喧騒を忘れさせる、洗練された空間でシーシャを楽しめます。滑らかな吸い心地と豊かなフレーバーの質の高さが評判で、リーズナブルな価格設定も魅力です。丁寧な接客と居心地の良さで、何度も足を運びたくなるお店です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 24 時間営業、火曜日: 24 時間営業、水曜日: 24 時間営業、木曜日: 24 時間営業、金曜日: 24 時間営業、土曜日: 24 時間営業、日曜日: 24 時間営業&quot;,&quot;access&quot;:&quot;西武新宿駅から徒歩約2分&quot;,&quot;address&quot;:&quot;〒160-0021 東京都新宿区歌舞伎町１丁目１８−８ 第1モナミビル 3F&quot;,&quot;phone&quot;:&quot;0367096882&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=4864065948052113737&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/shinjuku-kabukicho/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:7082,&quot;features&quot;:[&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;個室&quot;,&quot;ノンニコチン&quot;,&quot;駐車場&quot;,&quot;24時間営業&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:35.694752099999995,&quot;_lng&quot;:139.7017206,&quot;placeId&quot;:&quot;ChIJL5et-EWNGGARSUm4dTWigEM&quot;}"><span class="no">1</span><div><h3>シーシャ カフェ&amp;バー C.STAND＋ シースタンド＋ 新宿歌舞伎町店</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(7,082)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>西武新宿駅から徒歩約2分</span></div><p>歌舞伎町の喧騒を忘れさせる、洗練された空間でシーシャを楽しめます。滑らかな吸い心地と豊かなフレーバーの質の高さが評判で、リーズナブルな価格設定も魅力です。丁寧な接客と居心地の良さで、何度も足を運びたくなるお店です。</p></div></a>
+<a class="shop rank-card" href="/shop/8252232333086082858" data-shop="{&quot;name&quot;:&quot;C.Stand Shinjuku 3-chome&quot;,&quot;area&quot;:&quot;新宿区&quot;,&quot;description&quot;:&quot;驚異的なドリンク価格で話題のシーシャカフェです。ハイボール90円からの破格コスパと、豊富なフレーバーを丁寧に組み合わせてくれるスタッフの対応が魅力。明るくおしゃれな空間でゆっくり過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～5時00分、火曜日: 13時00分～5時00分、水曜日: 13時00分～5時00分、木曜日: 13時00分～5時00分、金曜日: 13時00分～5時00分、土曜日: 13時00分～5時00分、日曜日: 13時00分～5時00分&quot;,&quot;access&quot;:&quot;新宿三丁目駅から徒歩約4分&quot;,&quot;address&quot;:&quot;〒160-0022 東京都新宿区新宿３丁目１１−１１ ダイアン新宿 3Ｆ&quot;,&quot;phone&quot;:&quot;0367098040&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=8252232333086082858&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/shinjuku/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:3472,&quot;features&quot;:[&quot;電源&quot;,&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;Wi-Fi&quot;,&quot;ノンニコチン&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:35.6917743,&quot;_lng&quot;:139.706754,&quot;placeId&quot;:&quot;ChIJ7WzbSWeNGGARKseWsZXRhXI&quot;}"><span class="no">2</span><div><h3>C.Stand Shinjuku 3-chome</h3><div class="facts"><span><span class="star">★</span> 4.8 <span class="m">(3,472)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>新宿三丁目駅から徒歩約4分</span></div><p>驚異的なドリンク価格で話題のシーシャカフェです。ハイボール90円からの破格コスパと、豊富なフレーバーを丁寧に組み合わせてくれるスタッフの対応が魅力。明るくおしゃれな空間でゆっくり過ごせます。</p></div></a>
+<a class="shop rank-card" href="/shop/5015107892440009533" data-shop="{&quot;name&quot;:&quot;新宿シーシャ倶楽部&quot;,&quot;area&quot;:&quot;新宿区&quot;,&quot;description&quot;:&quot;近未来的なネオン空間で、リーズナブルな価格も魅力です。広々とした席から新宿の夜景が見え、スタッフの丁寧なサービスで初心者でもくつろげます。香り高いフレーバーとドリンクバーで、友人やパートナーとゆったり過ごせる最高のシーシャ体験ができます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 14時00分～8時00分、火曜日: 14時00分～8時00分、水曜日: 14時00分～8時00分、木曜日: 14時00分～8時00分、金曜日: 14時00分～8時00分、土曜日: 14時00分～8時00分、日曜日: 14時00分～8時00分&quot;,&quot;access&quot;:&quot;西武新宿駅から徒歩約4分&quot;,&quot;address&quot;:&quot;〒160-0021 東京都新宿区歌舞伎町１丁目１６−５ 歌舞伎町ビル 6階&quot;,&quot;phone&quot;:&quot;0363802860&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=5015107892440009533&quot;,&quot;officialUrl&quot;:&quot;https://shinjuku-shisha-club.com/&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:2779,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;電源&quot;,&quot;個室&quot;,&quot;ノンニコチン&quot;,&quot;シェア台&quot;,&quot;駐車場&quot;,&quot;フリードリンク&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.6937755,&quot;_lng&quot;:139.7017873,&quot;placeId&quot;:&quot;ChIJL_97M6uNGGARPQsllw4-mUU&quot;}"><span class="no">3</span><div><h3>新宿シーシャ倶楽部</h3><div class="facts"><span><span class="star">★</span> 4.8 <span class="m">(2,779)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>西武新宿駅から徒歩約4分</span></div><p>近未来的なネオン空間で、リーズナブルな価格も魅力です。広々とした席から新宿の夜景が見え、スタッフの丁寧なサービスで初心者でもくつろげます。香り高いフレーバーとドリンクバーで、友人やパートナーとゆったり過ごせる最高のシーシャ体験ができます。</p></div></a>
 </div>
-<div class="rank-panel is-active" id="rank-panel-tokyo" role="tabpanel"><div class="rank-list">
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャ カフェ&amp;バー C.STAND＋ シースタンド＋ 新宿歌舞伎町店&quot;,&quot;area&quot;:&quot;新宿区&quot;,&quot;description&quot;:&quot;歌舞伎町の喧騒を忘れさせる、洗練された空間でシーシャを楽しめます。滑らかな吸い心地と豊かなフレーバーの質の高さが評判で、リーズナブルな価格設定も魅力です。丁寧な接客と居心地の良さで、何度も足を運びたくなるお店です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 24 時間営業、火曜日: 24 時間営業、水曜日: 24 時間営業、木曜日: 24 時間営業、金曜日: 24 時間営業、土曜日: 24 時間営業、日曜日: 24 時間営業&quot;,&quot;access&quot;:&quot;西武新宿駅から徒歩約2分&quot;,&quot;address&quot;:&quot;〒160-0021 東京都新宿区歌舞伎町１丁目１８−８ 第1モナミビル 3F&quot;,&quot;phone&quot;:&quot;0367096882&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=4864065948052113737&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/shinjuku-kabukicho/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:7082,&quot;features&quot;:[&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;個室&quot;,&quot;ノンニコチン&quot;,&quot;駐車場&quot;,&quot;24時間営業&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:35.694752099999995,&quot;_lng&quot;:139.7017206,&quot;placeId&quot;:&quot;ChIJL5et-EWNGGARSUm4dTWigEM&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top1">1</span><div class="rank-body"><h4 class="rank-name">シーシャ カフェ&amp;バー C.STAND＋ シースタンド＋ 新宿歌舞伎町店</h4><p class="rank-meta">新宿区　★4.9（7,082件）</p><p class="rank-desc">歌舞伎町の喧騒を忘れさせる、洗練された空間でシーシャを楽しめます。滑らかな吸い心地と豊かなフレーバーの質の高さが評判で、リーズナブルな価格設定も魅力です。丁寧な…</p><p class="rank-meta"><a href="/shop/4864065948052113737" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;C.Stand Shinjuku 3-chome&quot;,&quot;area&quot;:&quot;新宿区&quot;,&quot;description&quot;:&quot;驚異的なドリンク価格で話題のシーシャカフェです。ハイボール90円からの破格コスパと、豊富なフレーバーを丁寧に組み合わせてくれるスタッフの対応が魅力。明るくおしゃれな空間でゆっくり過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～5時00分、火曜日: 13時00分～5時00分、水曜日: 13時00分～5時00分、木曜日: 13時00分～5時00分、金曜日: 13時00分～5時00分、土曜日: 13時00分～5時00分、日曜日: 13時00分～5時00分&quot;,&quot;access&quot;:&quot;新宿三丁目駅から徒歩約4分&quot;,&quot;address&quot;:&quot;〒160-0022 東京都新宿区新宿３丁目１１−１１ ダイアン新宿 3Ｆ&quot;,&quot;phone&quot;:&quot;0367098040&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=8252232333086082858&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/shinjuku/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:3472,&quot;features&quot;:[&quot;電源&quot;,&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;Wi-Fi&quot;,&quot;ノンニコチン&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:35.6917743,&quot;_lng&quot;:139.706754,&quot;placeId&quot;:&quot;ChIJ7WzbSWeNGGARKseWsZXRhXI&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top2">2</span><div class="rank-body"><h4 class="rank-name">C.Stand Shinjuku 3-chome</h4><p class="rank-meta">新宿区　★4.8（3,472件）</p><p class="rank-desc">驚異的なドリンク価格で話題のシーシャカフェです。ハイボール90円からの破格コスパと、豊富なフレーバーを丁寧に組み合わせてくれるスタッフの対応が魅力。明るくおしゃ…</p><p class="rank-meta"><a href="/shop/8252232333086082858" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;新宿シーシャ倶楽部&quot;,&quot;area&quot;:&quot;新宿区&quot;,&quot;description&quot;:&quot;近未来的なネオン空間で、リーズナブルな価格も魅力です。広々とした席から新宿の夜景が見え、スタッフの丁寧なサービスで初心者でもくつろげます。香り高いフレーバーとドリンクバーで、友人やパートナーとゆったり過ごせる最高のシーシャ体験ができます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 14時00分～8時00分、火曜日: 14時00分～8時00分、水曜日: 14時00分～8時00分、木曜日: 14時00分～8時00分、金曜日: 14時00分～8時00分、土曜日: 14時00分～8時00分、日曜日: 14時00分～8時00分&quot;,&quot;access&quot;:&quot;西武新宿駅から徒歩約4分&quot;,&quot;address&quot;:&quot;〒160-0021 東京都新宿区歌舞伎町１丁目１６−５ 歌舞伎町ビル 6階&quot;,&quot;phone&quot;:&quot;0363802860&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=5015107892440009533&quot;,&quot;officialUrl&quot;:&quot;https://shinjuku-shisha-club.com/&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:2779,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;電源&quot;,&quot;個室&quot;,&quot;ノンニコチン&quot;,&quot;シェア台&quot;,&quot;駐車場&quot;,&quot;フリードリンク&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.6937755,&quot;_lng&quot;:139.7017873,&quot;placeId&quot;:&quot;ChIJL_97M6uNGGARPQsllw4-mUU&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top3">3</span><div class="rank-body"><h4 class="rank-name">新宿シーシャ倶楽部</h4><p class="rank-meta">新宿区　★4.8（2,779件）</p><p class="rank-desc">近未来的なネオン空間で、リーズナブルな価格も魅力です。広々とした席から新宿の夜景が見え、スタッフの丁寧なサービスで初心者でもくつろげます。香り高いフレーバーとド…</p><p class="rank-meta"><a href="/shop/5015107892440009533" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-</div><p class="rank-block-more"><a href="/search?area=tokyo" class="rank-block-more-link">東京の全店舗を見る →</a></p></div>
-<div class="rank-panel" id="rank-panel-osaka" role="tabpanel" hidden><div class="rank-list">
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャ カフェ&amp;バー C.STAND シースタンド 梅田東通り商店街店&quot;,&quot;area&quot;:&quot;大阪市北区&quot;,&quot;description&quot;:&quot;梅田駅すぐのシーシャバーで、豊富なフレーバーを落ち着いた雰囲気の中でゆったり楽しめます。ドリンクは驚くほどリーズナブルで、優しいスタッフが初心者にも丁寧に対応。気軽に寄れるのに最高のくつろぎ空間です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～6時00分、火曜日: 13時00分～6時00分、水曜日: 13時00分～6時00分、木曜日: 13時00分～6時00分、金曜日: 13時00分～6時00分、土曜日: 13時00分～6時00分、日曜日: 13時00分～6時00分&quot;,&quot;access&quot;:&quot;大阪駅から徒歩約10分&quot;,&quot;address&quot;:&quot;〒530-0027 大阪府大阪市北区堂山町４−１７ 固城ビル 4・５階&quot;,&quot;phone&quot;:&quot;0668677474&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=7148081256549665059&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/umeda/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:4970,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;ノンニコチン&quot;,&quot;個室&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:34.702680099999995,&quot;_lng&quot;:135.50267620000002,&quot;placeId&quot;:&quot;ChIJmTPx4RrnAGARI0lF2gcWM2M&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top1">1</span><div class="rank-body"><h4 class="rank-name">シーシャ カフェ&amp;バー C.STAND シースタンド 梅田東通り商店街店</h4><p class="rank-meta">大阪市北区　★4.9（4,970件）</p><p class="rank-desc">梅田駅すぐのシーシャバーで、豊富なフレーバーを落ち着いた雰囲気の中でゆったり楽しめます。ドリンクは驚くほどリーズナブルで、優しいスタッフが初心者にも丁寧に対応。…</p><p class="rank-meta"><a href="/shop/7148081256549665059" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャバー Star Rist【スターリスト】梅田お初天神店&quot;,&quot;area&quot;:&quot;大阪市北区&quot;,&quot;description&quot;:&quot;梅田・お初天神にある、シーシャのほかダーツやビリヤード、カラオケも楽しめるバーです。飲み放題があり、二次会や貸切にも使えます。リゾート風のおしゃれな空間で、デートにも向いています。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 18時00分～5時00分、火曜日: 18時00分～5時00分、水曜日: 18時00分～5時00分、木曜日: 18時00分～5時00分、金曜日: 18時00分～5時00分、土曜日: 18時00分～5時00分、日曜日: 18時00分～5時00分&quot;,&quot;access&quot;:&quot;東梅田駅から徒歩約3分&quot;,&quot;address&quot;:&quot;〒530-0057 大阪府大阪市北区曾根崎２丁目５−２０ お初天神ビル 4F&quot;,&quot;phone&quot;:&quot;0667554505&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=18216687611946411123&quot;,&quot;officialUrl&quot;:&quot;https://www.hotpepper.jp/strJ003917070/&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:1874,&quot;features&quot;:[&quot;深夜営業&quot;,&quot;クレカ可&quot;,&quot;フリードリンク&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:34.699510599999996,&quot;_lng&quot;:135.5007369,&quot;placeId&quot;:&quot;ChIJS4_VzhbnAGARcyRT7t2szvw&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top2">2</span><div class="rank-body"><h4 class="rank-name">シーシャバー Star Rist【スターリスト】梅田お初天神店</h4><p class="rank-meta">大阪市北区　★4.9（1,874件）</p><p class="rank-desc">梅田・お初天神にある、シーシャのほかダーツやビリヤード、カラオケも楽しめるバーです。飲み放題があり、二次会や貸切にも使えます。リゾート風のおしゃれな空間で、デー…</p><p class="rank-meta"><a href="/shop/18216687611946411123" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;SHISHA CAFE GEEK&quot;,&quot;area&quot;:&quot;大阪市浪速区&quot;,&quot;description&quot;:&quot;推し活シーシャの聖地です。推しのイメージをお伝えいただくと、フレーバーをカスタムブレンドし、推しイラスト入りのカードをご用意します。各フレーバーを選んだ理由を丁寧に説明してくださるので、推しへの愛がさらに深まります。初心者向けの低価格メニューも充実し、1人からカップルまで心地よく過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 0時00分～5時00分, 12時00分～5時00分、火曜日: 12時00分～5時00分、水曜日: 12時00分～5時00分、木曜日: 12時00分～5時00分、金曜日: 12時00分～0時00分、土曜日: 24 時間営業、日曜日: 24 時間営業&quot;,&quot;access&quot;:&quot;なんば駅から徒歩約7分&quot;,&quot;address&quot;:&quot;〒556-0005 大阪府大阪市浪速区日本橋４丁目１０−２&quot;,&quot;phone&quot;:&quot;08042442623&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=4325354279092070569&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:1849,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;ノンニコチン&quot;,&quot;24時間営業&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 3,000円〜4,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:34.6611665,&quot;_lng&quot;:135.5057885,&quot;placeId&quot;:&quot;ChIJPQqtkh_nAGARqaj_1My-Bjw&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top3">3</span><div class="rank-body"><h4 class="rank-name">SHISHA CAFE GEEK</h4><p class="rank-meta">大阪市浪速区　★4.9（1,849件）</p><p class="rank-desc">推し活シーシャの聖地です。推しのイメージをお伝えいただくと、フレーバーをカスタムブレンドし、推しイラスト入りのカードをご用意します。各フレーバーを選んだ理由を丁…</p><p class="rank-meta"><a href="/shop/4325354279092070569" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-</div><p class="rank-block-more"><a href="/search?area=osaka" class="rank-block-more-link">大阪の全店舗を見る →</a></p></div>
-<div class="rank-panel" id="rank-panel-nagoya" role="tabpanel" hidden><div class="rank-list">
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャカフェバーRed Magic名古屋駅店&quot;,&quot;area&quot;:&quot;名古屋市中村区&quot;,&quot;description&quot;:&quot;都会のど真ん中なのに落ち着いた雰囲気でchillできます。100種類のフレーバーから専門スタッフがおすすめを組み合わせてくれるので、毎回新しい美味しさに出会えます。テラス席は夜のライトアップが映えるので、デートにも友達同士にもぴったりです。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 9時00分～2時00分、火曜日: 9時00分～2時00分、水曜日: 9時00分～2時00分、木曜日: 9時00分～2時00分、金曜日: 9時00分～2時00分、土曜日: 9時00分～2時00分、日曜日: 9時00分～2時00分&quot;,&quot;access&quot;:&quot;名古屋駅から徒歩約5分&quot;,&quot;address&quot;:&quot;〒453-0015 愛知県名古屋市中村区椿町１０−２１ サン 名駅 椿ビル9階&quot;,&quot;phone&quot;:&quot;0525260706&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=16719230758445621520&quot;,&quot;officialUrl&quot;:&quot;https://www.hotpepper.jp/strJ003599374/&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:6617,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;テラス席&quot;,&quot;Wi-Fi&quot;,&quot;個室&quot;,&quot;シェア台&quot;,&quot;電源&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.1692713,&quot;_lng&quot;:136.8784131,&quot;placeId&quot;:&quot;ChIJY2-vrbt3A2AREKHv4sqjBug&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top1">1</span><div class="rank-body"><h4 class="rank-name">シーシャカフェバーRed Magic名古屋駅店</h4><p class="rank-meta">名古屋市中村区　★4.8（6,617件）</p><p class="rank-desc">都会のど真ん中なのに落ち着いた雰囲気でchillできます。100種類のフレーバーから専門スタッフがおすすめを組み合わせてくれるので、毎回新しい美味しさに出会えま…</p><p class="rank-meta"><a href="/shop/16719230758445621520" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャ×カフェ×バー C.STAND シースタンド 名古屋栄店&quot;,&quot;area&quot;:&quot;名古屋市中区&quot;,&quot;description&quot;:&quot;初心者でも安心できる丁寧な接客が魅力のシーシャバーです。スタッフが親切に楽しみ方を教えてくれるので、初めての方も気軽に楽しめます。落ち着いた雰囲気で、豊富なフレーバーを自分好みにカスタマイズできるのも嬉しいポイント。リーズナブルな価格で、デートや友人との時間をゆったり過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～5時00分、火曜日: 13時00分～5時00分、水曜日: 13時00分～5時00分、木曜日: 13時00分～5時00分、金曜日: 13時00分～5時00分、土曜日: 13時00分～5時00分、日曜日: 13時00分～5時00分&quot;,&quot;access&quot;:&quot;栄駅から徒歩約11分&quot;,&quot;address&quot;:&quot;〒460-0008 愛知県名古屋市中区栄３丁目９−２ Gems栄 9F&quot;,&quot;phone&quot;:&quot;0522914567&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=6571190059937238615&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/nagoya-sakae/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:2133,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;ノンニコチン&quot;,&quot;駐車場&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.1673709,&quot;_lng&quot;:136.90384179999998,&quot;placeId&quot;:&quot;ChIJA36HuBVxA2ARVw4jOouOMVs&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top2">2</span><div class="rank-body"><h4 class="rank-name">シーシャ×カフェ×バー C.STAND シースタンド 名古屋栄店</h4><p class="rank-meta">名古屋市中区　★4.9（2,133件）</p><p class="rank-desc">初心者でも安心できる丁寧な接客が魅力のシーシャバーです。スタッフが親切に楽しみ方を教えてくれるので、初めての方も気軽に楽しめます。落ち着いた雰囲気で、豊富なフレ…</p><p class="rank-meta"><a href="/shop/6571190059937238615" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャカフェ&amp;バー muse/ミューズ 名古屋栄はなれ店&quot;,&quot;area&quot;:&quot;名古屋市中区&quot;,&quot;description&quot;:&quot;栄の喧騒から切り離された落ち着きの空間で、豊富なフレーバーから好みに合わせてスタッフが丁寧に提案します。炭の管理が丁寧で味わい深く、ハンモック席でのんびりリラックス。初心者でも安心して楽しめる居心地の良さが魅力です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 15時00分～5時00分、火曜日: 15時00分～5時00分、水曜日: 15時00分～5時00分、木曜日: 15時00分～5時00分、金曜日: 15時00分～5時00分、土曜日: 13時00分～5時00分、日曜日: 13時00分～5時00分&quot;,&quot;access&quot;:&quot;栄駅から徒歩約15分&quot;,&quot;address&quot;:&quot;〒460-0008 愛知県名古屋市中区栄３丁目１１−３３ WF住吉 1F&quot;,&quot;phone&quot;:&quot;0522287699&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=13584026828757947923&quot;,&quot;officialUrl&quot;:&quot;https://www.instagram.com/muse_sakaehanare/&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:1063,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;Wi-Fi&quot;,&quot;シェア台&quot;,&quot;駐車場&quot;,&quot;電源&quot;,&quot;個室&quot;,&quot;ノンニコチン&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.166264399999996,&quot;_lng&quot;:136.9027443,&quot;placeId&quot;:&quot;ChIJsfY7RMd3A2ARE1Z-820ohLw&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top3">3</span><div class="rank-body"><h4 class="rank-name">シーシャカフェ&amp;バー muse/ミューズ 名古屋栄はなれ店</h4><p class="rank-meta">名古屋市中区　★4.8（1,063件）</p><p class="rank-desc">栄の喧騒から切り離された落ち着きの空間で、豊富なフレーバーから好みに合わせてスタッフが丁寧に提案します。炭の管理が丁寧で味わい深く、ハンモック席でのんびりリラッ…</p><p class="rank-meta"><a href="/shop/13584026828757947923" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-</div><p class="rank-block-more"><a href="/search?area=nagoya" class="rank-block-more-link">名古屋の全店舗を見る →</a></p></div>
-<div class="rank-panel" id="rank-panel-fukuoka" role="tabpanel" hidden><div class="rank-list">
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャ カフェ&amp;バー C.STAND（シースタンド）天神大名店&quot;,&quot;area&quot;:&quot;福岡市中央区&quot;,&quot;description&quot;:&quot;フレンドリーなスタッフと落ち着いた雰囲気の中で、香り高いシーシャを気軽に楽しめます。豊富なフレーバーと充実したドリンクメニュー、個室やソファー席など快適な空間が揃い、初心者から常連まで満足できる場所です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～6時00分、火曜日: 13時00分～6時00分、水曜日: 13時00分～6時00分、木曜日: 13時00分～6時00分、金曜日: 13時00分～6時00分、土曜日: 13時00分～6時00分、日曜日: 13時00分～6時00分&quot;,&quot;access&quot;:&quot;天神駅から徒歩約10分&quot;,&quot;address&quot;:&quot;〒810-0041 福岡県福岡市中央区大名１丁目１２−８ Ｃｅｓｉｏ Ｄａｉｍｙｏ 6階&quot;,&quot;phone&quot;:&quot;0927535000&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=9301712081421324408&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/tenjin-daimyo/&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:2014,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;ノンニコチン&quot;,&quot;個室&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;closedDay&quot;:&quot;年始のみ&quot;,&quot;_lat&quot;:33.588072499999996,&quot;_lng&quot;:130.3957825,&quot;placeId&quot;:&quot;ChIJPxxyEgCRQTUReNATANtRFoE&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top1">1</span><div class="rank-body"><h4 class="rank-name">シーシャ カフェ&amp;バー C.STAND（シースタンド）天神大名店</h4><p class="rank-meta">福岡市中央区　★4.9（2,014件）</p><p class="rank-desc">フレンドリーなスタッフと落ち着いた雰囲気の中で、香り高いシーシャを気軽に楽しめます。豊富なフレーバーと充実したドリンクメニュー、個室やソファー席など快適な空間が…</p><p class="rank-meta"><a href="/shop/9301712081421324408" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;GREENPUBLIC SHISHALOUNGE&quot;,&quot;area&quot;:&quot;福岡市中央区&quot;,&quot;description&quot;:&quot;街の喧騒を離れた緑に包まれた空間で、上質なシーシャを堪能できます。柔らかな照明と植物に囲まれた店内は心地よく、豊富なフレーバーは甘さと清涼感のバランスが絶妙。優しいスタッフが初心者にも丁寧にサポートしてくれるため、ゆったりとリラックスした時間を過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 14時00分～3時00分、火曜日: 14時00分～3時00分、水曜日: 14時00分～3時00分、木曜日: 14時00分～3時00分、金曜日: 14時00分～3時00分、土曜日: 14時00分～3時00分、日曜日: 14時00分～3時00分&quot;,&quot;access&quot;:&quot;天神駅から徒歩約14分&quot;,&quot;address&quot;:&quot;〒810-0021 福岡県福岡市中央区今泉１丁目１８−１８ ペントハウス今泉 1F&quot;,&quot;phone&quot;:&quot;0927070319&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=5475230395998428318&quot;,&quot;officialUrl&quot;:&quot;https://www.instagram.com/greenpublic.fukuoka/&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:592,&quot;features&quot;:[&quot;アルコール&quot;,&quot;クレカ可&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 3,000円〜4,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード&quot;,&quot;_lat&quot;:33.5847233,&quot;_lng&quot;:130.3981689,&quot;placeId&quot;:&quot;ChIJsaT0aZKRQTURnlzoQAnt-0s&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top2">2</span><div class="rank-body"><h4 class="rank-name">GREENPUBLIC SHISHALOUNGE</h4><p class="rank-meta">福岡市中央区　★4.9（592件）</p><p class="rank-desc">街の喧騒を離れた緑に包まれた空間で、上質なシーシャを堪能できます。柔らかな照明と植物に囲まれた店内は心地よく、豊富なフレーバーは甘さと清涼感のバランスが絶妙。優…</p><p class="rank-meta"><a href="/shop/5475230395998428318" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-<article class="rank-card" data-shop="{&quot;name&quot;:&quot;シーシャカフェ&amp;バー THREE 博多中洲店&quot;,&quot;area&quot;:&quot;福岡市中央区&quot;,&quot;description&quot;:&quot;中洲の喧騒から逃げ出したくなったら、ここです。洗練された空間で、フレッシュなシーシャとインスタ映えするスイーツを。丁寧なスタッフが、あなたの好みに合わせてフレーバーをセレクト。ふかふかのソファに身を委ねれば、時間を忘れて過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 15時00分～5時00分、火曜日: 15時00分～5時00分、水曜日: 15時00分～5時00分、木曜日: 15時00分～5時00分、金曜日: 15時00分～5時00分、土曜日: 12時00分～5時00分、日曜日: 12時00分～5時00分&quot;,&quot;access&quot;:&quot;天神駅から徒歩約13分&quot;,&quot;address&quot;:&quot;〒810-0002 福岡県福岡市中央区西中洲１−４ プロスペリタ西中洲 2 2階A号室&quot;,&quot;phone&quot;:&quot;0927915499&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=14499552065347533030&quot;,&quot;officialUrl&quot;:&quot;https://www.instagram.com/shisha_three_fukuoka_nakasu/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gbp_88788909887665456654&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:647,&quot;features&quot;:[&quot;アルコール&quot;,&quot;クレカ可&quot;,&quot;個室&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜5,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;payment&quot;:&quot;クレジットカード&quot;,&quot;_lat&quot;:33.5906057,&quot;_lng&quot;:130.4063765,&quot;placeId&quot;:&quot;ChIJk-rBYpWRQTUR5jhSEcjBOMk&quot;}" style="cursor:pointer"><span class="rank-badge rank-badge--top3">3</span><div class="rank-body"><h4 class="rank-name">シーシャカフェ&amp;バー THREE 博多中洲店</h4><p class="rank-meta">福岡市中央区　★4.8（647件）</p><p class="rank-desc">中洲の喧騒から逃げ出したくなったら、ここです。洗練された空間で、フレッシュなシーシャとインスタ映えするスイーツを。丁寧なスタッフが、あなたの好みに合わせてフレー…</p><p class="rank-meta"><a href="/shop/14499552065347533030" class="shop-modal-inline-link">店舗ページを見る →</a></p></div></article>
-</div><p class="rank-block-more"><a href="/search?area=fukuoka" class="rank-block-more-link">福岡の全店舗を見る →</a></p></div>
-<p class="areas-cta"><a href="/ranking" class="hero-cta">エリア別TOP10を見る</a></p>
+<div class="list rank-panel" id="rank-panel-osaka" role="tabpanel" hidden>
+<a class="shop rank-card" href="/shop/7148081256549665059" data-shop="{&quot;name&quot;:&quot;シーシャ カフェ&amp;バー C.STAND シースタンド 梅田東通り商店街店&quot;,&quot;area&quot;:&quot;大阪市北区&quot;,&quot;description&quot;:&quot;梅田駅すぐのシーシャバーで、豊富なフレーバーを落ち着いた雰囲気の中でゆったり楽しめます。ドリンクは驚くほどリーズナブルで、優しいスタッフが初心者にも丁寧に対応。気軽に寄れるのに最高のくつろぎ空間です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～6時00分、火曜日: 13時00分～6時00分、水曜日: 13時00分～6時00分、木曜日: 13時00分～6時00分、金曜日: 13時00分～6時00分、土曜日: 13時00分～6時00分、日曜日: 13時00分～6時00分&quot;,&quot;access&quot;:&quot;大阪駅から徒歩約10分&quot;,&quot;address&quot;:&quot;〒530-0027 大阪府大阪市北区堂山町４−１７ 固城ビル 4・５階&quot;,&quot;phone&quot;:&quot;0668677474&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=7148081256549665059&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/umeda/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:4970,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;ノンニコチン&quot;,&quot;個室&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:34.702680099999995,&quot;_lng&quot;:135.50267620000002,&quot;placeId&quot;:&quot;ChIJmTPx4RrnAGARI0lF2gcWM2M&quot;}"><span class="no">1</span><div><h3>シーシャ カフェ&amp;バー C.STAND シースタンド 梅田東通り商店街店</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(4,970)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>大阪駅から徒歩約10分</span></div><p>梅田駅すぐのシーシャバーで、豊富なフレーバーを落ち着いた雰囲気の中でゆったり楽しめます。ドリンクは驚くほどリーズナブルで、優しいスタッフが初心者にも丁寧に対応。気軽に寄れるのに最高のくつろぎ空間です。</p></div></a>
+<a class="shop rank-card" href="/shop/18216687611946411123" data-shop="{&quot;name&quot;:&quot;シーシャバー Star Rist【スターリスト】梅田お初天神店&quot;,&quot;area&quot;:&quot;大阪市北区&quot;,&quot;description&quot;:&quot;梅田・お初天神にある、シーシャのほかダーツやビリヤード、カラオケも楽しめるバーです。飲み放題があり、二次会や貸切にも使えます。リゾート風のおしゃれな空間で、デートにも向いています。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 18時00分～5時00分、火曜日: 18時00分～5時00分、水曜日: 18時00分～5時00分、木曜日: 18時00分～5時00分、金曜日: 18時00分～5時00分、土曜日: 18時00分～5時00分、日曜日: 18時00分～5時00分&quot;,&quot;access&quot;:&quot;東梅田駅から徒歩約3分&quot;,&quot;address&quot;:&quot;〒530-0057 大阪府大阪市北区曾根崎２丁目５−２０ お初天神ビル 4F&quot;,&quot;phone&quot;:&quot;0667554505&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=18216687611946411123&quot;,&quot;officialUrl&quot;:&quot;https://www.hotpepper.jp/strJ003917070/&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:1874,&quot;features&quot;:[&quot;深夜営業&quot;,&quot;クレカ可&quot;,&quot;フリードリンク&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;closedDay&quot;:&quot;&quot;,&quot;_lat&quot;:34.699510599999996,&quot;_lng&quot;:135.5007369,&quot;placeId&quot;:&quot;ChIJS4_VzhbnAGARcyRT7t2szvw&quot;}"><span class="no">2</span><div><h3>シーシャバー Star Rist【スターリスト】梅田お初天神店</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(1,874)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>東梅田駅から徒歩約3分</span></div><p>梅田・お初天神にある、シーシャのほかダーツやビリヤード、カラオケも楽しめるバーです。飲み放題があり、二次会や貸切にも使えます。リゾート風のおしゃれな空間で、デートにも向いています。</p></div></a>
+<a class="shop rank-card" href="/shop/4325354279092070569" data-shop="{&quot;name&quot;:&quot;SHISHA CAFE GEEK&quot;,&quot;area&quot;:&quot;大阪市浪速区&quot;,&quot;description&quot;:&quot;推し活シーシャの聖地です。推しのイメージをお伝えいただくと、フレーバーをカスタムブレンドし、推しイラスト入りのカードをご用意します。各フレーバーを選んだ理由を丁寧に説明してくださるので、推しへの愛がさらに深まります。初心者向けの低価格メニューも充実し、1人からカップルまで心地よく過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 0時00分～5時00分, 12時00分～5時00分、火曜日: 12時00分～5時00分、水曜日: 12時00分～5時00分、木曜日: 12時00分～5時00分、金曜日: 12時00分～0時00分、土曜日: 24 時間営業、日曜日: 24 時間営業&quot;,&quot;access&quot;:&quot;なんば駅から徒歩約7分&quot;,&quot;address&quot;:&quot;〒556-0005 大阪府大阪市浪速区日本橋４丁目１０−２&quot;,&quot;phone&quot;:&quot;08042442623&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=4325354279092070569&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:1849,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;ノンニコチン&quot;,&quot;24時間営業&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 3,000円〜4,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:34.6611665,&quot;_lng&quot;:135.5057885,&quot;placeId&quot;:&quot;ChIJPQqtkh_nAGARqaj_1My-Bjw&quot;}"><span class="no">3</span><div><h3>SHISHA CAFE GEEK</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(1,849)</span></span><span class="hours"></span><span class="m opt">3,000円〜4,000円</span></div><div class="facts"><span>なんば駅から徒歩約7分</span></div><p>推し活シーシャの聖地です。推しのイメージをお伝えいただくと、フレーバーをカスタムブレンドし、推しイラスト入りのカードをご用意します。各フレーバーを選んだ理由を丁寧に説明してくださるので、推しへの愛がさらに深まります。初心者向けの低価格メニューも充実し、1人からカップルまで心地よく過ごせます。</p></div></a>
+</div>
+<div class="list rank-panel" id="rank-panel-nagoya" role="tabpanel" hidden>
+<a class="shop rank-card" href="/shop/16719230758445621520" data-shop="{&quot;name&quot;:&quot;シーシャカフェバーRed Magic名古屋駅店&quot;,&quot;area&quot;:&quot;名古屋市中村区&quot;,&quot;description&quot;:&quot;都会のど真ん中なのに落ち着いた雰囲気でchillできます。100種類のフレーバーから専門スタッフがおすすめを組み合わせてくれるので、毎回新しい美味しさに出会えます。テラス席は夜のライトアップが映えるので、デートにも友達同士にもぴったりです。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 9時00分～2時00分、火曜日: 9時00分～2時00分、水曜日: 9時00分～2時00分、木曜日: 9時00分～2時00分、金曜日: 9時00分～2時00分、土曜日: 9時00分～2時00分、日曜日: 9時00分～2時00分&quot;,&quot;access&quot;:&quot;名古屋駅から徒歩約5分&quot;,&quot;address&quot;:&quot;〒453-0015 愛知県名古屋市中村区椿町１０−２１ サン 名駅 椿ビル9階&quot;,&quot;phone&quot;:&quot;0525260706&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=16719230758445621520&quot;,&quot;officialUrl&quot;:&quot;https://www.hotpepper.jp/strJ003599374/&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:6617,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;テラス席&quot;,&quot;Wi-Fi&quot;,&quot;個室&quot;,&quot;シェア台&quot;,&quot;電源&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.1692713,&quot;_lng&quot;:136.8784131,&quot;placeId&quot;:&quot;ChIJY2-vrbt3A2AREKHv4sqjBug&quot;}"><span class="no">1</span><div><h3>シーシャカフェバーRed Magic名古屋駅店</h3><div class="facts"><span><span class="star">★</span> 4.8 <span class="m">(6,617)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>名古屋駅から徒歩約5分</span></div><p>都会のど真ん中なのに落ち着いた雰囲気でchillできます。100種類のフレーバーから専門スタッフがおすすめを組み合わせてくれるので、毎回新しい美味しさに出会えます。テラス席は夜のライトアップが映えるので、デートにも友達同士にもぴったりです。</p></div></a>
+<a class="shop rank-card" href="/shop/6571190059937238615" data-shop="{&quot;name&quot;:&quot;シーシャ×カフェ×バー C.STAND シースタンド 名古屋栄店&quot;,&quot;area&quot;:&quot;名古屋市中区&quot;,&quot;description&quot;:&quot;初心者でも安心できる丁寧な接客が魅力のシーシャバーです。スタッフが親切に楽しみ方を教えてくれるので、初めての方も気軽に楽しめます。落ち着いた雰囲気で、豊富なフレーバーを自分好みにカスタマイズできるのも嬉しいポイント。リーズナブルな価格で、デートや友人との時間をゆったり過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～5時00分、火曜日: 13時00分～5時00分、水曜日: 13時00分～5時00分、木曜日: 13時00分～5時00分、金曜日: 13時00分～5時00分、土曜日: 13時00分～5時00分、日曜日: 13時00分～5時00分&quot;,&quot;access&quot;:&quot;栄駅から徒歩約11分&quot;,&quot;address&quot;:&quot;〒460-0008 愛知県名古屋市中区栄３丁目９−２ Gems栄 9F&quot;,&quot;phone&quot;:&quot;0522914567&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=6571190059937238615&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/nagoya-sakae/?utm_source=google&amp;utm_medium=map&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:2133,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;ノンニコチン&quot;,&quot;駐車場&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.1673709,&quot;_lng&quot;:136.90384179999998,&quot;placeId&quot;:&quot;ChIJA36HuBVxA2ARVw4jOouOMVs&quot;}"><span class="no">2</span><div><h3>シーシャ×カフェ×バー C.STAND シースタンド 名古屋栄店</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(2,133)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>栄駅から徒歩約11分</span></div><p>初心者でも安心できる丁寧な接客が魅力のシーシャバーです。スタッフが親切に楽しみ方を教えてくれるので、初めての方も気軽に楽しめます。落ち着いた雰囲気で、豊富なフレーバーを自分好みにカスタマイズできるのも嬉しいポイント。リーズナブルな価格で、デートや友人との時間をゆったり過ごせます。</p></div></a>
+<a class="shop rank-card" href="/shop/13584026828757947923" data-shop="{&quot;name&quot;:&quot;シーシャカフェ&amp;バー muse/ミューズ 名古屋栄はなれ店&quot;,&quot;area&quot;:&quot;名古屋市中区&quot;,&quot;description&quot;:&quot;栄の喧騒から切り離された落ち着きの空間で、豊富なフレーバーから好みに合わせてスタッフが丁寧に提案します。炭の管理が丁寧で味わい深く、ハンモック席でのんびりリラックス。初心者でも安心して楽しめる居心地の良さが魅力です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 15時00分～5時00分、火曜日: 15時00分～5時00分、水曜日: 15時00分～5時00分、木曜日: 15時00分～5時00分、金曜日: 15時00分～5時00分、土曜日: 13時00分～5時00分、日曜日: 13時00分～5時00分&quot;,&quot;access&quot;:&quot;栄駅から徒歩約15分&quot;,&quot;address&quot;:&quot;〒460-0008 愛知県名古屋市中区栄３丁目１１−３３ WF住吉 1F&quot;,&quot;phone&quot;:&quot;0522287699&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=13584026828757947923&quot;,&quot;officialUrl&quot;:&quot;https://www.instagram.com/muse_sakaehanare/&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:1063,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;アルコール&quot;,&quot;Wi-Fi&quot;,&quot;シェア台&quot;,&quot;駐車場&quot;,&quot;電源&quot;,&quot;個室&quot;,&quot;ノンニコチン&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;_lat&quot;:35.166264399999996,&quot;_lng&quot;:136.9027443,&quot;placeId&quot;:&quot;ChIJsfY7RMd3A2ARE1Z-820ohLw&quot;}"><span class="no">3</span><div><h3>シーシャカフェ&amp;バー muse/ミューズ 名古屋栄はなれ店</h3><div class="facts"><span><span class="star">★</span> 4.8 <span class="m">(1,063)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>栄駅から徒歩約15分</span></div><p>栄の喧騒から切り離された落ち着きの空間で、豊富なフレーバーから好みに合わせてスタッフが丁寧に提案します。炭の管理が丁寧で味わい深く、ハンモック席でのんびりリラックス。初心者でも安心して楽しめる居心地の良さが魅力です。</p></div></a>
+</div>
+<div class="list rank-panel" id="rank-panel-fukuoka" role="tabpanel" hidden>
+<a class="shop rank-card" href="/shop/9301712081421324408" data-shop="{&quot;name&quot;:&quot;シーシャ カフェ&amp;バー C.STAND（シースタンド）天神大名店&quot;,&quot;area&quot;:&quot;福岡市中央区&quot;,&quot;description&quot;:&quot;フレンドリーなスタッフと落ち着いた雰囲気の中で、香り高いシーシャを気軽に楽しめます。豊富なフレーバーと充実したドリンクメニュー、個室やソファー席など快適な空間が揃い、初心者から常連まで満足できる場所です。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 13時00分～6時00分、火曜日: 13時00分～6時00分、水曜日: 13時00分～6時00分、木曜日: 13時00分～6時00分、金曜日: 13時00分～6時00分、土曜日: 13時00分～6時00分、日曜日: 13時00分～6時00分&quot;,&quot;access&quot;:&quot;天神駅から徒歩約10分&quot;,&quot;address&quot;:&quot;〒810-0041 福岡県福岡市中央区大名１丁目１２−８ Ｃｅｓｉｏ Ｄａｉｍｙｏ 6階&quot;,&quot;phone&quot;:&quot;0927535000&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=9301712081421324408&quot;,&quot;officialUrl&quot;:&quot;https://c-stand-shisha.com/tenjin-daimyo/&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:2014,&quot;features&quot;:[&quot;クレカ可&quot;,&quot;Wi-Fi&quot;,&quot;電源&quot;,&quot;ノンニコチン&quot;,&quot;個室&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード、デビットカード&quot;,&quot;closedDay&quot;:&quot;年始のみ&quot;,&quot;_lat&quot;:33.588072499999996,&quot;_lng&quot;:130.3957825,&quot;placeId&quot;:&quot;ChIJPxxyEgCRQTUReNATANtRFoE&quot;}"><span class="no">1</span><div><h3>シーシャ カフェ&amp;バー C.STAND（シースタンド）天神大名店</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(2,014)</span></span><span class="hours"></span><span class="m opt">2,000円〜3,000円</span></div><div class="facts"><span>天神駅から徒歩約10分</span></div><p>フレンドリーなスタッフと落ち着いた雰囲気の中で、香り高いシーシャを気軽に楽しめます。豊富なフレーバーと充実したドリンクメニュー、個室やソファー席など快適な空間が揃い、初心者から常連まで満足できる場所です。</p></div></a>
+<a class="shop rank-card" href="/shop/5475230395998428318" data-shop="{&quot;name&quot;:&quot;GREENPUBLIC SHISHALOUNGE&quot;,&quot;area&quot;:&quot;福岡市中央区&quot;,&quot;description&quot;:&quot;街の喧騒を離れた緑に包まれた空間で、上質なシーシャを堪能できます。柔らかな照明と植物に囲まれた店内は心地よく、豊富なフレーバーは甘さと清涼感のバランスが絶妙。優しいスタッフが初心者にも丁寧にサポートしてくれるため、ゆったりとリラックスした時間を過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 14時00分～3時00分、火曜日: 14時00分～3時00分、水曜日: 14時00分～3時00分、木曜日: 14時00分～3時00分、金曜日: 14時00分～3時00分、土曜日: 14時00分～3時00分、日曜日: 14時00分～3時00分&quot;,&quot;access&quot;:&quot;天神駅から徒歩約14分&quot;,&quot;address&quot;:&quot;〒810-0021 福岡県福岡市中央区今泉１丁目１８−１８ ペントハウス今泉 1F&quot;,&quot;phone&quot;:&quot;0927070319&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=5475230395998428318&quot;,&quot;officialUrl&quot;:&quot;https://www.instagram.com/greenpublic.fukuoka/&quot;,&quot;rating&quot;:4.9,&quot;ratingCount&quot;:592,&quot;features&quot;:[&quot;アルコール&quot;,&quot;クレカ可&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 3,000円〜4,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;reservation&quot;:&quot;予約可の可能性（公式要確認）&quot;,&quot;payment&quot;:&quot;クレジットカード&quot;,&quot;_lat&quot;:33.5847233,&quot;_lng&quot;:130.3981689,&quot;placeId&quot;:&quot;ChIJsaT0aZKRQTURnlzoQAnt-0s&quot;}"><span class="no">2</span><div><h3>GREENPUBLIC SHISHALOUNGE</h3><div class="facts"><span><span class="star">★</span> 4.9 <span class="m">(592)</span></span><span class="hours"></span><span class="m opt">3,000円〜4,000円</span></div><div class="facts"><span>天神駅から徒歩約14分</span></div><p>街の喧騒を離れた緑に包まれた空間で、上質なシーシャを堪能できます。柔らかな照明と植物に囲まれた店内は心地よく、豊富なフレーバーは甘さと清涼感のバランスが絶妙。優しいスタッフが初心者にも丁寧にサポートしてくれるため、ゆったりとリラックスした時間を過ごせます。</p></div></a>
+<a class="shop rank-card" href="/shop/14499552065347533030" data-shop="{&quot;name&quot;:&quot;シーシャカフェ&amp;バー THREE 博多中洲店&quot;,&quot;area&quot;:&quot;福岡市中央区&quot;,&quot;description&quot;:&quot;中洲の喧騒から逃げ出したくなったら、ここです。洗練された空間で、フレッシュなシーシャとインスタ映えするスイーツを。丁寧なスタッフが、あなたの好みに合わせてフレーバーをセレクト。ふかふかのソファに身を委ねれば、時間を忘れて過ごせます。&quot;,&quot;hoursNote&quot;:&quot;月曜日: 15時00分～5時00分、火曜日: 15時00分～5時00分、水曜日: 15時00分～5時00分、木曜日: 15時00分～5時00分、金曜日: 15時00分～5時00分、土曜日: 12時00分～5時00分、日曜日: 12時00分～5時00分&quot;,&quot;access&quot;:&quot;天神駅から徒歩約13分&quot;,&quot;address&quot;:&quot;〒810-0002 福岡県福岡市中央区西中洲１−４ プロスペリタ西中洲 2 2階A号室&quot;,&quot;phone&quot;:&quot;0927915499&quot;,&quot;url&quot;:&quot;https://maps.google.com/?cid=14499552065347533030&quot;,&quot;officialUrl&quot;:&quot;https://www.instagram.com/shisha_three_fukuoka_nakasu/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gbp_88788909887665456654&quot;,&quot;rating&quot;:4.8,&quot;ratingCount&quot;:647,&quot;features&quot;:[&quot;アルコール&quot;,&quot;クレカ可&quot;,&quot;個室&quot;,&quot;シェア台&quot;,&quot;深夜営業&quot;],&quot;priceNote&quot;:&quot;目安 2,000円〜5,000円（Googleマップ・飲食店の価格帯）&quot;,&quot;payment&quot;:&quot;クレジットカード&quot;,&quot;_lat&quot;:33.5906057,&quot;_lng&quot;:130.4063765,&quot;placeId&quot;:&quot;ChIJk-rBYpWRQTUR5jhSEcjBOMk&quot;}"><span class="no">3</span><div><h3>シーシャカフェ&amp;バー THREE 博多中洲店</h3><div class="facts"><span><span class="star">★</span> 4.8 <span class="m">(647)</span></span><span class="hours"></span><span class="m opt">2,000円〜5,000円</span></div><div class="facts"><span>天神駅から徒歩約13分</span></div><p>中洲の喧騒から逃げ出したくなったら、ここです。洗練された空間で、フレッシュなシーシャとインスタ映えするスイーツを。丁寧なスタッフが、あなたの好みに合わせてフレーバーをセレクト。ふかふかのソファに身を委ねれば、時間を忘れて過ごせます。</p></div></a>
+</div>
 <!-- RANKING_PRERENDER_END -->
-</div>
-      </div>
-    </section>
+ </div>
+ <a class="more" href="/ranking"><span class="u">エリア別TOP10を見る</span></a>
+</div></div></section>
 
-    <section id="flavor" class="section flavor-snippet">
-      <div class="container">
-        <h2 class="section-title">フレーバー相談</h2>
-        <p class="section-desc">気分や好みに合わせて、ぴったりのフレーバーの組み合わせを提案します。</p>
-        <p class="flavor-snippet-example-label">提案例</p>
-        <div class="flavor-snippet-grid">
-          <div class="flavor-snippet-card">
-            <h3 class="flavor-snippet-header">ストロベリーミント</h3>
-            <div class="flavor-snippet-items">
-              <div class="flavor-snippet-row"><span class="flavor-snippet-flavor">ストロベリー</span><span class="flavor-snippet-ratio">60%</span></div>
-              <div class="flavor-snippet-row"><span class="flavor-snippet-flavor">ミント</span><span class="flavor-snippet-ratio">40%</span></div>
-            </div>
-            <p class="flavor-snippet-note">濃厚なイチゴの甘さに、強清涼ミントが鮮烈に効く。甘さと爽快感のバランスが秀逸な鉄板レシピ。</p>
-          </div>
-          <div class="flavor-snippet-card">
-            <h3 class="flavor-snippet-header">ピーチアイスティー</h3>
-            <div class="flavor-snippet-items">
-              <div class="flavor-snippet-row"><span class="flavor-snippet-flavor">ピーチ</span><span class="flavor-snippet-ratio">40%</span></div>
-              <div class="flavor-snippet-row"><span class="flavor-snippet-flavor">アールグレイ</span><span class="flavor-snippet-ratio">30%</span></div>
-              <div class="flavor-snippet-row"><span class="flavor-snippet-flavor">ミント</span><span class="flavor-snippet-ratio">30%</span></div>
-            </div>
-            <p class="flavor-snippet-note">フルーティーな桃の甘さに紅茶の上品な渋みが重なり、ミントで後味すっきり。午後のリラックスタイムに。</p>
-          </div>
-        </div>
-        <p class="flavor-snippet-caption">このほか80種以上のレシピから、あなたの好みに合う組み合わせを提案します。</p>
-        <p class="areas-cta">
-          <a href="/sommelier" class="hero-cta">相談してみる</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="section notice">
-      <div class="container">
-        <h2 class="section-title">ご利用にあたって</h2>
-        <div class="notice-box">
-          <p>シーシャは煙を吸入するため、喫煙に該当します。各店舗では<strong>20歳未満のご入店をお断り</strong>している場合がほとんどです。</p>
-          <p>営業時間・料金・予約の要否は店舗により異なります。お出かけ前に必ず各店舗の公式情報をご確認ください。</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p class="footer-logo">SHISHA CAFE JAPAN</p>
-      <p class="footer-nav"><a href="/search">店舗検索</a>｜<a href="/ranking">ランキング</a>｜<a href="/guide">シーシャガイド</a>｜<a href="/sommelier">フレーバー相談</a>｜<a href="/terms">利用規約</a>｜<a href="/privacy">プライバシーポリシー</a></p>
-      <p class="footer-copy">掲載情報は参考です。詳細は各店舗へお問い合わせください。</p>
-    </div>
-  </footer>
-
-  <div id="about-detail-modal" class="about-detail-modal shop-modal" aria-hidden="true">
-    <div class="shop-modal-backdrop about-detail-backdrop"></div>
-    <div class="shop-modal-inner">
-      <button type="button" class="shop-modal-close about-detail-close" aria-label="閉じる">&times;</button>
-      <div class="shop-modal-content about-detail-content-inner" id="about-detail-body"></div>
-    </div>
-  </div>
+<section class="sc" id="flavor"><div class="wrap"><div class="in">
+ <h2>フレーバー相談</h2><p class="desc">気分や好みに合わせて、ぴったりのフレーバーの組み合わせを提案します。</p>
+ <div class="mix"><h3>ストロベリーミント</h3><div class="bar"><span style="flex:6">ストロベリー 60%</span><span style="flex:4">ミント 40%</span></div><p class="opt">濃厚なイチゴの甘さに、強清涼ミントが鮮烈に効く。甘さと爽快感のバランスが秀逸な鉄板レシピ。</p></div>
+ <div class="mix"><h3>ピーチアイスティー</h3><div class="bar"><span style="flex:4">ピーチ 40%</span><span style="flex:4">アールグレイ 30%</span><span style="flex:3">ミント 30%</span></div><p class="opt">フルーティーな桃の甘さに紅茶の上品な渋みが重なり、ミントで後味すっきり。午後のリラックスタイムに。</p></div>
+ <p class="desc opt cap">このほか80種以上のレシピから、あなたの好みに合う組み合わせを提案します。</p>
+ <p style="margin:16px 0 0"><a class="go" href="/sommelier">相談してみる</a></p>
+ <div class="first"><p>シーシャは、フレーバー付きの煙を水に通して楽しむ水タバコです。</p><a class="near" href="/guide" style="margin:0"><span class="u">初めての方はシーシャガイドへ</span></a></div>
+</div></div></section>
+<section class="sc" id="about"><div class="wrap"><div class="in">
+ <h2>シーシャとは</h2>
+ <div class="about">
+  <details><summary><h3>水タバコ</h3><p>中東発祥の水タバコ。フレーバー付きの煙を水を通して楽しむスタイルで、カフェやラウンジでくつろぎながら味わえます。</p></summary><div class="fold"><p>シーシャ（水タバコ）は、中東・西アジア発祥の喫煙具です。専用の器具でフレーバー付きの葉を加熱し、その煙を水を通して吸うスタイルが特徴です。</p><p>ニコチンを含まないフレーバーだけのものや、果物・ハーブの香りを楽しむものが多く、煙は柔らかく香りが楽しめるため、カフェやラウンジでリラックスしながら味わう文化が広がっています。日本では「シーシャカフェ」「シーシャバー」として、ドリンクや軽食と一緒に楽しめるお店が増えています。</p></div></details>
+  <details><summary><h3>カフェ＆バー</h3><p>ドリンクや軽食と一緒に楽しめるお店が多数。昼はカフェ、夜はバーとして営業している店も多く、デートや友人との集まりに人気です。</p></summary><div class="fold"><p>シーシャを提供するお店の多くは、昼はカフェ・夜はバーとして営業しています。ソファ席や個室で、ドリンクや軽食を頼みながら、何時間でもくつろげる空間が魅力です。</p><p>友人との会話やデート、一人での読書や作業にも利用でき、フレーバーの種類が豊富な店ではスタッフが好みに合わせてブレンドしてくれることもあります。ワンドリンク制やチャージ料を設けている店舗が多いので、利用前に各店のルールを確認することをおすすめします。</p></div></details>
+  <details><summary><h3>深夜まで営業</h3><p>多くの店舗が深夜〜早朝まで営業。仕事帰りや週末の二次会にも利用できます。事前の予約や利用ルールは各店舗でご確認ください。</p></summary><div class="fold"><p>シーシャ店の多くは夕方から深夜、なかには翌朝まで営業している店舗もあります。仕事帰りや週末の二次会、夜更かしのひとときに利用する方が多いです。</p><p>営業時間・定休日・予約の要否は店舗によって異なります。人気店は混雑する時間帯に予約が必要な場合もあるため、事前に公式サイトや電話で確認することをおすすめします。</p></div></details>
+ </div>
+ <h2>主要エリア別ページ</h2>
+ <p class="arealinks"><a href="/area/shibuya">渋谷</a><a href="/area/shinjuku">新宿</a><a href="/area/ikebukuro">池袋</a><a href="/area/roppongi">六本木</a><a href="/area/yokohama">横浜</a><a href="/area/osaka">大阪</a><a href="/area/umeda">梅田</a><a href="/area/shinsaibashi">心斎橋</a><a href="/area/kyoto">京都</a><a href="/area/kobe">神戸</a><a href="/area/nagoya">名駅</a><a href="/area/sakae">栄</a><a href="/area/tenjin">天神</a><a href="/area/fukuoka">博多</a><a href="/area/hiroshima">広島</a><a href="/area/sapporo">札幌</a><a href="/area/sendai">仙台</a><a href="/area/okinawa">沖縄</a></p>
+ <p class="features">Wi-Fi・個室・深夜営業などの設備タグ、最寄駅、現在地からの距離で絞り込み可能</p>
+ <h2>ご利用にあたって</h2>
+ <div class="notice"><p>シーシャは煙を吸入するため、喫煙に該当します。各店舗では<strong>20歳未満のご入店をお断り</strong>している場合がほとんどです。</p>
+          <p>営業時間・料金・予約の要否は店舗により異なります。お出かけ前に必ず各店舗の公式情報をご確認ください。</p></div>
+ <footer class="foot">
+  <p class="logo">SHISHA CAFE <span>JAPAN</span></p>
+  <nav aria-label="フッター"><a href="/search">店舗検索</a><a href="/ranking">ランキング</a><a href="/guide">シーシャガイド</a><a href="/sommelier">フレーバー相談</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a></nav>
+  <p>掲載情報は参考です。詳細は各店舗へお問い合わせください。</p>
+ </footer>
+</div></div></section>
+</main>
+<nav class="tabbar" id="bar" aria-label="画面の切り替え"><i></i><button type="button">探す</button><button type="button">エリア</button><button type="button">ランキング</button><button type="button">フレーバー</button></nav>
 
   <div id="shop-modal" class="shop-modal" aria-hidden="true">
     <div class="shop-modal-backdrop"></div>
@@ -627,7 +533,7 @@
     </div>
   </div>
 
-  <script src="area-normalize.js?v=20260325a"></script>
   <script src="script.js?v=20261108a"></script>
+  <script src="home.js?v=20261223b"></script>
 </body>
 </html>

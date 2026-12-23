@@ -19,9 +19,11 @@
 shops.json          — 全店舗データ（約1668店。手書きコピーの表記は「1,600店舗以上」で統一）
 top-shops.json      — エリア別ランキング
 search.js           — 店舗検索のメインロジック
-script.js           — トップページ等の共通スクリプト
-styles.css          — 全ページ共通スタイル
-index.html          — トップページ
+script.js           — 共通スクリプト（店舗モーダル・ランキングのタブ等）
+styles.css          — 共通スタイル（**トップページだけは読み込まない**）
+index.html          — トップページ（縦スワイプの4画面＋説明。件数とTOP3は gen_top_shops.py が埋め込む）
+home.css / home.js  — トップページ専用。変更したら index.html の `?v=` を更新
+images/home/        — トップの景色の絵（p=横長 / m=縦長）
 search.html         — 店舗検索ページ
 area/               — エリア別LP 18ページ（gen_area_pages.py が生成）
 feature/            — 機能・条件別LP（gen_feature_pages.py が生成。現在 non-nicotine の1枚）
@@ -114,6 +116,15 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 - `script.js` にはタブ切り替えとモーダル表示のイベントハンドラのみ残し、HTMLの二重管理を回避
 
 **pre-commit hook** により、`shops.json` をコミットすると `gen_top_shops.py` が自動実行される。
+
+## トップページ（2026-12-23 リニューアル「街から、席まで」）
+
+画面を縦にスワイプして **探す → エリア → ランキング → フレーバー** の4画面を切り替え、5枚目に「シーシャとは」・エリア別ページ・20歳未満の注意書き・フッターを置く。
+
+- `gen_top_shops.py` が `HOME_AREAS`（ピンの高さと件数・街の件数）と `RANKING_PRERENDER`（TOP3）を埋め込む。**マーカーの中を手で直さない**。街の一覧は `HOME_TOWNS`、件数はエリアLPと同じ条件（`AREA_DEFS`）
+- TOP3のカードはリンク先が店舗ページ、押すとモーダル（`home.js` が `window.openShopModal` を呼ぶ）。店舗ページでは `shop_official_click` を計測していないため、モーダルをやめるとKPIが見かけ上減る
+- `home.css` の `.shop-modal*` は `styles.css` の写し。**片方を変えたらもう片方も直す**
+- 検索欄は `/search?keyword=`、「現在地から探す」は `/search?nearby=1`（どちらも `search.js` が受け取る）
 
 ## 機能・条件別LP（`/feature/`・2026-07-26 新設）
 

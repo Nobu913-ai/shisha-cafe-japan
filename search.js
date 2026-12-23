@@ -229,6 +229,17 @@
       .filter(function (t) { return t && valid.indexOf(t) !== -1; });
   }
 
+  /** キーワードの表記をそろえる（全角英数→半角・大文字→小文字） */
+  function normalizeKeyword(text) {
+    var t = String(text || '');
+    return (t.normalize ? t.normalize('NFKC') : t).toLowerCase();
+  }
+
+  /** 空白で区切った語をすべて含むか（「渋谷 個室」のような検索に対応） */
+  function matchesKeyword(searchable, keyword) {
+    return normalizeKeyword(keyword).split(/\s+/).every(function (w) { return !w || searchable.indexOf(w) !== -1; });
+  }
+
   function buildShopCard(shop, regionIdForArea) {
     var na = typeof normalizeShopArea === 'function'
       ? normalizeShopArea(shop, regionIdForArea || '')
@@ -265,7 +276,7 @@
     });
     // 絞り込みで選択中のタグはフッターで先頭に寄せる（applyFilters からも再描画）
     var selectedFeatureTags = (filterState.featureTags || []).slice();
-    var searchable = [shop.name, na.display, na.key, shop.area, shop.description].concat(allTags).join(' ').toLowerCase();
+    var searchable = normalizeKeyword([shop.name, na.display, na.key, shop.area, shop.description, shop.access, shop.address].concat(allTags).join(' '));
 
     var card = document.createElement('article');
     card.className = 'spot-card';
@@ -866,7 +877,7 @@
         if (!matchSubArea && subArea && filterState.regionId === 'other') {
           matchSubArea = cardArea.indexOf(subArea) === 0;
         }
-        var matchKeyword = !keyword || searchable.indexOf(keyword) !== -1;
+        var matchKeyword = !keyword || matchesKeyword(searchable, keyword);
         var matchFeatures = featureTags.length === 0 || featureTags.every(function (t) { return cardTags.indexOf(t) !== -1; });
         var matchStation = !filterState.station || card.getAttribute('data-station') === filterState.station;
         var show = matchSubArea && matchKeyword && matchFeatures && matchStation;
@@ -1861,9 +1872,9 @@
     var filtered = allShops.filter(function (entry) {
       var shop = entry.shop;
       if (shop._lat == null || shop._lng == null) return false;
-      var searchable = [shop.name, shop.area, shop.description].join(' ').toLowerCase();
       var tags = (shop.tags || []).concat(shop.features || []);
-      var matchKeyword = !keyword || searchable.indexOf(keyword) !== -1;
+      var searchable = normalizeKeyword([shop.name, shop.area, shop.description, shop.access, shop.address].concat(tags).join(' '));
+      var matchKeyword = !keyword || matchesKeyword(searchable, keyword);
       var matchFeatures = featureTags.length === 0 || featureTags.every(function (t) { return tags.indexOf(t) !== -1; });
       return matchKeyword && matchFeatures;
     });
@@ -2088,6 +2099,13 @@
         filterState.featureTags = initialFeatures;
       }
 
+      // トップページの検索欄・構造化データの SearchAction から `?keyword=` で渡される
+      var initialKeyword = (new URLSearchParams(window.location.search).get('keyword') || '').trim();
+      if (initialKeyword) {
+        filterState.keyword = initialKeyword;
+        if (searchKeyword) searchKeyword.value = initialKeyword;
+      }
+
       // 全店舗を flat 配列に格納（現在地検索で使用）
       allShops = [];
       regions.forEach(function (region) {
@@ -2173,6 +2191,9 @@
 
       // URLの `shop` パラメータがあれば対応する店舗モーダルを自動で開く
       tryOpenShopFromUrl();
+
+      // トップページの「現在地から探す」は `?nearby=1` で来る
+      if (nearbyBtn && new URLSearchParams(window.location.search).get('nearby') === '1') nearbyBtn.click();
     })
     .catch(function () {
       if (searchLoading) {
