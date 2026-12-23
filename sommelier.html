@@ -8,7 +8,7 @@
   <meta name="description" content="シーシャのフレーバー選びに迷ったら。気分・好み・経験レベルに合わせて、AIがおすすめのミックス（組み合わせ）を提案します。90種以上のレシピから最適な一杯を。">
   <link rel="canonical" href="https://shisha-cafe.jp/sommelier">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#1a140e">
+  <meta name="theme-color" content="#0d0c0b">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -93,12 +93,12 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="sommelier.js?v=20260620a" as="script">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20260802a">
+  <link rel="preload" href="sommelier.js?v=20261223e" as="script">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css?v=20261223n">
 </head>
-<body>
+<body class="sommelier-page">
   <header class="header">
     <div class="header-inner">
       <a href="/" class="logo">SHISHA CAFE <span>JAPAN</span></a>
@@ -153,7 +153,7 @@
           <div class="sommelier-choices" id="sommelier-choices" aria-label="選択肢">
             <!-- 選択肢ボタンがJSで挿入される -->
           </div>
-          <nav class="sommelier-result-nav" id="sommelier-result-nav" hidden aria-label="提案レシピへジャンプ"></nav>
+          <nav class="sommelier-result-nav" id="sommelier-result-nav" hidden aria-label="ルナの提案"></nav>
           <div class="sommelier-restart-wrap" id="sommelier-restart-wrap" style="display: none;">
             <button type="button" class="sommelier-restart-btn" id="sommelier-restart">もう一度相談する</button>
           </div>
@@ -163,35 +163,27 @@
       <!-- 診断はJSで動くため、JSを実行しないクローラー・AI検索には上のチャットUIが空に見える。
            ここから下は静的HTMLで、診断の中身とレシピの考え方を可視化している。 -->
       <section class="section guide-section" id="about">
-        <h2 class="section-title section-title--icon"><span class="section-title-icon">🍃</span>フレーバー相談でわかること</h2>
+        <h2 class="section-title section-title--icon">フレーバー相談でわかること</h2>
         <p class="area-scope-note">6つの質問に答えると、<strong>90種類以上のレシピ</strong>の中からあなたの好みに合う組み合わせを提案します。提案は「店舗でそのまま伝えられる簡易版」と「銘柄・葉の種類・配合比まで指定した詳細版」の2段階で表示されます。</p>
 
-        <div class="flavor-cards">
-          <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-            <span class="flavor-card-icon flavor-card-icon--large">❓</span>
-            <h3 class="flavor-card-title">6つの質問</h3>
-            <ul class="flavor-list">
-              <li><strong>味の方向性</strong>：甘さ重視か、爽快さ重視か、その両方か</li>
-              <li><strong>フレーバー系統</strong>：フルーツ／ミント・ハーブ／デザート／シトラス・フローラル／スパイス／ドリンクの6系統から選択</li>
-              <li><strong>ミントの強さ</strong>：なし／控えめ／しっかり</li>
-              <li><strong>シーシャ経験</strong>：初めて／たまに吸う／よく吸う／かなり詳しい</li>
-              <li><strong>葉の種類</strong>：ノンニコチン希望／ブロンドのみ／ダークをアクセントに／ダーク中心</li>
-              <li><strong>その日の気分</strong>：リラックス／リフレッシュ／新しい体験／定番</li>
-            </ul>
-          </article>
+        <h3 class="som-sub">6つの質問</h3>
+        <ol class="som-qs">
+          <li><strong>味の方向性</strong>甘さ重視か、爽快さ重視か、その両方か</li>
+          <li><strong>フレーバー系統</strong>フルーツ／ミント・ハーブ／デザート／シトラス・フローラル／スパイス／ドリンクの6系統から選択</li>
+          <li><strong>ミントの強さ</strong>なし／控えめ／しっかり</li>
+          <li><strong>シーシャ経験</strong>初めて／たまに吸う／よく吸う／かなり詳しい</li>
+          <li><strong>葉の種類</strong>ノンニコチン希望／ブロンドのみ／ダークをアクセントに／ダーク中心</li>
+          <li><strong>その日の気分</strong>リラックス／リフレッシュ／新しい体験／定番</li>
+        </ol>
 
-          <article class="flavor-card flavor-card--wide flavor-card--with-icon">
-            <span class="flavor-card-icon flavor-card-icon--large">🧾</span>
-            <h3 class="flavor-card-title">提案の例</h3>
-            <ul class="flavor-list">
-              <li><strong>ストロベリーミント</strong>（ストロベリー60％＋ミント40％）— 濃厚なイチゴの甘さに強清涼ミントが効く、初体験でも満足度の高い鉄板の組み合わせ。</li>
-              <li><strong>トロピカルパラダイス</strong>（マンゴー50％＋パッションフルーツ30％＋ミント20％）— 南国感のあるブレンド。ミントで後味をすっきりまとめています。</li>
-            </ul>
-            <p class="guide-note">実際の提案では、上記の簡易版に加えて銘柄（Fumari・Darkside など）と葉の種類まで表示されます。店舗の取り扱い銘柄によっては同じ銘柄がないこともあるため、系統と配合比を伝えて近いもので組んでもらうのがおすすめです。</p>
-          </article>
+        <h3 class="som-sub">提案の例</h3>
+        <div class="som-ex">
+          <article><h4>ストロベリーミント</h4><div class="mix-bar" aria-hidden="true"><i style="--p:60;--c:#eb9a30"></i><i style="--p:40;--c:#c0508f"></i></div><ul class="mix-list"><li style="--c:#eb9a30">ストロベリー<b>60%</b></li><li style="--c:#c0508f">ミント<b>40%</b></li></ul><p>濃厚なイチゴの甘さに強清涼ミントが効く、初体験でも満足度の高い鉄板の組み合わせ。</p></article>
+          <article><h4>トロピカルパラダイス</h4><div class="mix-bar" aria-hidden="true"><i style="--p:50;--c:#eb9a30"></i><i style="--p:30;--c:#c0508f"></i><i style="--p:20;--c:#3fb98a"></i></div><ul class="mix-list"><li style="--c:#eb9a30">マンゴー<b>50%</b></li><li style="--c:#c0508f">パッションフルーツ<b>30%</b></li><li style="--c:#3fb98a">ミント<b>20%</b></li></ul><p>南国感のあるブレンド。ミントで後味をすっきりまとめています。</p></article>
         </div>
+        <p class="guide-note">実際の提案では、上記の簡易版に加えて銘柄（Fumari・Darkside など）と葉の種類まで表示されます。店舗の取り扱い銘柄によっては同じ銘柄がないこともあるため、系統と配合比を伝えて近いもので組んでもらうのがおすすめです。</p>
 
-        <h2 class="section-title section-title--icon"><span class="section-title-icon">❓</span>よくある質問</h2>
+        <h2 class="section-title som-faq-title">よくある質問</h2>
         <div class="guide-faq">
           <details class="guide-faq-item">
             <summary class="guide-faq-q">提案された組み合わせは、どの店舗でも注文できますか？</summary>
@@ -241,7 +233,7 @@
   <!-- FAQのアコーディオン（1つ開いたら他を閉じる）。document委譲＋要素ガード済みで、
        .area-shop-card を持たないこのページでは FAQ の処理だけが動く。 -->
   <script src="area-page.js?v=20261108a" defer></script>
-  <script src="sommelier.js?v=20260620a" defer></script>
+  <script src="sommelier.js?v=20261223e" defer></script>
   <script>
     (function () {
       var menuBtn = document.querySelector('.menu-btn');

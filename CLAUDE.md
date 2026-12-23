@@ -20,9 +20,10 @@ shops.json          — 全店舗データ（約1668店。手書きコピーの�
 top-shops.json      — エリア別ランキング
 search.js           — 店舗検索のメインロジック
 script.js           — 共通スクリプト（店舗モーダル・ランキングのタブ等）
-styles.css          — 共通スタイル（**トップページと guide.html は読み込まない**）
+styles.css          — 共通スタイル。末尾の「新デザイン」の節が色・文字・カード等の正（上の古い指定を上書きする）（**トップページと guide.html は読み込まない**）
 index.html          — トップページ（縦スワイプの4画面＋説明。件数とTOP3は gen_top_shops.py が埋め込む）
 home.css / home.js  — トップページ専用。変更したら index.html の `?v=` を更新
+images/band/        — 各ページ上部の景色の帯（city=検索 / bay=エリア・ランキング / shop=店舗 / seat=相談・その他）
 images/home/        — トップの景色の絵（p=横長 / m=縦長。guide.html も seat・shop を使用）
 guide.html          — シーシャガイド（全11章）
 guide.css / guide.js — ガイド専用。変更したら guide.html の `?v=` を更新
@@ -45,6 +46,17 @@ scripts/            — 運用スクリプト（gitignored）
   oauth_client.json / analytics_token.json — GA4/GSC自動取得の認証（gitignored）
 .venv-analytics/    — 自動取得スクリプト専用venv（gitignored）
 ```
+
+### 色の決まり（2026-12-23 ノブさん指定）
+
+- 橙色は **はっきりした `#eb9a30`（`--accent`）の1色だけ**。薄い橙色・ベージュ・茶色がかった文字色は使わない（枠線など目立たせない用途は可）
+- 目立たせる文字は橙か白、補足の文字は**茶色みのない灰色**（`--text-muted`）。`styles.css` / `home.css` / `guide.css` の3つで値をそろえる
+
+### 全ページ共通デザイン（2026-12-23 公開）
+
+- 上部の景色は `styles.css` の `body::before` と body のクラス（`search-page` / `ranking-page` / `area-page` / `shop-page` / `feature-page` / `sommelier-page`）で切り替える。ランキングとエリアLPだけは、夜景が隠れないよう説明文の下に置く別指定（末尾の「夜景の帯」）
+- カードの並び（店名→駅→紹介→設備）は CSS の `order` で変えている。HTMLの順番は元のまま
+- フレーバー相談の結果は、会話を消して「ルナの提案」1〜3の一覧に切り替え、タップで `.mix-dialog`（ポップアップ）を開く。**解説が見切れないよう、iPhone Safari の表示高さ（390×664）で全レシピが収まる大きさ**にしてある
 
 ## 店舗データ更新フロー
 

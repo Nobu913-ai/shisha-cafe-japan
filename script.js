@@ -112,6 +112,22 @@
   }
 
   // 店舗個別ページの写真（モーダルと同じ写真Worker・7日キャッシュ）。
+  // 店舗ページ: 今日の曜日の営業時間を強調し、店名の下にも出す（日本時間で判定）
+  var hourRows = document.querySelectorAll('.shop-hours li[data-day]');
+  if (hourRows.length) {
+    var jstDay = new Date(Date.now() + 9 * 3600 * 1000).getUTCDay();
+    var todayLine = document.getElementById('shop-today');
+    hourRows.forEach(function (li) {
+      if (Number(li.getAttribute('data-day')) !== jstDay) return;
+      li.classList.add('is-today');
+      if (!todayLine) return;
+      var label = document.createElement('b');
+      label.textContent = li.firstChild.textContent + '曜日 ' + li.textContent.slice(1);
+      todayLine.appendChild(label);
+      todayLine.hidden = false;
+    });
+  }
+
   // ページ側に placeId を持つ空の枠（.shop-page-photo-slot）があるときだけ動く。
   var photoSlot = document.querySelector('.shop-page-photo-slot[data-shop-photo]');
   if (photoSlot && photoSlot.getAttribute('data-shop-photo')) {

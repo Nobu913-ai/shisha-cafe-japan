@@ -420,7 +420,7 @@
     // 最初に 2 行目に回ったタグの index を探す
     var overflowIdx = -1;
     for (var i = 1; i < children.length; i++) {
-      if (children[i].offsetTop > firstTop) {
+      if (children[i].offsetTop > firstTop + 8) { // 選択中のタグは高さがわずかに違うため余裕を持たせる
         overflowIdx = i;
         break;
       }
@@ -436,7 +436,7 @@
     moreSpan.textContent = '+' + hiddenCount;
     footerEl.appendChild(moreSpan);
     // +N 自体が 2 行目に押し出された場合、直前のタグを 1 つずつ削る
-    while (moreSpan.offsetTop > firstTop && footerEl.children.length > 1) {
+    while (moreSpan.offsetTop > footerEl.children[0].offsetTop + 8 && footerEl.children.length > 1) {
       var target = footerEl.children[footerEl.children.length - 2];
       footerEl.removeChild(target);
       hiddenCount++;
@@ -795,6 +795,7 @@
     }
     grid.appendChild(frag);
     topPicksRendered = end;
+    refitAllVisibleCardFooters();
     var moreBtn = document.getElementById('search-top-picks-more');
     if (moreBtn) {
       var remaining = topPicksList.length - topPicksRendered;
@@ -2197,6 +2198,7 @@
     })
     .catch(function () {
       if (searchLoading) {
+        if (searchResultsContainer) searchResultsContainer.classList.add('is-failed');
         searchLoading.textContent = '店舗情報の読み込みに失敗しました。しばらくしてから再読み込みしてください。';
         searchLoading.classList.remove('is-hidden');
       }

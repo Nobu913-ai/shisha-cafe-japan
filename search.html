@@ -8,7 +8,7 @@
   <meta name="description" content="全国1,600店舗以上のシーシャカフェ・シーシャバー（水タバコ）を検索。東京・大阪・名古屋・福岡などエリアや最寄駅、Wi-Fi・個室・深夜営業などの設備で絞り込み。現在地から近いお店も探せます。">
   <link rel="canonical" href="https://shisha-cafe.jp/search">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#1a140e">
+  <meta name="theme-color" content="#0d0c0b">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -51,9 +51,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Outfit:wght@600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20260613a">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css?v=20261223n">
 </head>
 <body class="search-page">
   <header class="header">
@@ -74,6 +74,13 @@
       <div class="search-page-header">
         <h1 class="search-page-title">店舗検索</h1>
         <p class="search-page-desc">地域やキーワードで絞り込んで、お近くのシーシャカフェを見つけましょう。</p>
+        <div class="search-bar" role="search">
+          <input type="search" id="search-keyword" class="search-form-input" aria-label="キーワード" placeholder="店舗名・地名で検索" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="search-nearby-btn" id="search-nearby-btn">
+              <svg class="search-nearby-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              現在地から探す
+            </button>
+        </div>
       </div>
 
       <div class="search-layout">
@@ -91,10 +98,6 @@
           <button type="button" class="search-sidebar-toggle" id="search-sidebar-toggle">絞り込み</button>
           <div class="search-sidebar-inner" id="search-sidebar-inner">
 
-            <div class="search-section">
-              <h2 class="search-section-title">キーワード</h2>
-              <input type="search" id="search-keyword" class="search-form-input" placeholder="店舗名・地名で検索" autocomplete="off">
-            </div>
 
             <div class="search-section">
               <h2 class="search-section-title">地域</h2>
@@ -133,10 +136,6 @@
         <div class="search-content">
           <div id="search-results-top-anchor" class="search-results-top-anchor" aria-hidden="true"></div>
           <div class="search-nearby-wrap" id="search-nearby-wrap">
-            <button type="button" class="search-nearby-btn" id="search-nearby-btn">
-              <svg class="search-nearby-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-              現在地から探す
-            </button>
             <div class="search-nearby-options" id="search-nearby-options">
               <div class="search-nearby-radius" id="search-nearby-radius">
                 <button type="button" class="search-nearby-radius-btn" data-radius="1">1km</button>
@@ -153,6 +152,7 @@
             </div>
             <p class="search-nearby-status" id="search-nearby-status"></p>
           </div>
+          <div id="search-results-container" class="search-results-list"></div>
           <div id="search-loading" class="search-loading">
 <!-- SEARCH_STATIC_START -->
 <p class="search-static-lead">全国1,668店舗のシーシャカフェ・バーを掲載</p>
@@ -167,7 +167,6 @@
 <p class="search-static-updated">店舗データ最終更新: 2026年12月時点</p>
 <!-- SEARCH_STATIC_END -->
 </div>
-          <div id="search-results-container" class="search-results-list"></div>
         </div>
       </div>
     </div>
@@ -255,7 +254,7 @@
   </div>
 
   <script src="area-normalize.js?v=20260325g"></script>
-  <script src="search.js?v=20261223a"></script>
+  <script src="search.js?v=20261223c"></script>
   <script>
     (function () {
       var toggle = document.getElementById('search-sidebar-toggle');

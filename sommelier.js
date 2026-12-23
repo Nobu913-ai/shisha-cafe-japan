@@ -1562,18 +1562,6 @@
     return wrap;
   }
 
-  /** ルナの提案ブロック（結果イントロ・レシピカード等）をアイコン付き行で包む */
-  function wrapLunaContent(contentEl) {
-    var row = document.createElement("div");
-    row.className = "sommelier-luna-row sommelier-fade-enter";
-    row.appendChild(createLunaMsgAvatar());
-    var body = document.createElement("div");
-    body.className = "sommelier-luna-row-body";
-    body.appendChild(contentEl);
-    row.appendChild(body);
-    return row;
-  }
-
   function addMessage(isBot, text, cb) {
     var div = document.createElement("div");
     div.className = "sommelier-msg sommelier-msg--enter " + (isBot ? "sommelier-msg--bot" : "sommelier-msg--user");
@@ -1718,172 +1706,90 @@
     return { cls: "sommelier-leaf-blonde", label: "ブロンド" };
   }
 
-  function buildRecipeCard(r, idx) {
-    var card = document.createElement("div");
-    card.className = "sommelier-recipe-card";
-
-    var header = document.createElement("div");
-    header.className = "sommelier-recipe-header";
-    header.id = "sommelier-recipe-" + (idx + 1);
-    header.textContent = "【" + (idx + 1) + "】 " + r.name;
-    card.appendChild(header);
-
-    /* メイン表示：銘柄入りのレシピ詳細（タイトル・説明と整合） */
-    var hasBrand = r.items.some(function (it) { return !!it.brand; });
-    /* 銘柄なし＆全ブロンドの「純粋シンプル」レシピは leaf badge も省略してクリーンに表示 */
-    var hideLeafBadges = !hasBrand && r.items.every(function (it) { return it.leaf === "blonde"; });
-
-    var itemsWrap = document.createElement("div");
-    itemsWrap.className = "sommelier-recipe-items";
-    r.items.forEach(function (item) {
-      var row = document.createElement("div");
-      row.className = "sommelier-recipe-row";
-      var leafInfo = leafBadgeInfo(item.leaf);
-      var brandHtml = item.brand ? '<span class="sommelier-recipe-brand">（' + escapeHtml(item.brand) + '）</span>' : '';
-      var leafHtml = hideLeafBadges ? '' : '<span class="sommelier-recipe-leaf ' + leafInfo.cls + '">' + leafInfo.label + '</span>';
-      row.innerHTML = '<span class="sommelier-recipe-flavor">' + escapeHtml(item.flavor) + '</span>' +
-        brandHtml +
-        leafHtml +
-        '<span class="sommelier-recipe-ratio">' + item.ratio + '%</span>';
-      itemsWrap.appendChild(row);
-    });
-    card.appendChild(itemsWrap);
-
-    /* 簡易版（折りたたみ）：銘柄を指定しない場合の代替フレーバー */
-    var hasSimple = Array.isArray(r.simple) && r.simple.length > 0;
-    if (hasBrand && hasSimple) {
-      var details = document.createElement("details");
-      details.className = "sommelier-recipe-details";
-      var summary = document.createElement("summary");
-      summary.className = "sommelier-recipe-details-summary";
-      summary.textContent = "店員さんに伝えやすい簡易版";
-      details.appendChild(summary);
-
-      var simpleItems = document.createElement("div");
-      simpleItems.className = "sommelier-recipe-simple-items";
-      r.simple.forEach(function (item) {
-        var row = document.createElement("div");
-        row.className = "sommelier-recipe-simple-row";
-        row.innerHTML = '<span class="sommelier-recipe-flavor">' + escapeHtml(item.flavor) + '</span>' +
-          '<span class="sommelier-recipe-ratio">' + item.ratio + '%</span>';
-        simpleItems.appendChild(row);
-      });
-      details.appendChild(simpleItems);
-      card.appendChild(details);
-    }
-
-    var note = document.createElement("div");
-    note.className = "sommelier-recipe-note";
-    note.textContent = r.desc;
-    card.appendChild(note);
-
-    return card;
-  }
-
-  /** スクロール中身の「上端」（ボーダー内・padding 下）の viewport Y。モバイル WebKit でのズレ対策 */
-  function messagesScrollportTopY() {
-    var root = messagesEl;
-    var r = root.getBoundingClientRect();
-    var cs = window.getComputedStyle(root);
-    var padTop = parseFloat(cs.paddingTop) || 0;
-    return r.top + root.clientTop + padTop;
-  }
-
   /** 固定ヘッダー下端（viewport Y）。レシピジャンプの基準に使う */
   function fixedHeaderBottomY() {
     var hdr = document.querySelector(".header");
     return hdr ? hdr.getBoundingClientRect().bottom : 0;
   }
 
-  /**
-   * レシピタイトル等を揃える「目標」の viewport Y。
-   * メッセージ枠の上端＋余白 と ヘッダー下端＋余白 のいずれか下側（見えている方）に合わせ、ヘッダーと被らないようにする。
-   * extraDown … タイトル上の余白・横アイコンが切れないよう、目標ラインを viewport 下方向へずらす分（px）
-   */
-  function visibleAlignmentTargetY(msgPad, extraDown) {
-    msgPad = typeof msgPad === "number" ? msgPad : 6;
-    extraDown = typeof extraDown === "number" ? extraDown : 0;
-    var belowMsgs = messagesScrollportTopY() + msgPad;
-    var hdrGap = 8;
-    var belowHdr = fixedHeaderBottomY() + hdrGap;
-    return Math.max(belowMsgs, belowHdr) + extraDown;
+  /* ─── 提案のポップアップ ─── */
+
+  var MIX_COLORS = ["#eb9a30", "#c0508f", "#3fb98a", "#8d6bd0", "#5b8fd9", "#e6c62e"];
+  var mixDialog = null;
+  var mixRecs = [];
+  var mixIndex = 0;
+
+  function mixBarHtml(items) {
+    return '<span class="mix-bar" aria-hidden="true">' + items.map(function (it, i) {
+      return '<i style="--p:' + Number(it.ratio) + ';--c:' + MIX_COLORS[i % MIX_COLORS.length] + '"></i>';
+    }).join("") + '</span>';
   }
 
-  /**
-   * el 上端を visibleAlignmentTargetY(pad) に合わせるよう scrollTop を補正（固定ヘッダー考慮）。
-   */
-  function alignElementTopInMessages(el, pad) {
-    if (!messagesEl || !el) return;
-    var targetY = visibleAlignmentTargetY(pad);
-    var er = el.getBoundingClientRect();
-    var delta = er.top - targetY;
-    if (Math.abs(delta) >= 0.5) {
-      messagesEl.scrollTop += Math.round(delta);
-    }
+  function closeMixDialog() {
+    if (!mixDialog) return;
+    if (typeof mixDialog.close === "function") { if (mixDialog.open) mixDialog.close(); return; }
+    mixDialog.removeAttribute("open"); /* dialog 未対応の古いブラウザ */
+    document.documentElement.style.overflow = "";
   }
 
-  /**
-   * 提案ナビ【1】【2】【3】用。document は触らず #sommelier-messages のみ。
-   * ルナ行の上端で揃えるとタイトルに適度な余白ができ、アイコンも切れにくい。
-   */
-  function jumpToRecipeInMessages(anchorEl, pad) {
-    if (!messagesEl || !anchorEl || !messagesEl.contains(anchorEl)) return;
-    pad = typeof pad === "number" ? pad : 0;
-    /* 前の枠（前レシピのカード下端）が見えないよう、ターゲット行をできる限り上に寄せる。
-       行の margin-top は無いため、pad=0 で previous row の margin-bottom が上方向にちょうど消える。 */
-    var extraBreathing = 0;
-
-    var row = anchorEl.closest && anchorEl.closest(".sommelier-luna-row");
-    var alignEl = row && messagesEl.contains(row) ? row : anchorEl;
-
-    var targetY0 = visibleAlignmentTargetY(pad, extraBreathing);
-    var eRect = alignEl.getBoundingClientRect();
-    messagesEl.scrollTop = Math.max(0, Math.round(messagesEl.scrollTop + (eRect.top - targetY0)));
-
-    var i;
-    for (i = 0; i < 32; i++) {
-      var targetY = visibleAlignmentTargetY(pad, extraBreathing);
-      var er = alignEl.getBoundingClientRect();
-      var delta = er.top - targetY;
-      if (Math.abs(delta) < 1) break;
-      messagesEl.scrollTop += Math.round(delta);
-    }
+  function renderMix() {
+    var r = mixRecs[mixIndex];
+    /* 銘柄なし・全ブロンドのときは葉の種類を出さない */
+    var hasBrand = r.items.some(function (it) { return !!it.brand; });
+    var hideLeaf = !hasBrand && r.items.every(function (it) { return it.leaf === "blonde"; });
+    var rows = r.items.map(function (it, i) {
+      var leaf = leafBadgeInfo(it.leaf);
+      return '<li style="--c:' + MIX_COLORS[i % MIX_COLORS.length] + '"><div><strong>' + escapeHtml(it.flavor) + '</strong>' +
+        (it.brand ? '<small>' + escapeHtml(it.brand) + '</small>' : '') +
+        (hideLeaf ? '' : '<span class="sommelier-recipe-leaf ' + leaf.cls + '">' + leaf.label + '</span>') +
+        '</div><b>' + Number(it.ratio) + '%</b></li>';
+    }).join("");
+    var say = hasBrand && Array.isArray(r.simple) && r.simple.length ?
+      '<div class="mix-say"><h3>店員さんに伝えやすい簡易版</h3><p>' + r.simple.map(function (it) {
+        return escapeHtml(it.flavor) + " " + Number(it.ratio) + "%";
+      }).join(" ＋ ") + '</p></div>' : '';
+    var body = mixDialog.querySelector(".mix-body");
+    body.innerHTML = '<p class="mix-count"><b>' + (mixIndex + 1) + '</b>/ ' + mixRecs.length + ' ルナの提案</p>' +
+      '<h2 id="mix-title" tabindex="-1">' + escapeHtml(r.name) + '</h2>' + mixBarHtml(r.items) +
+      '<ul class="mix-rows">' + rows + '</ul>' + say + '<p class="mix-desc">' + escapeHtml(r.desc) + '</p>';
+    body.scrollTop = 0;
+    var btns = mixDialog.querySelectorAll(".mix-foot button");
+    btns[0].disabled = mixIndex === 0;
+    btns[1].textContent = mixIndex === mixRecs.length - 1 ? "閉じる" : "次の提案";
+    body.querySelector("h2").focus({ preventScroll: true });
   }
 
-  /** メッセージ欄内で el の上端が見える位置へスクロール（新着バブル用） */
-  function scrollToElTop(el, opts) {
-    if (!messagesEl || !el || !messagesEl.contains(el)) return;
-    opts = opts || {};
-    var behavior = opts.behavior !== undefined ? opts.behavior : "smooth";
-    var pad = typeof opts.pad === "number" ? opts.pad : 10;
-
-    function topWithinMessages() {
-      var root = messagesEl;
-      var eRect = el.getBoundingClientRect();
-      var targetY = visibleAlignmentTargetY(pad);
-      var top = root.scrollTop + (eRect.top - targetY);
-      return Math.max(0, Math.round(top));
-    }
-
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        messagesEl.scrollTo({ top: topWithinMessages(), behavior: behavior });
-        if (behavior === "auto") {
-          requestAnimationFrame(function () {
-            alignElementTopInMessages(el, pad);
-            requestAnimationFrame(function () {
-              alignElementTopInMessages(el, pad);
-            });
-          });
-        }
+  function openMixDialog(recs, idx) {
+    mixRecs = recs;
+    mixIndex = idx;
+    if (!mixDialog) {
+      mixDialog = document.createElement("dialog");
+      mixDialog.className = "mix-dialog";
+      mixDialog.setAttribute("aria-labelledby", "mix-title");
+      mixDialog.innerHTML = '<button type="button" class="mix-x" aria-label="閉じる">&times;</button><div class="mix-body"></div>' +
+        '<div class="mix-foot"><button type="button">前の提案</button><button type="button">次の提案</button></div>';
+      document.body.appendChild(mixDialog);
+      mixDialog.querySelector(".mix-x").addEventListener("click", closeMixDialog);
+      var btns = mixDialog.querySelectorAll(".mix-foot button");
+      btns[0].addEventListener("click", function () { if (mixIndex > 0) { mixIndex--; renderMix(); } });
+      btns[1].addEventListener("click", function () {
+        if (mixIndex < mixRecs.length - 1) { mixIndex++; renderMix(); } else closeMixDialog();
       });
-    });
+      /* 枠の外を押したら閉じる */
+      mixDialog.addEventListener("click", function (e) { if (e.target === mixDialog) closeMixDialog(); });
+      mixDialog.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
+    }
+    document.documentElement.style.overflow = "hidden";
+    if (typeof mixDialog.showModal !== "function") mixDialog.setAttribute("open", "");
+    else if (!mixDialog.open) mixDialog.showModal();
+    renderMix();
   }
 
   function hideResultNav() {
     if (!resultNavEl) return;
     resultNavEl.innerHTML = "";
     resultNavEl.setAttribute("hidden", "");
+    resultNavEl.parentNode.classList.remove("is-done");
   }
 
   function showResultNav(recs) {
@@ -1893,39 +1799,36 @@
     head.className = "sommelier-result-nav-head";
     var title = document.createElement("p");
     title.className = "sommelier-result-nav-title";
-    title.textContent = "提案を確認する";
+    title.tabIndex = -1;
+    title.innerHTML = "ルナの提案<small>タップすると、配合と説明を大きく表示します</small>";
     head.appendChild(title);
     var list = document.createElement("div");
     list.className = "sommelier-result-nav-links";
     recs.forEach(function (r, i) {
-      var n = i + 1;
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sommelier-result-nav-link";
-      btn.textContent = "【" + n + "】";
-      btn.setAttribute("title", r.name);
-      btn.setAttribute("aria-label", "提案「" + r.name + "」の位置へスクロール");
-      btn.addEventListener("click", function () {
-        var target = messagesEl.querySelector("#sommelier-recipe-" + n);
-        if (target) jumpToRecipeInMessages(target, 0);
-      });
+      btn.innerHTML = "<b>" + (i + 1) + "</b><span>" + escapeHtml(r.name) + "</span>" + mixBarHtml(r.items);
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.addEventListener("click", function () { openMixDialog(recs, i); });
       list.appendChild(btn);
     });
     head.appendChild(list);
     resultNavEl.appendChild(head);
+    var tip = document.createElement("div");
+    tip.className = "sommelier-order-tip";
+    tip.innerHTML = "<h3>お店での伝え方</h3><p>「〇〇（ブランド名）の△△を何%くらいで」とスタッフさんにお伝えいただくと、スムーズかと思います。在庫がない場合は「この系統で」とご相談いただければ、近いフレーバーで対応していただけるはずです。</p>";
+    resultNavEl.appendChild(tip);
+    resultNavEl.appendChild(buildAnswerSummary());
     resultNavEl.removeAttribute("hidden");
-  }
-
-  function addResultEl(el, cb) {
-    messagesEl.appendChild(el);
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        el.classList.remove("sommelier-fade-enter");
-        el.classList.add("sommelier-fade-visible");
-        scrollToElTop(el);
-        if (cb) setTimeout(cb, 600);
-      });
-    });
+    var chat = resultNavEl.parentNode;
+    chat.classList.add("is-done");
+    title.focus({ preventScroll: true });
+    /* 提案の一覧が画面の外にあるときだけ、見える位置へ動かす */
+    var top = chat.getBoundingClientRect().top;
+    if (top < fixedHeaderBottomY() || top > window.innerHeight * 0.6) {
+      window.scrollBy({ top: top - fixedHeaderBottomY() - 14, behavior: "smooth" });
+    }
   }
 
   function getAnswerLabel(stepId, answerId) {
@@ -1942,7 +1845,7 @@
 
   function buildAnswerSummary() {
     var wrap = document.createElement("div");
-    wrap.className = "sommelier-answer-summary sommelier-fade-enter";
+    wrap.className = "sommelier-answer-summary";
     var title = document.createElement("div");
     title.className = "sommelier-answer-title";
     title.textContent = "あなたの回答";
@@ -1983,53 +1886,15 @@
       });
     }
 
-    var sep = document.createElement("div");
-    sep.className = "sommelier-result-sep";
-    messagesEl.appendChild(sep);
-
-    var summary = buildAnswerSummary();
-    addResultEl(summary);
-
-    showTyping();
-    setTimeout(function () {
-      removeTyping();
-
-      var intro = document.createElement("div");
-      intro.className = "sommelier-result-intro";
-      intro.textContent = "お答えありがとうございます。お好みに合わせて、具体的な銘柄とブレンド比率でご提案いたします。";
-      addResultEl(wrapLunaContent(intro), function () {
-        showRecipeSequence(recs, 0);
-      });
-    }, 700);
-  }
-
-  function showRecipeSequence(recs, idx) {
-    if (idx >= recs.length) {
+    /* ひと言のあと、会話を結果だけの画面に切り替える（会話と提案を同時に出さない） */
+    addMessage(true, "お答えありがとうございます。お好みに合わせて、3つご提案いたします。", function () {
       showTyping();
       setTimeout(function () {
         removeTyping();
-        addMessage(true, "以上の3つが、本日のルナのおすすめでございます。\n気になるレシピがございましたら、ぜひお店でお試しくださいませ。", function () {
-          showTyping();
-          setTimeout(function () {
-            removeTyping();
-            addMessage(true, "オーダーの際は「〇〇（ブランド名）の△△を何%くらいで」とスタッフさんにお伝えいただくと、スムーズかと思います。\nブランドや銘柄の取り扱いは店舗さんによって異なりますので、もし在庫がない場合は「この系統で」とご相談いただければ、近いフレーバーで対応していただけるはずです。\n\nごゆっくりお楽しみくださいませ。");
-            showResultNav(recs);
-            if (restartWrap) restartWrap.style.display = "block";
-          }, 700);
-        });
-      }, 600);
-      return;
-    }
-
-    showTyping();
-    setTimeout(function () {
-      removeTyping();
-      var card = buildRecipeCard(recs[idx], idx);
-      var row = wrapLunaContent(card);
-      addResultEl(row, function () {
-        showRecipeSequence(recs, idx + 1);
-      });
-    }, 700);
+        showResultNav(recs);
+        if (restartWrap) restartWrap.style.display = "block";
+      }, 900);
+    });
   }
 
   /* ─── フロー制御 ─── */
