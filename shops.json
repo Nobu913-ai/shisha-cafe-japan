@@ -4023,7 +4023,7 @@
           "url": "https://maps.google.com/?cid=17190289838843684530",
           "hoursNote": "月曜日: 14時00分～6時00分、火曜日: 14時00分～6時00分、水曜日: 14時00分～6時00分、木曜日: 14時00分～6時00分、金曜日: 14時00分～6時00分、土曜日: 14時00分～6時00分、日曜日: 14時00分～6時00分",
           "phone": "0362056331",
-          "officialUrl": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://shisha.tokyo/&ved=2ahUKEwin8rjxy_SHAxV-cfUHHYSgEQMQFnoECB0QAQ&usg=AOvVaw2KCMvFlQ-zjfChmaknTJC-?utm_source=google&utm_medium=organic&utm_campaign=gbp_74838",
+          "officialUrl": "https://shisha.tokyo/shop/23/",
           "rating": 4.9,
           "ratingCount": 926,
           "access": "西武新宿駅から徒歩約4分",
@@ -5795,27 +5795,6 @@
           "placeId": "ChIJAyGFHADlGGAR5_tZUt8ObN8"
         },
         {
-          "name": "SHISHA SHOP BLUE SMOKE",
-          "area": "東京",
-          "address": "〒194-0013 東京都町田市原町田４丁目４−２",
-          "url": "https://maps.google.com/?cid=17512090033680115991",
-          "hoursNote": "月曜日: 13時00分～1時00分、火曜日: 13時00分～1時00分、水曜日: 13時00分～1時00分、木曜日: 13時00分～1時00分、金曜日: 13時00分～1時00分、土曜日: 13時00分～1時00分、日曜日: 13時00分～1時00分",
-          "phone": "0427855811",
-          "officialUrl": "http://shisha-shop.jp/",
-          "rating": 4,
-          "ratingCount": 2,
-          "access": "町田駅から徒歩約5分",
-          "payment": "クレジットカード",
-          "priceNote": "",
-          "features": [
-            "クレカ可"
-          ],
-          "_lat": 35.5423149,
-          "_lng": 139.4479762,
-          "description": "シーシャの本格的な道具から珍しいフレーバーまで、豊富な品揃えで愛好家の欲しい一品が見つかります。国内外の有名ブランドを厳選し、質にこだわった商品ラインナップが魅力です。",
-          "placeId": "ChIJUcI7GEv5GGARF2kpRBpxB_M"
-        },
-        {
           "name": "SHISHAPOND",
           "area": "東京",
           "address": "〒180-0004 東京都武蔵野市吉祥寺本町１丁目１７−１０ 第一吉祥寺ビル",
@@ -6137,26 +6116,6 @@
           "_lat": 35.543824,
           "_lng": 139.4473142,
           "placeId": "ChIJhZhZjL35GGARV5DZSxCT0T0"
-        },
-        {
-          "name": "シーシャ卸.COM 吉祥寺店",
-          "area": "東京",
-          "address": "〒180-0003 東京都武蔵野市吉祥寺南町２丁目８−１ サンパレス南町 1F",
-          "url": "https://maps.google.com/?cid=10741857913987005439",
-          "hoursNote": "月曜日: 14時00分～0時00分、火曜日: 14時00分～0時00分、水曜日: 14時00分～0時00分、木曜日: 14時00分～0時00分、金曜日: 14時00分～0時00分、土曜日: 14時00分～0時00分、日曜日: 14時00分～22時00分",
-          "phone": "0422269069",
-          "officialUrl": "https://shisha-oroshi.myshopify.com/",
-          "description": "ノンニコチン対応で、300種以上の豊富なフレーバーから選べます。こだわりのシーシャを気軽に楽しめる店舗です。",
-          "access": "吉祥寺駅から徒歩約5分",
-          "payment": "クレジットカード、デビットカード",
-          "priceNote": "",
-          "features": [
-            "クレカ可",
-            "ノンニコチン"
-          ],
-          "_lat": 35.7023338,
-          "_lng": 139.58223379999998,
-          "placeId": "ChIJ6Y2OdnHvGGAR__vpJty-EpU"
         },
         {
           "name": "シーシャ卸.COM 吉祥寺店「ONE'S OWN TIME」",
@@ -8025,7 +7984,7 @@
           "url": "https://maps.google.com/?cid=5712493211262893346",
           "hoursNote": "月曜日: 13時00分～5時00分、火曜日: 13時00分～5時00分、水曜日: 13時00分～5時00分、木曜日: 13時00分～5時00分、金曜日: 13時00分～7時00分、土曜日: 13時00分～7時00分、日曜日: 13時00分～5時00分",
           "phone": "07050222616",
-          "officialUrl": "https://www.instagram.com/?deoia=1",
+          "officialUrl": "",
           "rating": 4.8,
           "ratingCount": 580,
           "access": "恵比寿駅から徒歩約3分",
@@ -9046,33 +9005,6 @@
           "_lng": 139.737215,
           "description": "最高レベルのシーシャと魅力的なキャストが織りなす上質な夜。スタッフの細かい配慮でシーシャの吸い心地も完璧に調整され、会話も弾む居心地の良さです。大人っぽくクールな空間で、仕事終わりのチルも友人との盛り上がりも存分に楽しめます。",
           "placeId": "ChIJtVEJkuONGGARNk6iTFXOGco"
-        },
-        {
-          "name": "シーシャ Cafe&Bar DAYLIGHT 六本木店",
-          "area": "港区",
-          "address": "〒106-0032 東京都港区六本木７丁目１４−２ 三清会館ビル 3階",
-          "url": "https://maps.google.com/?cid=18335697656678595266",
-          "hoursNote": "月曜日: 20時00分～5時00分、火曜日: 20時00分～5時00分、水曜日: 20時00分～5時00分、木曜日: 20時00分～5時00分、金曜日: 20時00分～5時00分、土曜日: 20時00分～5時00分、日曜日: 定休日",
-          "phone": "0364329437",
-          "officialUrl": "https://www.instagram.com/roppongi_shisha_daylight",
-          "rating": 4.9,
-          "ratingCount": 20,
-          "access": "六本木駅から徒歩約2分",
-          "payment": "クレジットカード、デビットカード",
-          "reservation": "予約可の可能性（公式要確認）",
-          "priceNote": "目安 2,000円〜3,000円（Googleマップ・飲食店の価格帯）",
-          "closedDay": "日曜（Googleマップ・要確認）",
-          "features": [
-            "アルコール",
-            "クレカ可",
-            "Wi-Fi",
-            "電源",
-            "深夜営業"
-          ],
-          "_lat": 35.6640081,
-          "_lng": 139.73116349999998,
-          "description": "落ち着いた上品な空間で、日本ウイスキーとシーシャの絶妙な組み合わせを堪能できます。隠れ家的な雰囲気の中、知識豊かなスタッフが初心者から常連まで心地よくおもてなし。仕事帰りや食事後の大人の時間にぴったりです。",
-          "placeId": "ChIJp2dhhFiLGGARwjpKP997df4"
         },
         {
           "name": "シーシャ カフェ&バー C.STAND シースタンド 六本木店",
@@ -18418,29 +18350,6 @@
           "placeId": "ChIJycrPbAbJAGARJJv4tH7NF9E"
         },
         {
-          "name": "gabbiano",
-          "area": "泉佐野市下瓦屋２丁目４−７８シーガル",
-          "address": "〒598-0062 大阪府泉佐野市下瓦屋２丁目４−７８ シーガル 1F",
-          "url": "https://maps.google.com/?cid=10967117714020421976",
-          "hoursNote": "月曜日: 18時00分～21時00分、火曜日: 定休日、水曜日: 18時00分～21時00分、木曜日: 18時00分～21時00分、金曜日: 18時00分～21時00分、土曜日: 18時00分～21時00分、日曜日: 18時00分～21時00分",
-          "phone": "0724641188",
-          "officialUrl": "https://www.instagram.com/dragonblueshisha?igsh=MTRvOGp5Nmw5enNlbg==",
-          "rating": 5,
-          "ratingCount": 5,
-          "access": "井原里駅から徒歩約10分",
-          "payment": "デビットカード",
-          "reservation": "予約可の可能性（公式要確認）",
-          "closedDay": "火曜（Googleマップ・要確認）",
-          "features": [
-            "アルコール",
-            "クレカ可"
-          ],
-          "_lat": 34.4245939,
-          "_lng": 135.3268561,
-          "description": "ホテル併設の上質なバーで、落ち着いた雰囲気の中シーシャを楽しめます。初心者にも丁寧に対応してくれるスタッフと、本格的なフレーバーが魅力。ラーメンやカレーなどの食事も充実しており、リラックスタイムを過ごせます。",
-          "placeId": "ChIJBZTf7HfIAGARWNEUYnQHM5g"
-        },
-        {
           "name": "シーシャバーRoute35",
           "area": "泉佐野市栄町９−３",
           "address": "〒598-0054 大阪府泉佐野市栄町９−３",
@@ -26492,7 +26401,7 @@
         {
           "name": "shisha cafe boost",
           "placeId": "ChIJyUg0rX-RQTURpZQdffXz5-E",
-          "address": "〒810-0041 福岡県福岡市中央区大名１丁目１−１ 23remix大名 2階",
+          "address": "〒810-0041 福岡県福岡市中央区大名１丁目１−２３ remix大名 2階",
           "url": "https://maps.google.com/?cid=16278247613845574821",
           "phone": "08083756373",
           "officialUrl": "",
@@ -26603,23 +26512,6 @@
           "features": [
             "クレカ可"
           ]
-        },
-        {
-          "name": "shisha cafe boost",
-          "placeId": "ChIJXY8PmU2RQTURXZWQEzWdxAI",
-          "address": "〒810-0041 福岡県福岡市中央区大名１丁目１−２３ remix大名 2階",
-          "url": "https://maps.google.com/?cid=199457134798214493",
-          "officialUrl": "",
-          "hoursNote": "月曜日: 14時00分～22時00分、火曜日: 14時00分～22時00分、水曜日: 14時00分～22時00分、木曜日: 14時00分～22時00分、金曜日: 14時00分～22時00分、土曜日: 14時00分～22時00分、日曜日: 14時00分～22時00分",
-          "rating": null,
-          "ratingCount": null,
-          "_lat": 33.5862804,
-          "_lng": 130.3956058,
-          "area": "福岡市",
-          "description": "天神にあるシーシャカフェです。",
-          "access": "西鉄福岡（天神）駅から徒歩約7分",
-          "closedDay": "",
-          "features": []
         },
         {
           "name": "ENOKE PARTY カラオケandシーシャ",
@@ -27292,7 +27184,7 @@
           "url": "https://maps.google.com/?cid=12290569196076961050",
           "hoursNote": "月曜日: 21時00分～5時00分、火曜日: 21時00分～5時00分、水曜日: 21時00分～5時00分、木曜日: 21時00分～5時00分、金曜日: 21時00分～5時00分、土曜日: 21時00分～5時00分、日曜日: 21時00分～5時00分",
           "phone": "08038497250",
-          "officialUrl": "https://teams.microsoft.com/l/message/48:notes/1749798045615?context=%7B%22contextType%22%3A%22chat%22%2C%22oid%22%3A%228%3Aorgid%3A2896c8ee-1f13-4e5b-8ec5-565dd3b71c29%22%7D",
+          "officialUrl": "",
           "rating": 4.9,
           "ratingCount": 211,
           "access": "京都河原町駅から徒歩約7分",
@@ -34335,35 +34227,6 @@
           "_lng": 132.7706394,
           "description": "気さくなマスターが作る本格的なシーシャを、東南アジア風の落ち着いた店内でまったり楽しめます。種類豊富なフレーバーとカクテルも好評。初心者も丁寧にサポートしてくれる、松山の隠れた名店です。",
           "placeId": "ChIJAy9RuKnlTzURIRq0XT-seSk"
-        },
-        {
-          "name": "シーシャ バー 夜カフェ",
-          "area": "その他",
-          "address": "〒700-0903 岡山県岡山市北区幸町３−１０ ３階３０１",
-          "url": "https://maps.google.com/?cid=6959393911367864380",
-          "hoursNote": "月曜日: 定休日、火曜日: 18時00分～2時00分、水曜日: 18時00分～2時00分、木曜日: 18時00分～2時00分、金曜日: 18時00分～3時00分、土曜日: 18時00分～3時00分、日曜日: 18時00分～2時00分",
-          "phone": "05011259317",
-          "officialUrl": "https://www.hotpepper.jp/strJ004005541/",
-          "rating": 5,
-          "ratingCount": 2,
-          "description": "初心者でも楽しめる居心地の良い空間です。シーシャの魅力にはまる人続出で、リピーターから「一番好き」と称される雰囲気。深夜まで営業しているので、デートや女子会の締めくくりにもぴったり。個室やシェア台で、大切な時間を思う存分楽しめます。",
-          "access": "岡山駅から徒歩約14分",
-          "payment": "クレジットカード、デビットカード",
-          "reservation": "予約可の可能性（公式要確認）",
-          "closedDay": "月曜（Googleマップ・要確認）",
-          "features": [
-            "クレカ可",
-            "アルコール",
-            "Wi-Fi",
-            "個室",
-            "シェア台",
-            "ノンニコチン",
-            "深夜営業"
-          ],
-          "priceNote": "",
-          "_lat": 34.6624238,
-          "_lng": 133.9225413,
-          "placeId": "ChIJzZgqGG8HVDURPBAZ0-O7lGA"
         },
         {
           "name": "シーシャ ラブフカ (水戸駅南口)",
