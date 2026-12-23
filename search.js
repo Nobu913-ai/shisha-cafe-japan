@@ -268,6 +268,77 @@
     return filterState.regionId === 'other' && areaKey.indexOf(subArea) === 0;
   }
 
+  // ── カードの「今日の営業時間・料金の目安」（2026-12-24） ──
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+
+  /** hoursNote から指定した曜日の部分を取り出す（例: 「13時00分～5時00分」「定休日」）。無ければ '' */
+  function hoursOfDay(hoursNote, day) {
+    var m = String(hoursNote || '').match(new RegExp(WEEKDAYS[day] + '曜日:\\s*([^、]+)'));
+    return m ? m[1].trim() : '';
+  }
+
+  /** 「13時00分～5時00分, …」を分の組にする */
+  function parseHourRanges(text) {
+    var out = [];
+    var re = /(\d{1,2})時(\d{2})分\s*[～〜]\s*(\d{1,2})時(\d{2})分/g;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var from = +m[1] * 60 + +m[2];
+      var to = +m[3] * 60 + +m[4];
+      if (to <= from) to += 1440; // 翌日にまたがる営業
+      out.push([from, to]);
+    }
+    return out;
+  }
+
+  function clockText(min) {
+    var over = min > 1440;
+    var v = over ? min - 1440 : min;
+    return (over ? '翌' : '') + Math.floor(v / 60) + ':' + ('0' + (v % 60)).slice(-2);
+  }
+
+  /** 今日（日本時間）の営業時間。深夜0時を過ぎても前日の営業が続いている店は、前日の分を出す */
+  function todayHoursText(hoursNote, now) {
+    var jst = new Date((now || Date.now()) + 9 * 3600000);
+    var day = jst.getUTCDay();
+    var min = jst.getUTCHours() * 60 + jst.getUTCMinutes();
+    var prev = (day + 6) % 7;
+    if (parseHourRanges(hoursOfDay(hoursNote, prev)).some(function (r) { return r[1] > min + 1440; })) day = prev;
+    var text = hoursOfDay(hoursNote, day);
+    if (!text) return '';
+    // 「今日」と言い切らず曜日で出す（臨時休業や年末年始の変更は反映できないため）
+    var label = WEEKDAYS[day] + '曜 ';
+    if (text.indexOf('定休') !== -1) return label + '定休日';
+    if (/24\s*時間営業/.test(text)) return label + '24時間営業';
+    var ranges = parseHourRanges(text);
+    if (!ranges.length) return '';
+    return label + ranges.map(function (r) { return clockText(r[0]) + '〜' + clockText(r[1]); }).join('、');
+  }
+
+  /** 「目安 3,000円〜4,000円（Googleマップ…）」→「目安 3,000〜4,000円」。gen_top_shops.py の _card_price と同じ規則 */
+  function cardPriceText(priceNote) {
+    var m = String(priceNote || '').match(/([\d,]+)円〜(?:([\d,]+)円)?/);
+    if (!m) return '';
+    if (!m[2]) return '目安 ' + m[1] + '円〜';
+    return '目安 ' + (m[1] === '1' ? '' : m[1]) + '〜' + m[2] + '円';
+  }
+
+  function buildCardInfo(shop) {
+    var hours = todayHoursText(shop.hoursNote);
+    var price = cardPriceText(shop.priceNote);
+    if (!hours && !price) return null;
+    var p = document.createElement('p');
+    p.className = 'spot-info';
+    [['spot-info-hours', hours], ['spot-info-price', price]].forEach(function (x) {
+      if (!x[1]) return;
+      var span = document.createElement('span');
+      span.className = x[0];
+      span.textContent = x[1];
+      p.appendChild(span);
+    });
+    return p;
+  }
+
   function buildShopCard(shop, regionIdForArea) {
     var meta0 = shopMeta(shop, regionIdForArea);
     var na = meta0.area;
@@ -366,6 +437,8 @@
     if (meta.childNodes.length) {
       card.appendChild(meta);
     }
+    var info = buildCardInfo(shop);
+    if (info) card.appendChild(info);
 
     // フッター: 設備タグ（選択中を先頭に最大3件 + 残数）
     if (allTags.length) {
@@ -1531,6 +1604,13 @@
 
   // 最初から埋め込んである20件のタグ行を、画面の幅に合わせる
   if (document.querySelector('#search-top-picks.is-static')) refitAllVisibleCardFooters();
+  // 今日の営業時間は日によって変わるので、埋め込み済みのカードにもここで入れる
+  document.querySelectorAll('#search-top-picks.is-static .spot-card').forEach(function (card) {
+    var old = card.querySelector('.spot-info');
+    var info = buildCardInfo(JSON.parse(card.getAttribute('data-shop')));
+    if (old && info) old.replaceWith(info);
+    else if (old) old.remove();
+  });
   // 条件つきで開いたときは、データが届くまで全国の件数を出さない
   if (searchResultCountValue && document.documentElement.classList.contains('has-query')) searchResultCountValue.textContent = '読み込み中…';
 

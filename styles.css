@@ -4972,3 +4972,5 @@ a.shop-modal-inline-link,.shop-modal-inline-link{color:var(--accent);border-bott
 /* ---- エリアLP: 街の中心に近い店と周辺の店の見出し ---- */
 .area-group-title{display:flex;align-items:baseline;gap:12px;margin:44px 0 0;font-size:1.35rem;font-weight:600;line-height:1.5;color:var(--text)}.area-group-title span{flex:none;font-size:.95rem;color:var(--accent)}
 .area-group-note{margin:4px 0 18px;font-size:.88rem;line-height:1.75;color:var(--text-muted)}
+/* ---- 検索カード: 今日の営業時間と料金の目安 ---- */
+.spot-info{order:3;display:flex;flex-wrap:wrap;gap:0 14px;min-height:1.6em;margin:-6px 0 12px;padding-left:20px;font-size:.85rem;line-height:1.6;color:var(--text)}.spot-info-price{color:var(--text-muted)}
