@@ -4820,7 +4820,7 @@ h1,h2,h3,h4{font-weight:600}
 .spot-card,.area-shop-list .spot-card{display:flex;flex-direction:column;padding:18px 20px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;contain-intrinsic-size:auto 240px;transition:border-color .2s,background .2s}
 .spot-card:hover{border-color:var(--accent);background:#1c1713;box-shadow:none}
 .spot-card-header{order:1;margin-bottom:4px}.spot-name{order:2}.spot-meta{order:3}.spot-desc-wrap{order:4}.spot-card>.spot-access{order:5}.spot-card-footer{order:6}
-.spot-area{color:var(--text-muted);font-weight:400;font-size:.84rem;letter-spacing:0}
+.spot-area{color:var(--accent);font-weight:400;font-size:.84rem;letter-spacing:0}
 .spot-rating{display:inline-flex;align-items:baseline;gap:3px;font:600 1.02rem/1.2 var(--font-display);color:var(--text)}.spot-rating-star{color:var(--accent);margin:0;font-size:.9em}.spot-rating-count{font:400 .78rem var(--font-sans);color:var(--text-muted)}
 .spot-name{font-size:1.14rem;font-weight:600;line-height:1.5;margin:0 0 8px}
 .spot-meta{gap:2px;margin-bottom:12px}
@@ -4860,7 +4860,7 @@ a.shop-modal-inline-link,.shop-modal-inline-link{color:var(--accent);border-bott
 .area-card{background:var(--bg-card);border-color:var(--border);border-radius:14px}.area-card:hover{border-color:var(--accent)}
 .section-title-icon{display:none}
 /* 店舗モーダル（変えたら home.css の .shop-modal* も直す） */
-.shop-modal-inner{background:var(--bg-card);border-radius:16px}.shop-modal-area{text-transform:none;letter-spacing:0;font-weight:400;font-size:.88rem;color:var(--text-muted)}.shop-modal-name{font-weight:600;line-height:1.45}
+.shop-modal-inner{background:var(--bg-card);border-radius:16px}.shop-modal-area{text-transform:none;letter-spacing:0;font-weight:400;font-size:.88rem;color:var(--accent)}.shop-modal-name{font-weight:600;line-height:1.45}
 .shop-modal-ai-desc{background:none;border-left:3px solid var(--accent);border-radius:0;padding:2px 0 2px 18px}.shop-modal-section-title{font-weight:600;color:var(--text-muted)}.shop-modal-desc{font-size:.97rem;color:var(--body);line-height:1.85}
 .shop-modal-dl dd{color:var(--body)}.shop-modal-share-btn{min-height:44px;padding:0 16px;border-color:#6a5846;color:var(--text);border-radius:9px}.shop-modal-note{color:var(--text-muted);font-size:.82rem;border:0;padding-top:6px}
 /* フッター */
@@ -4976,3 +4976,9 @@ a.shop-modal-inline-link,.shop-modal-inline-link{color:var(--accent);border-bott
 .area-page:not(.shop-page):not(.feature-page) .area-header{position:relative;margin-bottom:0}
 .ranking-page #ranking-container::before,.area-page:not(.shop-page):not(.feature-page) .area-header::after{content:"";position:absolute;z-index:-1;left:50%;width:100vw;height:calc(var(--bay-w)*.3497);transform:translateX(-50%);background:linear-gradient(180deg,transparent 90%,var(--bg-deep)),linear-gradient(180deg,var(--bg-deep),transparent 30%),url(/images/band/bay.webp) 50% 100%/var(--bay-w) auto repeat-x;pointer-events:none}
 .ranking-page #ranking-container::before{bottom:calc(100% + 4px)}.area-page:not(.shop-page):not(.feature-page) .area-header::after{bottom:calc(4px - var(--bay-gap))}
+/* 詳細ポップアップの「この店舗のページを見る」: スクロールしても下端に残る（styles.css と home.css で同じ内容にする） */
+/* 高さは「実際に見えている範囲」に合わせる。vh は iPhone Safari でバーの裏まで含むため見切れる */
+.shop-modal .shop-modal-inner{max-height:100%;max-height:min(100%,90dvh)}
+.shop-modal-inner.has-cta{padding-bottom:0}.shop-modal-cta{position:sticky;bottom:0;z-index:2;margin:14px -24px 0;padding:12px 24px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg-card);border-top:1px solid var(--border)}
+.shop-modal-cta a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:10px;background:var(--accent);color:#160e04;font-size:1rem;font-weight:600;text-decoration:none}.shop-modal-cta a::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}.shop-modal-cta a:hover{background:#f7a93f}
+@media(max-width:600px){.shop-modal-cta{margin:12px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}}

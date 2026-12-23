@@ -2047,17 +2047,29 @@
     shopPagesLoading.then(callback);
   }
 
+  // ポップアップの下端に常に見えるボタンとして出す（2026-12-23。以前は地図の下の文字リンクで気づかれにくかった）
   function appendShopPageLink(linksEl, shop, isStillCurrent) {
+    var inner = linksEl && linksEl.closest('.shop-modal-inner');
+    if (!inner) return;
+    var old = inner.querySelector('.shop-modal-cta');
+    if (old) old.remove();
+    inner.classList.remove('has-cta');
     var m = String(shop.url || '').match(/cid=(\d+)/);
-    if (!m || !linksEl) return;
+    if (!m) return;
     var cid = m[1];
     loadShopPages(function (set) {
-      if (!set[cid] || !isStillCurrent()) return;
+      if (!set[cid] || !isStillCurrent() || inner.querySelector('.shop-modal-cta')) return;
+      var bar = document.createElement('div');
+      bar.className = 'shop-modal-cta';
       var a = document.createElement('a');
       a.href = '/shop/' + cid;
-      a.className = 'shop-modal-inline-link';
-      a.textContent = 'この店舗のページを見る →';
-      linksEl.appendChild(a);
+      a.textContent = 'この店舗のページを見る';
+      a.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'shop_page_click', { shop_name: shop.name, shop_area: shop.area });
+      });
+      bar.appendChild(a);
+      inner.appendChild(bar);
+      inner.classList.add('has-cta');
     });
   }
 

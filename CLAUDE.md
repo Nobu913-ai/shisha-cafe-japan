@@ -56,6 +56,8 @@ scripts/            — 運用スクリプト（gitignored）
 
 - 上部の景色は `styles.css` の `body::before` と body のクラス（`search-page` / `ranking-page` / `area-page` / `shop-page` / `feature-page` / `sommelier-page`）で切り替える。ランキングとエリアLPだけは、夜景が隠れないよう説明文の下に置く別指定（末尾の「夜景の帯」）
 - カードの並び（店名→駅→紹介→設備）は CSS の `order` で変えている。HTMLの順番は元のまま
+- 店舗モーダルの下端に「この店舗のページを見る」ボタンを固定表示（`/shop/` のある店だけ・`script.js` と `search.js` の `appendShopPageLink` は同じ内容にする）。モーダルの高さは `vh` でなく `dvh` と `100%` で決める（iPhone Safari のバーで見切れるため）
+- 計測: `shop_page_click`（モーダル→店舗ページ）を新設し、店舗ページでも `shop_official_click` / `shop_phone_click` を送る（2026-12-23〜）
 - フレーバー相談の結果は、会話を消して「ルナの提案」1〜3の一覧に切り替え、タップで `.mix-dialog`（ポップアップ）を開く。**解説が見切れないよう、iPhone Safari の表示高さ（390×664）で全レシピが収まる大きさ**にしてある
 
 ## 店舗データ更新フロー
