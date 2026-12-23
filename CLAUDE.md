@@ -56,6 +56,8 @@ scripts/            — 運用スクリプト（gitignored）
 
 - 上部の景色は `styles.css` の `body::before` と body のクラス（`search-page` / `ranking-page` / `area-page` / `shop-page` / `feature-page` / `sommelier-page`）で切り替える。ランキングとエリアLPだけは、夜景が隠れないよう説明文の下に置く別指定（末尾の「夜景の帯」）
 - カードの並び（店名→駅→紹介→設備）は CSS の `order` で変えている。HTMLの順番は元のまま
+- **エリアLPの並び**（2026-12-24〜）: 区全体を載せる7ページ（渋谷・新宿・池袋・六本木・梅田・心斎橋・天神）は、中心の駅から1.2km以内を先に、残りを「◯◯区のほかのエリア」に分ける（`gen_area_pages.py` の `CENTERS` / `NEAR_KM`）。離れた店の店舗ページのパンくずは区名（`place_name()`）
+- **検索ページの速度**（2026-12-24〜）: 注目店の最初の20件は `gen_top_shops.py` が `search.html` に埋め込む（`SEARCH_PICKS` マーカー。カードの形は `search.js` の `buildShopCard` とそろえる）。絞り込みは `shops.json` のデータで判定し、**該当店のカードだけを順に描く**。全件をDOMに作ってから隠す作りに戻さない（低性能スマホの再現で2.4秒かかっていた）
 - 店舗モーダルの下端に「この店舗のページを見る」ボタンを固定表示（`/shop/` のある店だけ・`script.js` と `search.js` の `appendShopPageLink` は同じ内容にする）。モーダルの高さは `vh` でなく `dvh` と `100%` で決める（iPhone Safari のバーで見切れるため）
 - 計測: `shop_page_click`（モーダル→店舗ページ）を新設し、店舗ページでも `shop_official_click` / `shop_phone_click` を送る（2026-12-23〜）
 - フレーバー相談の結果は、会話を消して「ルナの提案」1〜3の一覧に切り替え、タップで `.mix-dialog`（ポップアップ）を開く。**解説が見切れないよう、iPhone Safari の表示高さ（390×664）で全レシピが収まる大きさ**にしてある

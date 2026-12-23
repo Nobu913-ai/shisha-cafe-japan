@@ -147,7 +147,6 @@
   /** 全店舗データ（fetch 後に格納、現在地検索で使用） */
   var allShops = [];
   var regionsData = [];
-  var renderedRegions = {};
   var shopIdMap = {};
   var totalShopCount = 0;
 
@@ -240,10 +239,39 @@
     return normalizeKeyword(keyword).split(/\s+/).every(function (w) { return !w || searchable.indexOf(w) !== -1; });
   }
 
-  function buildShopCard(shop, regionIdForArea) {
+  /** 絞り込みに使う値を店ごとに1回だけ作って覚えておく */
+  function shopMeta(shop, regionId) {
+    if (shop.__meta) return shop.__meta;
     var na = typeof normalizeShopArea === 'function'
-      ? normalizeShopArea(shop, regionIdForArea || '')
+      ? normalizeShopArea(shop, regionId || '')
       : { key: shop.area || '', display: shop.area || '' };
+    var tags = (shop.tags || []).concat(shop.features || []).sort(function (a, b) {
+      var ia = TAG_ORDER.indexOf(a);
+      var ib = TAG_ORDER.indexOf(b);
+      if (ia === -1) ia = TAG_ORDER.length;
+      if (ib === -1) ib = TAG_ORDER.length;
+      return ia - ib;
+    });
+    shop.__meta = {
+      area: na,
+      tags: tags,
+      station: extractStation(shop.access),
+      searchable: normalizeKeyword([shop.name, na.display, na.key, shop.area, shop.description, shop.access, shop.address].concat(tags).join(' '))
+    };
+    return shop.__meta;
+  }
+
+  /** 選択中の市区町村に当てはまるか */
+  function matchesSubArea(areaKey, subArea) {
+    if (!subArea || areaKey === subArea) return true;
+    if (filterState.regionId === 'tokyo' && TOKYO_23KU[subArea]) return areaKey === '東京都' + subArea;
+    return filterState.regionId === 'other' && areaKey.indexOf(subArea) === 0;
+  }
+
+  function buildShopCard(shop, regionIdForArea) {
+    var meta0 = shopMeta(shop, regionIdForArea);
+    var na = meta0.area;
+    var allTags = meta0.tags;
     var shopData = {
       name: shop.name || '',
       area: na.display,
@@ -266,25 +294,12 @@
       _lng: shop._lng,
       placeId: shop.placeId || ''
     };
-    var rawTags = (shop.tags || []).concat(shop.features || []);
-    var allTags = rawTags.slice().sort(function (a, b) {
-      var ia = TAG_ORDER.indexOf(a);
-      var ib = TAG_ORDER.indexOf(b);
-      if (ia === -1) ia = TAG_ORDER.length;
-      if (ib === -1) ib = TAG_ORDER.length;
-      return ia - ib;
-    });
     // 絞り込みで選択中のタグはフッターで先頭に寄せる（applyFilters からも再描画）
     var selectedFeatureTags = (filterState.featureTags || []).slice();
-    var searchable = normalizeKeyword([shop.name, na.display, na.key, shop.area, shop.description, shop.access, shop.address].concat(allTags).join(' '));
 
     var card = document.createElement('article');
     card.className = 'spot-card';
-    card.setAttribute('data-searchable', searchable);
     card.setAttribute('data-tags', allTags.join(','));
-    card.setAttribute('data-region', ''); // set by parent block
-    card.setAttribute('data-area', na.key);
-    card.setAttribute('data-station', extractStation(shop.access));
     card.setAttribute('data-shop', JSON.stringify(shopData));
     card.style.cursor = 'pointer';
 
@@ -363,86 +378,99 @@
     return card;
   }
 
-  /** カード下部のタグ行を描画（選択中タグを先頭に、全件追加した後で 1 行に収まるよう自動フィット） */
+  // カード下部のタグ行。以前は1枚ごとに画面上で測り直していて、絞り込みが遅い原因だった（2026-12-24）。
+  // タグの幅とカードの幅を1回だけ測り、何個入るかは計算で決める。
+  var cardMetrics = null;
+
+  function measureCardMetrics() {
+    if (cardMetrics || !searchResultsContainer) return cardMetrics;
+    var block = document.createElement('div');
+    block.className = 'spot-block';
+    block.style.cssText = 'height:0;margin:0;overflow:hidden;visibility:hidden';
+    block.setAttribute('aria-hidden', 'true');
+    var html = '';
+    TAG_ORDER.forEach(function (t) {
+      html += '<span class="spot-tag">' + t + '</span><span class="spot-tag spot-tag--matched">' + t + '</span>';
+    });
+    block.innerHTML = '<div class="spot-grid"><article class="spot-card" style="content-visibility:visible"><div class="spot-card-footer">' +
+      html + '<span class="spot-tag spot-tag--more">+8</span></div></article></div>';
+    searchResultsContainer.appendChild(block);
+    var footer = block.querySelector('.spot-card-footer');
+    var spans = footer.children;
+    var m = { width: footer.clientWidth, gap: parseFloat(getComputedStyle(footer).columnGap) || 0, tag: {}, matched: {}, more: 0 };
+    TAG_ORDER.forEach(function (t, i) {
+      m.tag[t] = spans[i * 2].getBoundingClientRect().width;
+      m.matched[t] = spans[i * 2 + 1].getBoundingClientRect().width;
+    });
+    m.more = spans[spans.length - 1].getBoundingClientRect().width;
+    searchResultsContainer.removeChild(block);
+    if (m.width > 0) cardMetrics = m;
+    return cardMetrics;
+  }
+
+  /** タグ行を描画する（選択中のタグを先頭に、1行に入らない分は +N にまとめる） */
   function renderCardTagFooter(footerEl, allTags, selectedTags) {
     if (!footerEl) return;
-    footerEl.innerHTML = '';
+    footerEl.textContent = '';
     var selected = selectedTags || [];
-    var ordered = allTags.slice().sort(function (a, b) {
-      var sa = selected.indexOf(a) !== -1 ? 0 : 1;
-      var sb = selected.indexOf(b) !== -1 ? 0 : 1;
-      return sa - sb;
-    });
-    if (ordered.length === 0) return;
-    ordered.forEach(function (tag) {
-      var tagSpan = document.createElement('span');
-      tagSpan.className = 'spot-tag';
-      if (selected.indexOf(tag) !== -1) {
-        tagSpan.classList.add('spot-tag--matched');
+    var ordered = allTags.filter(function (t) { return selected.indexOf(t) !== -1; })
+      .concat(allTags.filter(function (t) { return selected.indexOf(t) === -1; }));
+    var count = ordered.length;
+    var m = measureCardMetrics();
+    if (m) {
+      var widths = ordered.map(function (t) {
+        var w = (selected.indexOf(t) !== -1 ? m.matched : m.tag)[t];
+        return w === undefined ? t.length * 14 + 20 : w;
+      });
+      var used = 0;
+      var fitAll = 0; // +N なしで入る数
+      var fitMore = 0; // +N を付けても入る数
+      for (var i = 0; i < widths.length; i++) {
+        used += widths[i] + (i ? m.gap : 0);
+        if (used <= m.width) fitAll = i + 1;
+        if (used + m.gap + m.more + (widths.length - i > 10 ? 9 : 0) <= m.width) fitMore = i + 1;
       }
-      tagSpan.textContent = tag;
+      count = fitAll === ordered.length ? fitAll : Math.max(1, fitMore);
+    }
+    for (var k = 0; k < count; k++) {
+      var tagSpan = document.createElement('span');
+      tagSpan.className = selected.indexOf(ordered[k]) !== -1 ? 'spot-tag spot-tag--matched' : 'spot-tag';
+      tagSpan.textContent = ordered[k];
       footerEl.appendChild(tagSpan);
-    });
-    // レイアウトが取得できるならすぐフィット。できなければ applyFilters からの再描画時に適用される
-    if (footerEl.offsetWidth > 0) {
-      fitFooterTagsToOneRow(footerEl);
+    }
+    if (count < ordered.length) {
+      var moreSpan = document.createElement('span');
+      moreSpan.className = 'spot-tag spot-tag--more';
+      moreSpan.textContent = '+' + (ordered.length - count);
+      footerEl.appendChild(moreSpan);
     }
   }
 
-  /** 表示中の全カードのタグフッターを再フィット（カード幅変動時に使用） */
+  /** 表示中のカードのタグ行を描き直す（画面の幅や文字の種類が変わったとき） */
   function refitAllVisibleCardFooters() {
     if (!searchResultsContainer) return;
-    var cards = searchResultsContainer.querySelectorAll('.spot-card:not(.spot-card--hidden)');
+    cardMetrics = null;
+    measureCardMetrics();
     var featureTags = filterState.featureTags || [];
-    cards.forEach(function (card) {
+    searchResultsContainer.querySelectorAll('.spot-card').forEach(function (card) {
       var footer = card.querySelector('.spot-card-footer');
-      if (!footer) return;
-      var cardTags = (card.getAttribute('data-tags') || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-      renderCardTagFooter(footer, cardTags, featureTags);
+      if (footer) renderCardTagFooter(footer, (card.getAttribute('data-tags') || '').split(',').filter(Boolean), featureTags);
     });
   }
 
   var refitTimer = null;
-  window.addEventListener('resize', function () {
+  function scheduleRefit() {
     if (refitTimer) clearTimeout(refitTimer);
     refitTimer = setTimeout(refitAllVisibleCardFooters, 150);
-  });
-
-  /** フッター内の .spot-tag を 1 行に収まる分だけ残し、残りは +N バッジに置き換える */
-  function fitFooterTagsToOneRow(footerEl) {
-    if (!footerEl) return;
-    // 既存の +N は一旦除去
-    var existingMore = footerEl.querySelector('.spot-tag--more');
-    if (existingMore) footerEl.removeChild(existingMore);
-    var children = Array.prototype.slice.call(footerEl.children);
-    if (children.length === 0) return;
-    var firstTop = children[0].offsetTop;
-    // 最初に 2 行目に回ったタグの index を探す
-    var overflowIdx = -1;
-    for (var i = 1; i < children.length; i++) {
-      if (children[i].offsetTop > firstTop + 8) { // 選択中のタグは高さがわずかに違うため余裕を持たせる
-        overflowIdx = i;
-        break;
-      }
-    }
-    if (overflowIdx === -1) return; // すべて 1 行に収まっている
-    // overflowIdx 以降を削除
-    for (var j = children.length - 1; j >= overflowIdx; j--) {
-      footerEl.removeChild(children[j]);
-    }
-    var hiddenCount = children.length - overflowIdx;
-    var moreSpan = document.createElement('span');
-    moreSpan.className = 'spot-tag spot-tag--more';
-    moreSpan.textContent = '+' + hiddenCount;
-    footerEl.appendChild(moreSpan);
-    // +N 自体が 2 行目に押し出された場合、直前のタグを 1 つずつ削る
-    while (moreSpan.offsetTop > footerEl.children[0].offsetTop + 8 && footerEl.children.length > 1) {
-      var target = footerEl.children[footerEl.children.length - 2];
-      footerEl.removeChild(target);
-      hiddenCount++;
-      moreSpan.textContent = '+' + hiddenCount;
-    }
   }
+  var lastWindowWidth = window.innerWidth;
+  window.addEventListener('resize', function () {
+    // スマホはスクロールでバーが出入りするたびに高さだけ変わるので、幅が変わったときだけ
+    if (window.innerWidth === lastWindowWidth) return;
+    lastWindowWidth = window.innerWidth;
+    scheduleRefit();
+  });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', scheduleRefit);
 
   function buildFilterConditionsText() {
     var parts = [];
@@ -644,16 +672,9 @@
 
     clearPulse();
     void listEl.offsetWidth;
-
     listEl.classList.add('search-refresh--pulse');
-
-    window.setTimeout(function () {
-      scrollSearchResultsColumnToTop();
-    }, 200);
-
-    window.setTimeout(function () {
-      clearPulse();
-    }, 720);
+    scrollSearchResultsColumnToTop();
+    window.setTimeout(clearPulse, 240);
   }
 
   function getRegionData(regionId) {
@@ -708,7 +729,6 @@
 
       searchResultsContainer.appendChild(block);
       st = regionRenderState[regionId] = { block: block, grid: grid, moreBtn: moreBtn, rendered: 0, full: false };
-      renderedRegions[regionId] = true;
     }
 
     var shops = region.shops;
@@ -728,15 +748,83 @@
     if (!regionRenderState[regionId]) renderRegion(regionId, REGION_PAGE_SIZE);
   }
 
-  /** 指定リージョンの残り全カードを描画する（絞り込み適用前に全件をDOMへ）。 */
-  function renderRegionFull(regionId) {
-    var region = getRegionData(regionId);
-    if (!region) return;
-    renderRegion(regionId, region.shops.length);
+  // ── 絞り込み結果：該当する店だけを、見えるところから順に描く（2026-12-24） ──
+  // 以前は全1,600店超のカードを作ってから隠していた。
+  var FIRST_CARDS = 24;   // すぐ描く枚数
+  var NEXT_CARDS = 40;    // 続きを1回に描く枚数
+  var renderToken = 0;    // 条件が変わったら、前の条件の続きは描かない
+
+  /** items を順に描く。place(item) はカードを入れる場所を返す */
+  function renderCardsInSteps(items, build, place) {
+    var token = ++renderToken;
+    var pos = 0;
+    function step(count) {
+      if (token !== renderToken) return;
+      var end = Math.min(pos + count, items.length);
+      var frag = document.createDocumentFragment();
+      var target = null;
+      for (; pos < end; pos++) {
+        var next = place(items[pos]);
+        if (target && next !== target) { target.appendChild(frag); }
+        target = next;
+        frag.appendChild(build(items[pos]));
+      }
+      if (target) target.appendChild(frag);
+      if (pos < items.length) window.setTimeout(function () { step(NEXT_CARDS); }, 16);
+    }
+    step(FIRST_CARDS);
   }
 
-  function renderAllRegions() {
-    regionsData.forEach(function (r) { renderRegionFull(r.id); });
+  function clearFilteredBlocks() {
+    renderToken++;
+    searchResultsContainer.querySelectorAll('.spot-block--filtered').forEach(function (b) { b.remove(); });
+  }
+
+  /** 条件に合う店を集めて描く。件数を返す */
+  function renderFilteredResults(regionId, subArea, keyword, featureTags, station) {
+    var items = [];
+    regionsData.forEach(function (region) {
+      if (regionId && region.id !== regionId) return;
+      region.shops.forEach(function (shop) {
+        var m = shopMeta(shop, region.id);
+        if (!matchesSubArea(m.area.key, subArea)) return;
+        if (station && m.station !== station) return;
+        if (!featureTags.every(function (t) { return m.tags.indexOf(t) !== -1; })) return;
+        if (keyword && !matchesKeyword(m.searchable, keyword)) return;
+        items.push({ shop: shop, region: region });
+      });
+    });
+    if (!items.length) {
+      if (regionsData.length) {
+        var none = document.createElement('div');
+        none.className = 'spot-block spot-block--filtered';
+        var p = document.createElement('p');
+        p.className = 'search-nearby-empty';
+        p.textContent = '条件に合うお店が見つかりませんでした。条件を減らすか、別の言葉で検索してみてください。';
+        none.appendChild(p);
+        searchResultsContainer.appendChild(none);
+      }
+      return 0;
+    }
+    var grids = {};
+    renderCardsInSteps(items, function (it) {
+      return buildShopCard(it.shop, it.region.id);
+    }, function (it) {
+      if (grids[it.region.id]) return grids[it.region.id];
+      var block = document.createElement('div');
+      block.className = 'spot-block spot-block--filtered';
+      block.setAttribute('data-region', it.region.id);
+      var title = document.createElement('h3');
+      title.className = 'spot-block-title';
+      title.textContent = it.region.name;
+      block.appendChild(title);
+      var grid = document.createElement('div');
+      grid.className = 'spot-grid';
+      block.appendChild(grid);
+      searchResultsContainer.appendChild(block);
+      return (grids[it.region.id] = grid);
+    });
+    return items.length;
   }
 
   // ── 初期表示：おすすめ順（全国スコア降順）の上位を表示 ──
@@ -752,6 +840,14 @@
   function renderTopPicks() {
     ensureTopPicksList();
     var block = document.getElementById('search-top-picks');
+    if (block && block.classList.contains('is-static')) {
+      // 最初の20件は gen_top_shops.py が search.html に埋め込んでいる。続きのボタンだけ足す
+      block.classList.remove('is-static');
+      topPicksRendered = block.querySelectorAll('.spot-card').length;
+      block.appendChild(createTopPicksMoreBtn());
+      renderTopPicksChunk(0);
+      refitAllVisibleCardFooters();
+    }
     if (!block) {
       block = document.createElement('div');
       block.className = 'spot-block';
@@ -769,20 +865,22 @@
       grid.className = 'spot-grid';
       grid.id = 'search-top-picks-grid';
       block.appendChild(grid);
-      var moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'search-more-btn';
-      moreBtn.id = 'search-top-picks-more';
-      moreBtn.addEventListener('click', function () {
-        renderTopPicksChunk(TOP_PICKS_STEP);
-      });
-      block.appendChild(moreBtn);
+      block.appendChild(createTopPicksMoreBtn());
       searchResultsContainer.appendChild(block);
       topPicksRendered = 0;
       renderTopPicksChunk(TOP_PICKS_INITIAL);
     }
     block.classList.remove('spot-block--hidden');
     block.style.display = '';
+  }
+
+  function createTopPicksMoreBtn() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'search-more-btn';
+    btn.id = 'search-top-picks-more';
+    btn.addEventListener('click', function () { renderTopPicksChunk(TOP_PICKS_STEP); });
+    return btn;
   }
 
   function renderTopPicksChunk(count) {
@@ -795,7 +893,6 @@
     }
     grid.appendChild(frag);
     topPicksRendered = end;
-    refitAllVisibleCardFooters();
     var moreBtn = document.getElementById('search-top-picks-more');
     if (moreBtn) {
       var remaining = topPicksList.length - topPicksRendered;
@@ -817,6 +914,12 @@
   function applyFilters(options) {
     options = options || {};
     if (!searchResultsContainer) return;
+    if (!regionsData.length) {
+      // 全店データがまだ届いていない。条件は覚えておき、届いたら自動で反映する（「0件」と出さない）
+      if (searchResultCountValue) searchResultCountValue.textContent = '読み込み中…';
+      if (searchResultConditions) searchResultConditions.textContent = buildFilterConditionsText();
+      return;
+    }
     if (filterState.nearbyMode) {
       applyNearbyFilters();
       return;
@@ -827,6 +930,7 @@
     var featureTags = filterState.featureTags || [];
     var visibleCount = 0;
 
+    clearFilteredBlocks();
     var hasActiveFilter = regionId || keyword || featureTags.length || filterState.station;
     if (!hasActiveFilter && totalShopCount > 0) {
       searchResultsContainer.querySelectorAll('.spot-block').forEach(function (block) {
@@ -842,64 +946,18 @@
 
     hideTopPicks();
     if (searchLoading) searchLoading.classList.add('is-hidden');
-    // エリア内の絞り込み（サブエリア・キーワード・設備・駅）があるときは
-    // 全件を DOM に展開してから判定する。単なるエリア選択のみなら chunk 描画。
-    var regionSubFilter = !!(subArea || keyword || featureTags.length || filterState.station);
-    if (regionId) {
-      if (regionSubFilter) {
-        renderRegionFull(regionId);
-      } else {
-        ensureRegionRendered(regionId);
-      }
-    } else if (keyword || featureTags.length || filterState.station) {
-      renderAllRegions();
-    }
-
-    // chunk 描画中（エリア選択のみ・絞り込みなし）は件数をエリア総数で表示する
-    var chunkedRegionOnly = regionId && !regionSubFilter;
-
+    // エリアを選んだだけなら50件ずつ、ほかの条件があれば該当店だけを描く
+    var regionOnly = regionId && !(subArea || keyword || featureTags.length || filterState.station);
+    if (regionOnly) ensureRegionRendered(regionId);
     searchResultsContainer.querySelectorAll('.spot-block').forEach(function (block) {
       if (block.id === 'search-top-picks') return;
-      var blockRegion = block.getAttribute('data-region');
-      var blockVisible = !regionId || blockRegion === regionId;
-      if (!blockVisible) {
-        block.classList.add('spot-block--hidden');
-        return;
-      }
-      block.classList.remove('spot-block--hidden');
-      block.querySelectorAll('.spot-card').forEach(function (card) {
-        var cardArea = card.getAttribute('data-area') || '';
-        var searchable = (card.getAttribute('data-searchable') || '');
-        var cardTags = (card.getAttribute('data-tags') || '').split(',').map(function (t) { return t.trim(); });
-        var matchSubArea = !subArea || cardArea === subArea;
-        if (!matchSubArea && subArea && filterState.regionId === 'tokyo' && TOKYO_23KU[subArea]) {
-          matchSubArea = cardArea === '東京都' + subArea;
-        }
-        if (!matchSubArea && subArea && filterState.regionId === 'other') {
-          matchSubArea = cardArea.indexOf(subArea) === 0;
-        }
-        var matchKeyword = !keyword || matchesKeyword(searchable, keyword);
-        var matchFeatures = featureTags.length === 0 || featureTags.every(function (t) { return cardTags.indexOf(t) !== -1; });
-        var matchStation = !filterState.station || card.getAttribute('data-station') === filterState.station;
-        var show = matchSubArea && matchKeyword && matchFeatures && matchStation;
-        card.classList.toggle('spot-card--hidden', !show);
-        if (show) {
-          visibleCount++;
-          // 選択中タグが先頭に来るようフッターを再描画（タグ選択時のみ）
-          if (featureTags.length > 0) {
-            var footerEl = card.querySelector('.spot-card-footer');
-            if (footerEl) {
-              renderCardTagFooter(footerEl, cardTags.filter(Boolean), featureTags);
-            }
-          }
-        }
-      });
+      block.classList.toggle('spot-block--hidden', !(regionOnly && block.getAttribute('data-region') === regionId));
     });
-
-    // chunk 描画中はエリア総数を表示（実際の DOM は一部のみ）
-    if (chunkedRegionOnly) {
+    if (regionOnly) {
       var rd = getRegionData(regionId);
       if (rd) visibleCount = rd.shops.length;
+    } else {
+      visibleCount = renderFilteredResults(regionId, subArea, keyword, featureTags, filterState.station);
     }
 
     updateSearchResultToolbar(visibleCount);
@@ -1336,25 +1394,11 @@
   /* ── 最寄駅フィルター ── */
   function buildStationCounts(regionId) {
     var counts = {};
-    if (!searchResultsContainer) return counts;
-    var subArea = filterState.subArea || null;
-    searchResultsContainer.querySelectorAll('.spot-block').forEach(function (block) {
-      if (regionId && block.getAttribute('data-region') !== regionId) return;
-      block.querySelectorAll('.spot-card').forEach(function (card) {
-        if (subArea) {
-          var cardArea = card.getAttribute('data-area') || '';
-          var match = cardArea === subArea;
-          if (!match && filterState.regionId === 'tokyo' && TOKYO_23KU[subArea]) {
-            match = cardArea === '東京都' + subArea;
-          }
-          if (!match && filterState.regionId === 'other') {
-            match = cardArea.indexOf(subArea) === 0;
-          }
-          if (!match) return;
-        }
-        var st = card.getAttribute('data-station') || '';
-        if (!st) return;
-        counts[st] = (counts[st] || 0) + 1;
+    regionsData.forEach(function (region) {
+      if (regionId && region.id !== regionId) return;
+      region.shops.forEach(function (shop) {
+        var m = shopMeta(shop, region.id);
+        if (m.station && matchesSubArea(m.area.key, filterState.subArea)) counts[m.station] = (counts[m.station] || 0) + 1;
       });
     });
     return counts;
@@ -1364,8 +1408,9 @@
     var container = document.getElementById('search-station-buttons');
     if (!container) return;
     container.innerHTML = '';
-    var counts = buildStationCounts(filterState.regionId);
     var q = (query || '').replace(/\s+/g, '');
+    // 地域も駅名も指定がないときは、全国の駅を並べても選べないので出さない
+    var counts = filterState.regionId || q ? buildStationCounts(filterState.regionId) : {};
     var entries = Object.keys(counts)
       .filter(function (st) { return !q || st.indexOf(q) !== -1; })
       .sort(function (a, b) { return counts[b] - counts[a]; });
@@ -1483,6 +1528,11 @@
   }
 
   if (searchFilterClear) searchFilterClear.addEventListener('click', clearFilters);
+
+  // 最初から埋め込んである20件のタグ行を、画面の幅に合わせる
+  if (document.querySelector('#search-top-picks.is-static')) refitAllVisibleCardFooters();
+  // 条件つきで開いたときは、データが届くまで全国の件数を出さない
+  if (searchResultCountValue && document.documentElement.classList.contains('has-query')) searchResultCountValue.textContent = '読み込み中…';
 
   var shopModal = document.getElementById('shop-modal');
   var shopModalClose = document.querySelector('.shop-modal-close');
@@ -1832,6 +1882,7 @@
       nearbyResultsBlock.className = 'spot-block';
       searchResultsContainer.appendChild(nearbyResultsBlock);
     }
+    clearFilteredBlocks();
     nearbyResultsBlock.innerHTML = '';
     nearbyResultsBlock.style.display = '';
 
@@ -1849,10 +1900,8 @@
 
     var grid = document.createElement('div');
     grid.className = 'spot-grid';
-    entries.forEach(function (entry) {
-      grid.appendChild(buildNearbyCard(entry));
-    });
     nearbyResultsBlock.appendChild(grid);
+    renderCardsInSteps(entries, buildNearbyCard, function () { return grid; });
 
     if (capped) {
       var note = document.createElement('p');
@@ -1866,6 +1915,7 @@
 
   function applyNearbyFilters() {
     if (!filterState.nearbyMode || filterState.userLat == null) return;
+    if (!allShops.length) return; // データが届いたら applyFilters から呼ばれる
     if (searchLoading) searchLoading.classList.add('is-hidden');
     var keyword = (filterState.keyword || '').trim().toLowerCase();
     var featureTags = filterState.featureTags || [];
@@ -1873,10 +1923,9 @@
     var filtered = allShops.filter(function (entry) {
       var shop = entry.shop;
       if (shop._lat == null || shop._lng == null) return false;
-      var tags = (shop.tags || []).concat(shop.features || []);
-      var searchable = normalizeKeyword([shop.name, shop.area, shop.description, shop.access, shop.address].concat(tags).join(' '));
-      var matchKeyword = !keyword || matchesKeyword(searchable, keyword);
-      var matchFeatures = featureTags.length === 0 || featureTags.every(function (t) { return tags.indexOf(t) !== -1; });
+      var m = shopMeta(shop, entry.regionId);
+      var matchKeyword = !keyword || matchesKeyword(m.searchable, keyword);
+      var matchFeatures = featureTags.every(function (t) { return m.tags.indexOf(t) !== -1; });
       return matchKeyword && matchFeatures;
     });
 

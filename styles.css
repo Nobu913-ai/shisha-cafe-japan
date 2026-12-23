@@ -1917,27 +1917,12 @@ a:hover {
 
 /* 絞り込み更新時：店舗リストのみ 消す → 再表示（件数バーはそのまま） */
 #search-results-container.search-refresh--pulse {
-  animation: search-refresh-pulse 0.68s cubic-bezier(0.4, 0, 0.2, 1) both;
-  pointer-events: none;
+  animation: search-refresh-pulse 0.2s ease-out both;
 }
 
 @keyframes search-refresh-pulse {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  22% {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  48% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: .45; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4982,3 +4967,8 @@ a.shop-modal-inline-link,.shop-modal-inline-link{color:var(--accent);border-bott
 .shop-modal-inner.has-cta{padding-bottom:0}.shop-modal-cta{position:sticky;bottom:0;z-index:2;margin:14px -24px 0;padding:12px 24px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg-card);border-top:1px solid var(--border)}
 .shop-modal-cta a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:10px;background:var(--accent);color:#160e04;font-size:1rem;font-weight:600;text-decoration:none}.shop-modal-cta a::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}.shop-modal-cta a:hover{background:#f7a93f}
 @media(max-width:600px){.shop-modal-cta{margin:12px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}}
+/* ---- 検索: 埋め込み済みの注目店（データの読み込み前） ---- */
+.has-query #search-top-picks.is-static{display:none}#search-top-picks.is-static .spot-card-footer{flex-wrap:nowrap;overflow:hidden}#search-top-picks.is-static .spot-tag{flex:none}
+/* ---- エリアLP: 街の中心に近い店と周辺の店の見出し ---- */
+.area-group-title{display:flex;align-items:baseline;gap:12px;margin:44px 0 0;font-size:1.35rem;font-weight:600;line-height:1.5;color:var(--text)}.area-group-title span{flex:none;font-size:.95rem;color:var(--accent)}
+.area-group-note{margin:4px 0 18px;font-size:.88rem;line-height:1.75;color:var(--text-muted)}
