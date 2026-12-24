@@ -104,7 +104,7 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 - **新規店の発見は `REGION_SEARCHES` の areas（区・市・町名）単位**（2026-12-03〜）。1地域1クエリ（最大60件）では店舗の多い地域で取りこぼしていた（総点検で254店漏れ）。dry-run に「⚠ 60件の上限に達したクエリ」が出たら、その地域をさらに細かく分けて areas に足す。シーシャ店でないIDは `data/discovery_rejected.json` に記録し180日は再取得しない。**掲載しないと決めた店は `shops_overrides.json` の `excluded`（CIDキー）に入れる**と再追加されない
 - **シーシャの提供を確認できた店だけを掲載する**（2026-12-24 ノブさん決定）。店名・口コミ・公式サイト・SNSのプロフィールのどれかで確認する。紹介文（AI作成）は根拠にしない。新規追加時も確認できない店は載せず、`excluded` と `data/discovery_rejected.json` に入れる
 - **紹介文・AIタグ（5種）は Anthropic API を使わず Claude が手動作成** — `generate_descriptions_ai.py` / `enrich_tags_ai.py` は実行しない（API課金回避）。口コミ・`data/description_contexts.json` を読んで執筆・判定し shops.json に直接記入
-- **`gen_shop_pages.py` の対象は「口コミ500件以上＋データ充足」+ 需要実証済みの18店** — 閾値を割った店のページは**消さない**（一度公開したURLを消すと404になり順位も失うため）。削除するのは shops.json から消えた店だけ
+- **`gen_shop_pages.py` の対象は「口コミ500件以上＋データ充足」+ 需要実証済みの18店 + 個別指定（`REQUESTED_CIDS`・ノブさんの指定）** — 閾値を割った店のページは**消さない**（一度公開したURLを消すと404になり順位も失うため）。削除するのは shops.json から消えた店だけ
 - **店舗ページへの内部リンク（2026-11-08〜）** — エリアLPのカード・ランキング（トップ／ranking）に「店舗ページを見る →」、店舗ページに「近くのシーシャカフェ・バー」（直線距離の近い5店）、モーダルに「この店舗のページを見る」。判定は `shop/` の実在ページ（ジェネレータ）と `shop-pages.json`（JS）。**URL検査で店舗ページが一度もクロールされていなかった**ための施策。カードのクリックはモーダルのまま、リンクだけページ遷移する（`area-page.js` / `script.js` で `a` 要素のクリックをモーダルに渡さない）
 - **新規店はルールタグを取りこぼす** — `add_new_shops` は `infer_*` を呼ばない。新規追加後は `infer_hours_tags.py`（深夜営業等）・`infer_features_from_text.py`（クレカ可等）を必ず実行してから出力再生成する
 - **紹介文に営業時間・階数・金額を書かない**（2026-12-24〜）。口コミが根拠でも店舗データと食い違いやすく、更新でも直らない。営業時間の表記は「13:00〜翌5:00」で統一（`script.js`・`search.js` の `clockRanges`、`gen_shop_pages.py` の `clock_ranges`）
