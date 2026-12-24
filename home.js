@@ -1,4 +1,4 @@
-/* トップページ専用（2026-12-23「街から、席まで」）。画面の切り替え・景色の重ね替え・煙・営業状況の表示。
+/* トップページ専用（2026-12-23「街から、席まで」）。画面の切り替え・景色の重ね替え・煙・曜日ごとの営業時間の表示。
    景色の絵は data/mock/render_scene.html で描いた静止画（images/home/）。変更したら index.html の ?v= を更新する。 */
 (function(){
 var $=function(i){return document.getElementById(i)},m=$('m'),secs=[].slice.call(m.querySelectorAll('.sc')),ins=secs.map(function(s){return s.querySelector('.in')}),btn=[].slice.call($('bar').querySelectorAll('button')),N=secs.length-1,V=3, // N=最後の画面、V=最後の景色（5枚目は席の景色を暗くして使う）
@@ -6,25 +6,26 @@ var $=function(i){return document.getElementById(i)},m=$('m'),secs=[].slice.call
 still=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=-1,pos=0,sc=['city','bay','shopf','seat'].map($),ZM=[2.4,3.4,2.4,0];
 $('menu').onclick=function(){this.setAttribute('aria-expanded',$('nav').classList.toggle('is-open'))};
 var D='日月火水木金土';
+// 「水曜 13:00〜翌5:00」。search.js の todayHoursText と同じ規則（月次データで臨時休業等を反映できないため「営業中」「本日」とは書かない）
 function hours(note,now){ // now: 日本時間の{d,m}
   if(!note)return'';
   function day(i){var m=note.match(new RegExp(D[i]+'曜日: ([^、]+)'));return m?m[1]:''}
-  function spans(t){return t.split(/,\s*/).map(function(x){var m=x.match(/(\d+)時(\d+)分[～〜](\d+)時(\d+)分/);if(!m)return null;var a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];return[a,b<=a?b+1440:b]}).filter(Boolean)}
-  function f(x){x%=1440;return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
-  var today=day(now.d),y=spans(day((now.d+6)%7)),t=spans(today),i;
-  if(/24 ?時間/.test(today))return'<span class="open">24時間営業</span>';
-  for(i=0;i<y.length;i++)if(now.m<y[i][1]-1440)return'<span class="open">営業中・'+f(y[i][1])+'まで</span>';
-  for(i=0;i<t.length;i++){if(now.m>=t[i][0]&&now.m<t[i][1])return'<span class="open">営業中・'+f(t[i][1])+'まで</span>';if(now.m<t[i][0])return'本日 '+f(t[i][0])+'から'}
-  if(/定休日/.test(today))return'本日 定休日';
-  return t.length?'本日の営業は終了':'';
+  function spans(t){return t.split(/,\s*/).map(function(x){var m=x.match(/(\d+)時(\d+)分\s*[～〜]\s*(\d+)時(\d+)分/);if(!m)return null;var a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];return[a,b<=a?b+1440:b]}).filter(Boolean)}
+  function f(x){var o=x>1440;x=o?x-1440:x;return(o?'翌':'')+Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+  // 深夜0時を過ぎても前日の営業が続いている店は、前日の曜日で出す
+  var d=now.d,y=(d+6)%7;if(spans(day(y)).some(function(r){return r[1]>now.m+1440}))d=y;
+  var t=day(d),l=D[d]+'曜 ',r=spans(t);
+  if(/定休/.test(t))return l+'定休日';
+  if(/24\s*時間営業/.test(t))return l+'24時間営業';
+  return r.length?l+r.map(function(x){return f(x[0])+'〜'+f(x[1])}).join('、'):'';
 }
 var j=new Date(Date.now()+9*36e5),now={d:j.getUTCDay(),m:j.getUTCHours()*60+j.getUTCMinutes()};
 
-// ランキングのカードは gen_top_shops.py が書き出したHTML。営業状況だけ、見ている時刻に合わせて足す。
+// ランキングのカードは gen_top_shops.py が書き出したHTML。営業時間だけ、見ている日の曜日に合わせて足す。
 // タブの切り替えは script.js（.rank-tab）が受け持つ。
 [].forEach.call(document.querySelectorAll('.rank-card'),function(card){
   var shop;try{shop=JSON.parse(card.getAttribute('data-shop'))}catch(e){return}
-  var h=hours(shop.hoursNote,now),el=card.querySelector('.hours');if(el&&h)el.innerHTML=h;
+  var h=hours(shop.hoursNote,now),el=card.querySelector('.hours');if(el&&h)el.textContent=h;
   // 押したら店舗ページへ移らず、いままでどおり店舗詳細を開く（新しいタブで開く操作はそのまま通す）
   card.addEventListener('click',function(e){
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||typeof window.openShopModal!=='function')return;

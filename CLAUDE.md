@@ -25,6 +25,7 @@ index.html          — トップページ（縦スワイプの4画面＋説明�
 home.css / home.js  — トップページ専用。変更したら index.html の `?v=` を更新
 images/band/        — 各ページ上部の景色の帯（city=検索 / bay=エリア・ランキング / shop=店舗 / seat=相談・その他）
 images/home/        — トップの景色の絵（p=横長 / m=縦長。guide.html も seat・shop を使用）
+                      ※ images/home・band の絵を差し替えたら、参照側（index.html のpreloadと本体・guide.html・styles.css）の画像 `?v=` も更新する。styles.css を直したら全ページの `styles.css?v=` も上げる
 guide.html          — シーシャガイド（全11章）
 guide.css / guide.js — ガイド専用。変更したら guide.html の `?v=` を更新
 search.html         — 店舗検索ページ
@@ -59,7 +60,7 @@ scripts/            — 運用スクリプト（gitignored）
 - カードの並び（店名→駅→紹介→設備）は CSS の `order` で変えている。HTMLの順番は元のまま
 - **エリアLPの並び**（2026-12-24〜）: 区全体を載せる7ページ（渋谷・新宿・池袋・六本木・梅田・心斎橋・天神）は、中心の駅から1.2km以内を先に、残りを「◯◯区のほかのエリア」に分ける（`gen_area_pages.py` の `CENTERS` / `NEAR_KM`）。離れた店の店舗ページのパンくずは区名（`place_name()`）
 - **検索ページの速度**（2026-12-24〜）: 注目店の最初の20件は `gen_top_shops.py` が `search.html` に埋め込む（`SEARCH_PICKS` マーカー。カードの形は `search.js` の `buildShopCard` とそろえる）。絞り込みは `shops.json` のデータで判定し、**該当店のカードだけを順に描く**。全件をDOMに作ってから隠す作りに戻さない（低性能スマホの再現で2.4秒かかっていた）
-- **検索カードの営業時間・料金**（2026-12-24〜）: 「水曜 11:00〜翌7:00　目安 2,000〜3,000円」の1行（`search.js` の `buildCardInfo`）。**「今日」「営業中」とは書かない**（月次データで臨時休業等を反映できないため曜日で出す・ノブさん指定）。深夜は前日からの営業が続いていれば前日の曜日を出す。料金の短縮規則は `gen_top_shops.py` の `_card_price` と `search.js` の `cardPriceText` をそろえる
+- **検索カードの営業時間・料金**（2026-12-24〜）: 「水曜 11:00〜翌7:00　目安 2,000〜3,000円」の1行（`search.js` の `buildCardInfo`）。**「今日」「営業中」とは書かない**（月次データで臨時休業等を反映できないため曜日で出す・ノブさん指定）。深夜は前日からの営業が続いていれば前日の曜日を出す。トップのランキング（`home.js` の `hours`）も同じ規則にそろえる（2026-12-24〜）。料金の短縮規則は `gen_top_shops.py` の `_card_price` と `search.js` の `cardPriceText` をそろえる
 - 店舗モーダルの下端に「この店舗のページを見る」ボタンを固定表示（`/shop/` のある店だけ・`script.js` と `search.js` の `appendShopPageLink` は同じ内容にする）。モーダルの高さは `vh` でなく `dvh` と `100%` で決める（iPhone Safari のバーで見切れるため）
 - 計測: `shop_page_click`（モーダル→店舗ページ）を新設し、店舗ページでも `shop_official_click` / `shop_phone_click` を送る（2026-12-23〜）
 - フレーバー相談の結果は、会話を消して「ルナの提案」1〜3の一覧に切り替え、タップで `.mix-dialog`（ポップアップ）を開く。**解説が見切れないよう、iPhone Safari の表示高さ（390×664）で全レシピが収まる大きさ**にしてある

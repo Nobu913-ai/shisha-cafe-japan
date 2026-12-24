@@ -25,7 +25,7 @@ main::-webkit-scrollbar{display:none}
 .sc .in.w{max-width:none}
 h1{font:600 clamp(2.05rem,5.2vw,4rem)/1.42 var(--sans);margin:0 0 12px;letter-spacing:.02em}
 h2{font:600 clamp(1.6rem,3.2vw,2.5rem)/1.35 var(--sans);margin:0 0 8px}
-.lead{margin:0 0 24px;color:#dcdcd9;text-wrap:balance;word-break:auto-phrase}
+.lead{margin:0 0 24px;color:#dcdcd9;text-wrap:balance;word-break:auto-phrase}.lead span{display:inline-block}
 .desc{margin:0 0 12px;color:var(--sub);font-size:.92rem;max-width:42em}
 .box{display:flex;background:rgba(18,15,13,.82);border:1px solid #6a5846;border-radius:10px;padding:5px}
 .box:focus-within{border-color:var(--amber)}
@@ -47,7 +47,7 @@ h2{font:600 clamp(1.6rem,3.2vw,2.5rem)/1.35 var(--sans);margin:0 0 8px}
 .shop:hover h3{color:var(--amber)}
 .facts{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:4px;font-size:.88rem}
 .facts .m{color:var(--sub)}
-.star,.open{color:#eb9a30}
+.star{color:#eb9a30}
 .shop p{margin:6px 0 0;color:var(--sub);font-size:.88rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .mix{margin:14px 0 0}
