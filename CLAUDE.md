@@ -28,6 +28,7 @@ images/home/        — トップの景色の絵（p=横長 / m=縦長。guide.h
 guide.html          — シーシャガイド（全11章）
 guide.css / guide.js — ガイド専用。変更したら guide.html の `?v=` を更新
 search.html         — 店舗検索ページ
+about.html          — 運営者情報（名義は「SHISHA CAFE JAPAN 運営事務局」。全ページのフッターからリンク）
 area/               — エリア別LP 18ページ（gen_area_pages.py が生成）
 feature/            — 機能・条件別LP（gen_feature_pages.py が生成。現在 non-nicotine の1枚）
 shop/               — 店舗個別ページ（gen_shop_pages.py が生成。URLは `/shop/<CID>`）
@@ -134,6 +135,8 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 - クローラーがランキング内容をインデックス可能（SEO改善）
 - 「読み込み中…」なしで即時表示
 - `script.js` にはタブ切り替えとモーダル表示のイベントハンドラのみ残し、HTMLの二重管理を回避
+
+「ランキングの決め方」（`ranking.html` の `#how`・手書き）は `shop_score()` と `diversity_top_n()` の説明。計算を変えたらここと `about.html` も直す。
 
 **pre-commit hook** により、`shops.json` をコミットすると `gen_top_shops.py` が自動実行される。
 

@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20261224b">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
 <!-- RANKING_JSONLD_START -->
 <script type="application/ld+json">
 {
@@ -999,7 +999,7 @@
     <section class="section ranking-hero">
       <div class="container">
         <h1 class="section-title">エリア別ランキング TOP10</h1>
-        <p class="section-desc">Googleマップの評価と口コミ件数をもとにスコアを算出し、東京・大阪・名古屋・福岡のエリアごとにTOP10を掲載しています。</p>
+        <p class="section-desc">Googleマップの評価と口コミ件数をもとにスコアを算出し、東京・大阪・名古屋・福岡のエリアごとにTOP10を掲載しています。<a class="rank-how-link" href="#how">ランキングの決め方</a></p>
         <div id="ranking-container">
 <!-- RANKING_PRERENDER_START -->
 <div class="rank-tabs" role="tablist">
@@ -1061,10 +1061,16 @@
       </div>
     </section>
 
-    <section class="section notice">
+    <section class="section notice" id="how">
       <div class="container">
         <div class="notice-box">
-          <p>ランキングはGoogleマップの評価（★）と口コミ件数をもとに独自スコアで算出しています。掲載情報は定期的に更新していますが、最新の営業情報は各店舗の公式サイトでご確認ください。</p>
+          <h2 class="rank-how-title">ランキングの決め方</h2>
+          <ul class="rank-how-list">
+            <li><strong>評価と口コミ件数で計算</strong>Googleマップの評価が高く、口コミが多いお店ほど上位になります。件数が増えるほど、点数の伸びはゆるやかになります。</li>
+            <li><strong>同じ系列の店が並びすぎないように調整</strong>同じエリアに系列店が複数あるときは、2店目から点数を下げています。そのため、口コミの多いお店が下の順位になることがあります。</li>
+          </ul>
+          <p>計算の考え方は、<a href="https://note.com/shisha_cafe_jp/n/n3d02b062eda2" rel="noopener noreferrer" target="_blank">noteの記事</a>でくわしく紹介しています（2026年4月時点の内容です。記事の順位は系列の調整をしていないため、このページとは異なります）。</p>
+          <p>営業時間などは変わることがあります。来店前にお店の公式サイトなどでご確認ください。サイトの運営については<a href="/about">運営者情報</a>をご覧ください。</p>
         </div>
       </div>
     </section>
@@ -1093,7 +1099,7 @@
   <footer class="footer">
     <div class="container">
       <p class="footer-logo">SHISHA CAFE JAPAN</p>
-      <p class="footer-nav"><a href="/">トップ</a>｜<a href="/search">店舗検索</a>｜<a href="/guide">シーシャガイド</a>｜<a href="/sommelier">フレーバー相談</a>｜<a href="/terms">利用規約</a>｜<a href="/privacy">プライバシーポリシー</a></p>
+      <p class="footer-nav"><a href="/">トップ</a>｜<a href="/search">店舗検索</a>｜<a href="/guide">シーシャガイド</a>｜<a href="/sommelier">フレーバー相談</a>｜<a href="/about">運営者情報</a>｜<a href="/terms">利用規約</a>｜<a href="/privacy">プライバシーポリシー</a></p>
       <p class="footer-copy">掲載情報は参考です。詳細は各店舗へお問い合わせください。</p>
     </div>
   </footer>

@@ -4974,3 +4974,12 @@ a.shop-modal-inline-link,.shop-modal-inline-link{color:var(--accent);border-bott
 .area-group-note{margin:4px 0 18px;font-size:.88rem;line-height:1.75;color:var(--text-muted)}
 /* ---- 検索カード: 今日の営業時間と料金の目安 ---- */
 .spot-info{order:3;display:flex;flex-wrap:wrap;gap:0 14px;min-height:1.6em;margin:-6px 0 12px;padding-left:20px;font-size:.85rem;line-height:1.6;color:var(--text)}.spot-info-price{color:var(--text-muted)}
+
+/* ランキングの決め方（ranking.html） */
+#how{scroll-margin-top:84px}
+.rank-how-title{margin:0 0 16px;font-size:1.15rem;font-weight:600;line-height:1.5;color:#fff}
+.rank-how-list{margin:0 0 18px;padding:0;list-style:none}
+.rank-how-list li{margin:0 0 14px;font-size:.92rem;line-height:1.8;color:var(--body)}
+.rank-how-list strong{display:block;font-weight:600;color:#fff}
+.rank-how-link{display:inline-block;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#how .notice-box p a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
