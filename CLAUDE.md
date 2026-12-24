@@ -26,6 +26,7 @@ home.css / home.js  — トップページ専用。変更したら index.html �
 images/band/        — 各ページ上部の景色の帯（city=検索 / bay=エリア・ランキング / shop=店舗 / seat=相談・その他）
 images/home/        — トップの景色の絵（p=横長 / m=縦長。guide.html も seat・shop を使用）
                       ※ images/home・band の絵を差し替えたら、参照側（index.html のpreloadと本体・guide.html・styles.css）の画像 `?v=` も更新する。styles.css を直したら全ページの `styles.css?v=` も上げる
+images/ogp/         — SNS共有用の画像7種（home / search / area / shop / ranking / guide / sommelier）。`scripts/gen_ogp.py` が images/home の景色から作る。絵を変えたら og:image / twitter:image に `?v=` を付けて更新（SNSはURL単位で覚えるため）。旧 `images/ogp*.png` は過去の投稿用に残す
 guide.html          — シーシャガイド（全11章）
 guide.css / guide.js — ガイド専用。変更したら guide.html の `?v=` を更新
 search.html         — 店舗検索ページ
