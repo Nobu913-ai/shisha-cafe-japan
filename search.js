@@ -75,9 +75,16 @@
   }
 
   /** 営業時間を曜日ごとに改行して表示（「、」「 / 」区切りや既存の改行に対応） */
+  /** 「13時00分～5時00分」→「13:00〜翌5:00」。検索カード・店舗ページ（gen_shop_pages.py の clock_ranges）と同じ表記 */
+  function clockRanges(text) {
+    return text.replace(/(\d{1,2})時(\d{2})分\s*[～〜]\s*(\d{1,2})時(\d{2})分/g, function (_, h1, m1, h2, m2) {
+      return h1 + ':' + m1 + '〜' + (+h2 * 60 + +m2 <= +h1 * 60 + +m1 ? '翌' : '') + h2 + ':' + m2;
+    });
+  }
+
   function formatHoursMultiline(text) {
     if (!text || typeof text !== 'string') return '';
-    var t = text.trim();
+    var t = clockRanges(text.trim());
     if (!t) return '';
     if (/\n/.test(t)) return t;
     if (t.indexOf('、') !== -1) {
@@ -997,6 +1004,7 @@
       applyNearbyFilters();
       return;
     }
+    refreshStationCounts();
     var regionId = filterState.regionId;
     var subArea = filterState.subArea || null;
     var keyword = (filterState.keyword || '').trim().toLowerCase();
@@ -1465,16 +1473,34 @@
   }
 
   /* ── 最寄駅フィルター ── */
+  // 件数は、いま選んでいる設備・キーワードも反映した「押したら出てくる店の数」にする
   function buildStationCounts(regionId) {
     var counts = {};
+    var tags = filterState.featureTags || [];
+    var keyword = (filterState.keyword || '').trim().toLowerCase();
     regionsData.forEach(function (region) {
       if (regionId && region.id !== regionId) return;
       region.shops.forEach(function (shop) {
         var m = shopMeta(shop, region.id);
-        if (m.station && matchesSubArea(m.area.key, filterState.subArea)) counts[m.station] = (counts[m.station] || 0) + 1;
+        if (!m.station || !matchesSubArea(m.area.key, filterState.subArea)) return;
+        if (!tags.every(function (t) { return m.tags.indexOf(t) !== -1; })) return;
+        if (keyword && !matchesKeyword(m.searchable, keyword)) return;
+        counts[m.station] = (counts[m.station] || 0) + 1;
       });
     });
     return counts;
+  }
+
+  var stationCountKey = '';
+  function stationKey() {
+    return (filterState.featureTags || []).join() + '|' + (filterState.keyword || '').trim();
+  }
+
+  /** 設備・キーワードが変わったときだけ、駅の件数を出し直す */
+  function refreshStationCounts() {
+    if (stationCountKey === stationKey()) return;
+    var input = document.getElementById('search-station-input');
+    renderStationButtons(input ? input.value : '');
   }
 
   function renderStationButtons(query) {
@@ -1484,6 +1510,9 @@
     var q = (query || '').replace(/\s+/g, '');
     // 地域も駅名も指定がないときは、全国の駅を並べても選べないので出さない
     var counts = filterState.regionId || q ? buildStationCounts(filterState.regionId) : {};
+    // 選んでいる駅は、0件になっても解除できるように残す
+    if (filterState.station && (filterState.regionId || q) && !counts[filterState.station]) counts[filterState.station] = 0;
+    stationCountKey = stationKey();
     var entries = Object.keys(counts)
       .filter(function (st) { return !q || st.indexOf(q) !== -1; })
       .sort(function (a, b) { return counts[b] - counts[a]; });

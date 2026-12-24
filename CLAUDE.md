@@ -87,6 +87,9 @@ python3 scripts/add_new_shops.py --apply --skip-descriptions  # 追加（詳細+
 python3 scripts/infer_hours_tags.py                        # 24時間営業/深夜営業（argparse無し=即書き込み）
 python3 scripts/infer_features_from_text.py --backup       # クレカ可/アルコール/フリードリンク等
 
+# ステップ2.7: 紹介文と店舗データの食い違い点検（階数・営業時間・金額。API不要）
+python3 scripts/check_descriptions.py                      # 候補が出たら紹介文を直す（営業時間が変わると紹介文だけ古く残るため）
+
 # ステップ3: 出力の再生成（**gen_shop_pages.py を最初に**。2026-11-08〜）
 python3 scripts/gen_shop_pages.py                          # 店舗個別ページ + shop-pages.json（口コミ数の変動で対象が増えるため必須）
 python3 scripts/gen_top_shops.py                           # ランキング再生成（店舗ページへのリンクは shop/ の実在ページで判定）
@@ -104,6 +107,7 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 - **`gen_shop_pages.py` の対象は「口コミ500件以上＋データ充足」+ 需要実証済みの18店** — 閾値を割った店のページは**消さない**（一度公開したURLを消すと404になり順位も失うため）。削除するのは shops.json から消えた店だけ
 - **店舗ページへの内部リンク（2026-11-08〜）** — エリアLPのカード・ランキング（トップ／ranking）に「店舗ページを見る →」、店舗ページに「近くのシーシャカフェ・バー」（直線距離の近い5店）、モーダルに「この店舗のページを見る」。判定は `shop/` の実在ページ（ジェネレータ）と `shop-pages.json`（JS）。**URL検査で店舗ページが一度もクロールされていなかった**ための施策。カードのクリックはモーダルのまま、リンクだけページ遷移する（`area-page.js` / `script.js` で `a` 要素のクリックをモーダルに渡さない）
 - **新規店はルールタグを取りこぼす** — `add_new_shops` は `infer_*` を呼ばない。新規追加後は `infer_hours_tags.py`（深夜営業等）・`infer_features_from_text.py`（クレカ可等）を必ず実行してから出力再生成する
+- **紹介文に営業時間・階数・金額を書かない**（2026-12-24〜）。口コミが根拠でも店舗データと食い違いやすく、更新でも直らない。営業時間の表記は「13:00〜翌5:00」で統一（`script.js`・`search.js` の `clockRanges`、`gen_shop_pages.py` の `clock_ranges`）
 - **口コミは Place Details API の place_id 経由で取得** — Text Search は誤マッチするため使わない
 - **`shops_overrides.json`** で手動修正を保護（officialUrl, area, description）
 - **`officialUrl` は Google の `websiteUri` に常に合わせる（always・2026-10-04〜）** — 店舗への案内「Googleマップを直せば月次更新で反映」と一致させるため。手動修正は `shops_overrides.json` で保護。月次更新で出る「officialUrl 乖離」一覧で、短縮URL（t.co）・リンク切れ・予約サイトに変わった店がないか確認し、必要なら overrides で是正する
@@ -124,6 +128,7 @@ python3 scripts/gen_feature_pages.py                       # 機能別LP再生�
 | `generate_descriptions_ai.py` | AI紹介文生成（Anthropic・**不使用**／Claudeが手動作成） | Anthropic |
 | `infer_hours_tags.py` | hoursNoteから24時間営業/深夜営業を導出（argparse無し=即書き込み） | なし |
 | `infer_features_from_text.py` | 口コミ/公式/paymentからクレカ可/アルコール等を推定 | なし |
+| `check_descriptions.py` | 紹介文と住所の階数・営業時間の食い違いを点検（読み取りのみ） | なし |
 | `enrich_station_access.py` | 最寄り駅+徒歩時間 | Google Routes |
 | `gen_top_shops.py` | ランキング再生成 + HTML埋め込み | なし |
 | `gen_area_pages.py` | エリアLP（18ページ）+ sitemap 再生成 | なし |

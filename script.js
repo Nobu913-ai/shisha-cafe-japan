@@ -180,9 +180,16 @@
   }
 
   /** 営業時間を曜日ごとに改行して表示（「、」「 / 」区切りや既存の改行に対応） */
+  /** 「13時00分～5時00分」→「13:00〜翌5:00」。検索カード・店舗ページ（gen_shop_pages.py の clock_ranges）と同じ表記 */
+  function clockRanges(text) {
+    return text.replace(/(\d{1,2})時(\d{2})分\s*[～〜]\s*(\d{1,2})時(\d{2})分/g, function (_, h1, m1, h2, m2) {
+      return h1 + ':' + m1 + '〜' + (+h2 * 60 + +m2 <= +h1 * 60 + +m1 ? '翌' : '') + h2 + ':' + m2;
+    });
+  }
+
   function formatHoursMultiline(text) {
     if (!text || typeof text !== 'string') return '';
-    var t = text.trim();
+    var t = clockRanges(text.trim());
     if (!t) return '';
     if (/\n/.test(t)) return t;
     if (t.indexOf('、') !== -1) {
